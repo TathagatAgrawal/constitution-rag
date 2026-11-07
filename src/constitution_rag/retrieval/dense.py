@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import sqlite3
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
@@ -57,33 +58,39 @@ def text_key(task_type: str, text: str) -> str:
 
 
 class VectorCache:
-    """SQLite store of normalised float32 vectors keyed by content hash."""
+    """SQLite store of normalised float32 vectors keyed by content hash.
+
+    The web server opens the cache at start-up on the main thread but serves
+    requests on worker threads, so the connection allows cross-thread use and a
+    lock serialises access (SQLite connections are not safe to share unguarded).
+    """
 
     def __init__(self, path: Path, dims: int) -> None:
         """Open (or create) the cache."""
         path.parent.mkdir(parents=True, exist_ok=True)
-        self.con = sqlite3.connect(path)
+        self.con = sqlite3.connect(path, check_same_thread=False)
+        self.lock = threading.Lock()
         self.dims = dims
         self.con.execute("CREATE TABLE IF NOT EXISTS vectors (key TEXT PRIMARY KEY, vec BLOB NOT NULL)")
 
     def get_many(self, keys: list[str]) -> dict[str, np.ndarray]:
         """Return cached vectors for the keys that are present."""
         out: dict[str, np.ndarray] = {}
-        for i in range(0, len(keys), 500):
-            part = keys[i : i + 500]
-            rows = self.con.execute(
-                f"SELECT key, vec FROM vectors WHERE key IN ({','.join('?' * len(part))})", part
-            ).fetchall()
-            out.update({k: np.frombuffer(v, dtype=np.float32) for k, v in rows})
+        with self.lock:
+            for i in range(0, len(keys), 500):
+                part = keys[i : i + 500]
+                rows = self.con.execute(
+                    f"SELECT key, vec FROM vectors WHERE key IN ({','.join('?' * len(part))})", part
+                ).fetchall()
+                out.update({k: np.frombuffer(v, dtype=np.float32) for k, v in rows})
         return out
 
     def put_many(self, items: dict[str, np.ndarray]) -> None:
         """Store vectors and commit (so progress survives interruption)."""
-        self.con.executemany(
-            "INSERT OR REPLACE INTO vectors VALUES (?, ?)",
-            [(k, v.astype(np.float32).tobytes()) for k, v in items.items()],
-        )
-        self.con.commit()
+        rows = [(k, v.astype(np.float32).tobytes()) for k, v in items.items()]
+        with self.lock:
+            self.con.executemany("INSERT OR REPLACE INTO vectors VALUES (?, ?)", rows)
+            self.con.commit()
 
 
 @dataclass

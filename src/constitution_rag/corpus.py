@@ -102,14 +102,14 @@ class Corpus:
         return [self.events[e] for e in self.links.get(pid, [])]
 
     def is_amended(self, pid: str) -> bool:
-        """True if any in-force textual change touched this provision or its parts."""
+        """Return True if any in-force textual change touched this provision or its parts."""
         return any(
             e["instrument"] and e["action"] in ("inserted", "substituted", "omitted", "renumbered")
             for e in self.subtree_events(pid)
         )
 
     def status_label(self, pid: str) -> str:
-        """A short human status: in force / omitted / amended by ... / pending change."""
+        """Return a short human status: in force / omitted / amended by ... / pending change."""
         row = self.rows[pid]
         if row["status"] == "omitted":
             omit = [e for e in self.subtree_events(pid) if e["action"] == "omitted" and e["amendment_no"]]

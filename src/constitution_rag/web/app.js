@@ -81,7 +81,7 @@ function highlighted(text, quote) {
 function statusClass(src) {
   if (!src) return 'pill-grey';
   if (src.status === 'omitted') return 'pill-grey';
-  if (src.has_pending) return 'pill-pending';
+  if (src.has_pending || (src.status_label || '').includes('not yet in force')) return 'pill-pending';
   if (src.amended) return 'pill-amber';
   return 'pill-ok';
 }
@@ -331,10 +331,11 @@ async function renderProvisionPage(id) {
       const label = n.id === unitId ? null : n.display_ref.replace(/^Article /, '');
       box.append(h('p', {}, label && ['clause'].includes(n.kind) ? h('a', { class: 'anchor', href: `#/provision/${encodeURIComponent(n.id)}`, 'aria-label': `Link to ${n.display_ref}` }, label) : null, n.text));
     }
+    n.children.forEach((c) => box.append(renderNode(c, depth + 1)));
+    // After the clause and all its sub-clauses, so the note follows the text it would replace.
     for (const e of pendingByNode[n.id] || []) {
       box.append(h('details', { class: 'pending' }, h('summary', {}, 'Enacted but not in force yet'), h('p', {}, e.text)));
     }
-    n.children.forEach((c) => box.append(renderNode(c, depth + 1)));
     return box;
   };
   if (p.tree.text || p.tree.children.length) text.append(renderNode(p.tree, 0));

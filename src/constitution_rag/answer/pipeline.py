@@ -204,7 +204,8 @@ class Answerer:
         notice = ""
         if outcome.verification.dropped:
             n = outcome.verification.dropped
-            notice = f"{n} statement{'s were' if n > 1 else ' was'} removed because it could not be checked against the official text."
+            were = "statements were" if n > 1 else "statement was"
+            notice = f"{n} {were} removed because it could not be checked against the official text."
         return AnswerResponse(
             question=question,
             answer_type=answer_type,

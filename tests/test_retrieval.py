@@ -165,3 +165,30 @@ def test_every_hybrid_config_uses_lookup():
     for config in (c for c in CONFIGS if c.startswith("hybrid")):
         r = Retriever(con, config, dense=FakeDense(["art:14"]), reranker=FakeReranker("x"))
         assert r.retrieve("What does Article 21 say?").provisions[0] == "art:21", config
+
+
+def test_vector_cache_works_across_threads(tmp_path):
+    """Regression: the server opens the cache on one thread and queries it from request threads."""
+    import threading
+
+    import numpy as np
+
+    from constitution_rag.retrieval.dense import VectorCache
+
+    cache = VectorCache(tmp_path / "v.sqlite", 4)
+    cache.put_many({"k": np.ones(4, dtype=np.float32)})
+    errors, results = [], []
+
+    def worker():
+        """Read and write the cache from another thread."""
+        try:
+            results.append(cache.get_many(["k"]))
+            cache.put_many({"j": np.zeros(4, dtype=np.float32)})
+        except Exception as exc:  # noqa: BLE001 - the test records any failure
+            errors.append(exc)
+
+    t = threading.Thread(target=worker)
+    t.start()
+    t.join()
+    assert not errors
+    assert "k" in results[0] and "j" in cache.get_many(["j"])
