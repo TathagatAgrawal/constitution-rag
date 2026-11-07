@@ -1,0 +1,146 @@
+# constitution-rag configuration
+#
+# One place for every model choice and tunable used by the pipeline. Values here
+# follow the design doc (anuchhed-design-doc.md, sections 2-5). API keys are NOT
+# stored here: each provider names the environment variable (from .env) to read.
+#
+# Validate with:  uv run constitution-rag config
+
+corpus:
+  edition: "2026-09-10"
+  database: data/build/corpus-2026-09-10.sqlite
+  vectors_dir: data/build/vectors
+
+providers:
+  gemini:
+    api_key_env: GEMINI_API_KEY
+  groq:
+    # Optional: only needed for the fallback generator and the evaluation judge.
+    api_key_env: GROQ_API_KEY
+
+models:
+  # Writes the cited answer. On quota errors (HTTP 429) or outages the pipeline
+  # walks down `fallbacks` in order; if all fail it switches to lookup-only mode
+  # (shows the retrieved provisions without a summary).
+  generator:
+    provider: gemini
+    model: gemini-3.8-flash
+    thinking_level: low          # 3.8 Flash supports low/medium/high, not minimal
+    temperature: 0.2
+    max_output_tokens: 2048
+    fallbacks:
+      - provider: gemini
+        model: gemini-3.5-flash-lite
+      - provider: groq
+        model: openai/gpt-oss-120b
+
+  # Classifies questions the deterministic rules cannot route. Cheapest model,
+  # strict JSON output, so the Flash quota is kept for answers.
+  router:
+    provider: gemini
+    model: gemini-3.1-flash-lite
+    temperature: 0.0
+    max_output_tokens: 256
+
+  embeddings:
+    provider: gemini
+    model: gemini-embedding-001
+    dimensions: 768              # 128-3072 supported; 768 is a recommended size
+    max_input_tokens: 2048       # documented input limit; all chunks are below it
+    document_task_type: RETRIEVAL_DOCUMENT
+    query_task_type: RETRIEVAL_QUERY
+    batch_size: 50               # texts per request when embedding the corpus
+
+  # Answer-correctness judge for evaluation only. A different model family from
+  # the generator to reduce self-preference; validated against human labels.
+  judge:
+    provider: groq
+    model: openai/gpt-oss-120b
+    temperature: 0.0
+
+retrieval:
+  # Named configuration used by the app; the evaluation compares all of them.
+  default_config: hybrid+rerank
+  reference_lookup: true         # exact references ("Article 19(1)(a)") bypass search
+  aliases: true                  # everyday terms -> constitutional wording
+  bm25_top_k: 30
+  dense_top_k: 30
+  fusion:
+    method: rrf                  # reciprocal rank fusion
+    rrf_k: 60
+    keep_top: 40                 # candidates passed to the reranker
+  multi_article:
+    max_subqueries: 3
+    min_slots_per_subquery: 2
+  cross_references:
+    enabled: true
+    max_hops: 1
+    max_added: 3
+
+reranking:
+  # cross_encoder | llm_listwise | none
+  strategy: cross_encoder
+  cross_encoder:
+    model: BAAI/bge-reranker-v2-m3
+    runtime: onnx-int8           # run locally on CPU
+    max_length: 512
+  llm_listwise:
+    # Used only if strategy is llm_listwise (costs generator-class quota).
+    provider: gemini
+    model: gemini-3.5-flash-lite
+  candidates_in: 40
+  top_n: 8                       # 6 for single-provision questions
+  top_n_single: 6
+  # Minimum top reranker score to answer; below it the answer is "the
+  # Constitution's text does not explicitly address this". Calibrated on the dev
+  # split (target >= 95% precision on in-domain questions); null until then.
+  not_in_text_threshold: null
+
+generation:
+  context_token_budget: 6000
+  expand_to_parent_article: true # retrieve clauses, show the whole Article
+
+verification:
+  fuzzy_quote_repair_threshold: 0.95  # near-miss quotes are replaced by the exact source span
+  max_regenerations: 1
+  max_repairs: 1
+  time_budget_seconds: 20
+
+# Free-tier rate limits. Google does not publish per-model free-tier numbers; read
+# them from your project's rate-limit page in Google AI Studio and fill them in.
+#   rpm: requests per minute
+#   rpd: requests per day (resets at midnight Pacific time)
+# Limits apply per Google Cloud project, not per API key. Leave null until known:
+# the client refuses to run batch jobs (e.g. embedding the corpus) against a
+# model whose limits are null.
+rate_limits:
+  safety_margin: 0.9             # use at most 90% of each limit
+  reset_timezone: America/Los_Angeles
+  gemini:
+    gemini-3.8-flash:
+      rpm: null
+      rpd: null
+    gemini-3.5-flash-lite:
+      rpm: null
+      rpd: null
+    gemini-3.1-flash-lite:
+      rpm: null
+      rpd: null
+    gemini-embedding-001:
+      rpm: null
+      rpd: null
+  groq:
+    # From Groq's rate-limits page (checked 2026-11-07), which labels these as
+    # Developer-plan base limits; confirm on your organisation's limits page.
+    openai/gpt-oss-120b:
+      rpm: 30
+      rpd: 1000
+
+serving:
+  # Demo-wide daily budget: when this share of any model's daily limit is used,
+  # the app switches to lookup-only mode until the quota resets.
+  daily_budget_share: 0.8
+  answer_cache_size: 2000
+  per_client:
+    requests_per_minute: 10
+    requests_per_day: 60

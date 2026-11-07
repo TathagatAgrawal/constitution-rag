@@ -12,6 +12,7 @@ dependencies = [
     "numpy>=2.5.4",
     "pdfplumber>=0.11.10",
     "pydantic>=2.14.3",
+    "pyyaml>=6.0.3",
 ]
 
 [project.scripts]

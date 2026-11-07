@@ -84,6 +84,30 @@ def cmd_eval_retrieval(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_config(args: argparse.Namespace) -> int:
+    """Validate the settings file and report unfilled rate limits and missing API keys."""
+    from constitution_rag import config
+
+    config.load_dotenv()
+    cfg = config.load(Path(args.path))
+    print(f"{args.path}: valid")
+    m, rr = cfg.models, cfg.reranking
+    print(f"  generator: {m.generator.model} -> " + " -> ".join(f.model for f in m.generator.fallbacks))
+    print(f"  router: {m.router.model}   embeddings: {m.embeddings.model} ({m.embeddings.dimensions}-d)")
+    print(f"  reranking: {rr.strategy} ({rr.cross_encoder.model}), top {rr.top_n} of {rr.candidates_in}")
+    print(f"  rate limits (after {cfg.rate_limits.safety_margin:.0%} safety margin):")
+    for ref in cfg.api_models():
+        rpm, rpd = cfg.rate_limits.effective(ref.provider, ref.model)
+        print(f"    {ref.provider}:{ref.model:28} rpm={rpm if rpm else 'NOT SET':<8} rpd={rpd if rpd else 'NOT SET'}")
+    unfilled = cfg.unfilled_limits()
+    missing = cfg.missing_keys()
+    if unfilled:
+        print("  fill in from the AI Studio rate-limit page: " + "; ".join(unfilled))
+    if missing:
+        print("  API keys not set (add to .env): " + ", ".join(missing))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Entry point for the ``constitution-rag`` command."""
     parser = argparse.ArgumentParser(prog="constitution-rag")
@@ -107,6 +131,9 @@ def main(argv: list[str] | None = None) -> int:
     ev.add_argument("--gold", default="eval/gold/dev.jsonl")
     ev.add_argument("--db", default=str(DEFAULT_DB))
     ev.set_defaults(func=cmd_eval_retrieval)
+    cfg = sub.add_parser("config", help="validate config/settings.yaml and show unfilled rate limits")
+    cfg.add_argument("--path", default="config/settings.yaml")
+    cfg.set_defaults(func=cmd_config)
     args = parser.parse_args(argv)
     return args.func(args)
 
