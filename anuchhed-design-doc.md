@@ -135,7 +135,7 @@ flowchart LR
     G --> H["Validation and cross-check<br/>invariants + diff vs sources B, C"]
     H -->|pass| I["Chunker + embeddings + BM25 index"]
     H -->|unexplained diffs| R["Review queue report"]
-    I --> J["Versioned artefact<br/>anuchhed-corpus-2026-09-10.sqlite"]
+    I --> J["Versioned artefact<br/>corpus-2026-09-10.sqlite"]
 ```
 *Caption: the offline ingestion pipeline turns the official PDF into a validated, versioned database of provisions with amendment history.*
 
@@ -814,7 +814,7 @@ Measure the cold start in Phase 4 and report it honestly in the README.
 ### 7.6 Repo and documentation plan (the "two-minute recruiter read")
 
 ```text
-anuchhed/
+constitution-rag/
   README.md            # 1 GIF demo, live link, architecture diagram, the A0/A1/A6 results table,
                        # "how citations are verified" in 5 bullets, quickstart (docker run)
   docs/
@@ -822,7 +822,7 @@ anuchhed/
     decisions/         # one short ADR per Decision Log row
     quotas.md          # measured free-tier limits + date
     eval-report.md     # full ablation tables + error analysis
-  src/anuchhed/
+  src/constitution_rag/
     ingest/            # fetch, extract, parse, footnotes, validate, crosscheck
     index/             # chunker, embed, fts
     retrieval/         # refparser, hybrid, rerank, expand
@@ -837,7 +837,7 @@ anuchhed/
   Dockerfile, .github/workflows/
 ```
 
-The existing `constitution-rag` uv project (Python 3.13, `src/constitution_rag`) becomes this layout. The package rename to `anuchhed` is optional. The README leads with **what it does, proof it works (the numbers), and how it's built**, in that order.
+The repo and Python package are named `constitution-rag` / `constitution_rag`; "Anuchhed" is only the product name users see in the UI. The README leads with **what it does, proof it works (the numbers), and how it's built**, in that order.
 
 ---
 

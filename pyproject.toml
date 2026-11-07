@@ -1,17 +1,28 @@
 [project]
 name = "constitution-rag"
 version = "0.1.0"
-description = "Add your description here"
+description = "Citation-first question answering over the Constitution of India"
 readme = "README.md"
 authors = [
     { name = "Tathagat Agrawal", email = "tathagat.2909@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "httpx>=0.28.1",
+    "numpy>=2.5.4",
+    "pdfplumber>=0.11.10",
+    "pydantic>=2.14.3",
+]
 
 [project.scripts]
-constitution-rag = "constitution_rag:main"
+constitution-rag = "constitution_rag.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.10,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.4",
+]
