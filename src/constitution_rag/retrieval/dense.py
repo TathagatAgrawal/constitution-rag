@@ -27,7 +27,20 @@ from constitution_rag.llm.quota import QuotaExhausted
 def vector_cache(cfg) -> VectorCache:
     """Open the vector cache for the configured embedding model and size."""
     emb = cfg.models.embeddings
-    return VectorCache(Path(cfg.corpus.vectors_dir) / f"{emb.model}-{emb.dimensions}.sqlite", emb.dimensions)
+    name = emb.model.replace("/", "__")
+    return VectorCache(Path(cfg.corpus.vectors_dir) / f"{name}-{emb.dimensions}.sqlite", emb.dimensions)
+
+
+def make_embedder(cfg):
+    """Return the embedder for the configured provider."""
+    if cfg.models.embeddings.provider == "local":
+        from constitution_rag.llm.local import LocalEmbedder
+
+        return LocalEmbedder(cfg)
+    from constitution_rag.llm.gemini import GeminiClient
+    from constitution_rag.llm.quota import QuotaLedger
+
+    return GeminiClient(cfg, QuotaLedger(cfg))
 
 
 class Embedder(Protocol):

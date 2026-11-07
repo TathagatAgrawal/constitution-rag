@@ -27,10 +27,33 @@ Results are saved as JSON in `results/` (git is the history) with per-question t
 
 ## Current results (dev split, draft, 52 scored questions)
 
+Embeddings: Qwen/Qwen3-Embedding-0.6B (1,024-d, local). Keyword search: SQLite FTS5 BM25.
+
 | Config | Recall@5 (95% CI) | Recall@10 | MRR (95% CI) | nDCG@10 |
 |---|---|---|---|---|
 | bm25 | 0.787 (0.677–0.890) | 0.880 | 0.733 (0.624–0.835) | 0.757 |
 | lookup+bm25 | 0.897 (0.813–0.967) | 0.920 | 0.784 (0.693–0.879) | 0.815 |
 | lookup+bm25+aliases | 0.903 (0.820–0.973) | 0.913 | 0.805 (0.716–0.898) | 0.823 |
+| dense | 0.843 (0.750–0.930) | 0.890 | 0.765 (0.669–0.857) | 0.783 |
+| lookup+dense | 0.963 (0.910–1.000) | 0.990 | 0.871 (0.802–0.946) | 0.898 |
+| hybrid (lookup + BM25 + dense, RRF) | 0.937 (0.870–0.990) | 0.990 | 0.872 (0.797–0.943) | 0.891 |
 
-Deterministic reference lookup is the clear win: direct-lookup, omitted/pending and adversarial questions go to 1.0 Recall@5. The alias table (everyday terms such as "Lok Sabha" mapped to "House of the People") adds a little, but with 52 questions the confidence intervals overlap, so that difference is not yet meaningful. Keyword search is weakest on conceptual and multi-Article questions that use different words from the text ("composed" vs "Composition"); dense retrieval is the next comparison.
+Recall@5 by question type:
+
+| Type | n | bm25 | lookup+bm25 | lookup+bm25+aliases | dense | lookup+dense | hybrid |
+|---|---|---|---|---|---|---|---|
+| adversarial | 4 | 0.500 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| amendment | 10 | 0.900 | 1.000 | 1.000 | 0.900 | 1.000 | 1.000 |
+| conceptual | 14 | 0.786 | 0.786 | 0.786 | 0.929 | 0.929 | 0.857 |
+| direct_lookup | 8 | 0.750 | 1.000 | 1.000 | 0.750 | 1.000 | 1.000 |
+| multi_article | 6 | 0.556 | 0.639 | 0.694 | 0.694 | 0.861 | 0.806 |
+| omitted_pending | 4 | 0.750 | 1.000 | 1.000 | 0.500 | 1.000 | 1.000 |
+| schedule | 6 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+What this shows so far:
+
+- Deterministic reference lookup is the largest single gain for every search method.
+- Dense retrieval beats keyword search on conceptual and multi-Article questions (different wording from the text), and is worse on omitted/pending provisions, which keyword search and lookup handle.
+- lookup+dense and hybrid are statistically indistinguishable on this set (overlapping intervals; identical Recall@10 and MRR). Hybrid is slightly worse on conceptual questions, where keyword noise displaces good dense hits. The reranker comparison comes next, and the locked test split will decide the default.
+
+Latency: search itself is under 1 ms. Embedding a question locally takes ~20 ms warm on an Apple-silicon GPU (~200 ms the first time a new input length is seen); loading the model takes ~5 s at start-up.

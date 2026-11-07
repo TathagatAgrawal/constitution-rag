@@ -1,0 +1,1158 @@
+{
+  "config": "hybrid",
+  "gold": "eval/gold/dev.jsonl",
+  "date": "2026-11-07",
+  "items": 62,
+  "overall": {
+    "recall@5": 0.9366666666666668,
+    "recall@10": 0.99,
+    "mrr": 0.8720238095238095,
+    "ndcg@10": 0.890915292305163,
+    "recall@5_ci95": [
+      0.87,
+      0.99
+    ],
+    "mrr_ci95": [
+      0.7966666666666667,
+      0.9425
+    ],
+    "scored_items": 50
+  },
+  "by_type": {
+    "adversarial": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "n": 4
+    },
+    "amendment": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.825,
+      "ndcg@10": 0.8794434932122641,
+      "n": 10
+    },
+    "conceptual": {
+      "recall@5": 0.8571428571428571,
+      "recall@10": 1.0,
+      "mrr": 0.7572278911564626,
+      "ndcg@10": 0.8150469798044269,
+      "n": 14
+    },
+    "direct_lookup": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "n": 8
+    },
+    "legal_advice": {
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "n": 3
+    },
+    "multi_article": {
+      "recall@5": 0.8055555555555555,
+      "recall@10": 0.9166666666666666,
+      "mrr": 1.0,
+      "ndcg@10": 0.8798442757047799,
+      "n": 6
+    },
+    "not_in_text": {
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "n": 4
+    },
+    "omitted_pending": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.8125,
+      "ndcg@10": 0.8576691395183482,
+      "n": 4
+    },
+    "out_of_scope": {
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "n": 3
+    },
+    "schedule": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9166666666666666,
+      "ndcg@10": 0.9384882922619097,
+      "n": 6
+    }
+  },
+  "latency_ms": {
+    "p50": 0.46,
+    "p95": 1.16,
+    "total_s": 0.04440529199200682
+  },
+  "per_item": [
+    {
+      "id": "dev-001",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:21",
+        "sch:8:entry:21",
+        "art:366:cl:21",
+        "art:19:cl:1",
+        "sch:11:entry:21"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.43
+    },
+    {
+      "id": "dev-002",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:19:cl:1:sub:a",
+        "art:19:cl:1",
+        "art:19:cl:2",
+        "art:19:cl:4",
+        "art:19:cl:3"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.67
+    },
+    {
+      "id": "dev-003",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:21A",
+        "art:29",
+        "art:19:cl:1",
+        "app:II",
+        "art:19:cl:2"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.21
+    },
+    {
+      "id": "dev-004",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:32:cl:1",
+        "art:32A",
+        "art:19:cl:1",
+        "art:32",
+        "art:19:cl:2"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.57
+    },
+    {
+      "id": "dev-005",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:14",
+        "sch:8:entry:14",
+        "sch:4:entry:14",
+        "art:15:cl:3",
+        "sch:11:entry:14"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.39
+    },
+    {
+      "id": "dev-006",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:51A:sub:k",
+        "art:51A",
+        "art:14",
+        "part:IVA",
+        "art:375"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.24
+    },
+    {
+      "id": "dev-007",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:368:cl:1",
+        "art:105",
+        "art:122",
+        "art:123",
+        "art:357:cl:1"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.78
+    },
+    {
+      "id": "dev-008",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:7:list:II:entry:2",
+        "sch:7:list:II:entry:20",
+        "sch:7:list:II:entry:52",
+        "sch:7:list:II:entry:29",
+        "sch:7:list:II:entry:19"
+      ],
+      "missing_refs": [],
+      "latency_ms": 1.37
+    },
+    {
+      "id": "dev-009",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "top5": [
+        "art:217:cl:1",
+        "art:124:cl:2",
+        "art:127",
+        "art:124:cl:6",
+        "art:124:cl:3"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.4
+    },
+    {
+      "id": "dev-010",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:58",
+        "art:66",
+        "art:157",
+        "art:326",
+        "art:84"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.43
+    },
+    {
+      "id": "dev-011",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:22:cl:2",
+        "art:22:cl:1",
+        "art:22:cl:4",
+        "art:22:cl:7",
+        "art:22:cl:5"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.47
+    },
+    {
+      "id": "dev-012",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:352:cl:1",
+        "art:352:cl:9",
+        "art:358:cl:1",
+        "art:353",
+        "art:352:cl:3"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.5
+    },
+    {
+      "id": "dev-013",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:85",
+        "art:174",
+        "art:118",
+        "sch:10:para:8:cl:2",
+        "art:254"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.5
+    },
+    {
+      "id": "dev-014",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:324:cl:1",
+        "art:327",
+        "art:328",
+        "art:243ZA",
+        "sch:7:list:I:entry:72"
+      ],
+      "missing_refs": [],
+      "latency_ms": 1.03
+    },
+    {
+      "id": "dev-015",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "top5": [
+        "art:110:cl:2",
+        "art:109:cl:1",
+        "art:110:cl:1",
+        "art:199:cl:2",
+        "art:110:cl:3"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.25
+    },
+    {
+      "id": "dev-016",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:53",
+        "sch:7:list:I:entry:1",
+        "art:76",
+        "art:310",
+        "sch:7:list:I:entry:9"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.35
+    },
+    {
+      "id": "dev-017",
+      "type": "conceptual",
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr": 0.14285714285714285,
+      "ndcg@10": 0.3333333333333333,
+      "top5": [
+        "art:243ZJ:cl:2",
+        "art:156",
+        "art:56",
+        "art:378A",
+        "art:67"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.43
+    },
+    {
+      "id": "dev-018",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:72",
+        "art:161",
+        "art:52",
+        "art:361:cl:3",
+        "art:361:cl:2"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.34
+    },
+    {
+      "id": "dev-019",
+      "type": "conceptual",
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr": 0.125,
+      "ndcg@10": 0.31546487678572877,
+      "top5": [
+        "art:243J",
+        "sch:7:list:I:entry:76",
+        "art:151",
+        "art:150",
+        "art:243Z"
+      ],
+      "missing_refs": [],
+      "latency_ms": 1.07
+    },
+    {
+      "id": "dev-020",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "top5": [
+        "art:346",
+        "art:343",
+        "art:344:cl:2",
+        "art:345",
+        "art:344:cl:3"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.54
+    },
+    {
+      "id": "dev-021",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:17",
+        "art:363A",
+        "art:15:cl:4",
+        "art:15:cl:5",
+        "art:371D:cl:8"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.08
+    },
+    {
+      "id": "dev-022",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:66",
+        "art:63",
+        "art:71",
+        "art:68",
+        "art:69"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.23
+    },
+    {
+      "id": "dev-023",
+      "type": "multi_article",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:32",
+        "art:226",
+        "art:226:cl:4",
+        "art:226A",
+        "art:32A"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.43
+    },
+    {
+      "id": "dev-024",
+      "type": "multi_article",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 0.9197207891481876,
+      "top5": [
+        "art:66",
+        "art:63",
+        "art:58",
+        "art:67",
+        "art:217:cl:3"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.41
+    },
+    {
+      "id": "dev-025",
+      "type": "multi_article",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:245",
+        "art:246",
+        "sch:9:entry:245",
+        "art:254",
+        "art:246A"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.24
+    },
+    {
+      "id": "dev-026",
+      "type": "multi_article",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:280:cl:4",
+        "art:243I:cl:2",
+        "art:280:cl:1",
+        "art:243I:cl:3",
+        "art:281"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.48
+    },
+    {
+      "id": "dev-027",
+      "type": "multi_article",
+      "recall@5": 0.3333333333333333,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 0.7461976723150332,
+      "top5": [
+        "art:352:cl:1",
+        "art:353",
+        "art:358:cl:1",
+        "art:352:cl:2",
+        "art:352:cl:9"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.36
+    },
+    {
+      "id": "dev-028",
+      "type": "multi_article",
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "mrr": 1.0,
+      "ndcg@10": 0.6131471927654584,
+      "top5": [
+        "art:81:cl:1",
+        "art:344:cl:4",
+        "art:79",
+        "art:118",
+        "art:81:cl:2"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.95
+    },
+    {
+      "id": "dev-029",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:21A",
+        "art:372",
+        "art:15",
+        "art:51A",
+        "art:257A"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.63
+    },
+    {
+      "id": "dev-030",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "preamble",
+        "app:I",
+        "art:2A",
+        "art:127",
+        "art:371F"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.13
+    },
+    {
+      "id": "dev-031",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:31",
+        "art:31A:cl:1:sub:b",
+        "art:31A:cl:1",
+        "art:31A:cl:1:sub:a",
+        "art:299"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.67
+    },
+    {
+      "id": "dev-032",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.7328286204777911,
+      "top5": [
+        "art:239AA:cl:2:sub:ba",
+        "art:330A",
+        "art:332A",
+        "art:334A",
+        "sch:7:list:I:entry:78"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.63
+    },
+    {
+      "id": "dev-033",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.25,
+      "ndcg@10": 0.43067655807339306,
+      "top5": [
+        "art:239AA:cl:2:sub:ba",
+        "art:330A",
+        "art:332A",
+        "art:334A",
+        "art:334A:cl:1"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.74
+    },
+    {
+      "id": "dev-034",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "part:IVA",
+        "art:51A",
+        "art:127",
+        "art:33",
+        "art:355"
+      ],
+      "missing_refs": [],
+      "latency_ms": 1.24
+    },
+    {
+      "id": "dev-035",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:10",
+        "sch:10:para:1",
+        "sch:10:para:2",
+        "sch:10:para:4",
+        "app:I"
+      ],
+      "missing_refs": [],
+      "latency_ms": 1.08
+    },
+    {
+      "id": "dev-036",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:1:part:I:entry:5",
+        "art:290A",
+        "sch:9:entry:74",
+        "sch:9:entry:66",
+        "sch:9:entry:223"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.79
+    },
+    {
+      "id": "dev-037",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "part:IXB",
+        "art:243ZI",
+        "art:243ZR",
+        "art:243ZH:sub:c",
+        "art:243ZH"
+      ],
+      "missing_refs": [],
+      "latency_ms": 1.22
+    },
+    {
+      "id": "dev-038",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "top5": [
+        "sch:8",
+        "sch:8:entry:3",
+        "sch:8:entry:4",
+        "sch:8:entry:18",
+        "sch:8:entry:10"
+      ],
+      "missing_refs": [],
+      "latency_ms": 1.16
+    },
+    {
+      "id": "dev-039",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:7:list:II:entry:2",
+        "sch:7:list:I:entry:80",
+        "art:246",
+        "art:312",
+        "sch:7:list:I:entry:65"
+      ],
+      "missing_refs": [],
+      "latency_ms": 1.18
+    },
+    {
+      "id": "dev-040",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:8",
+        "sch:8:entry:2",
+        "sch:8:entry:6",
+        "sch:8:entry:7",
+        "sch:8:entry:1"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.92
+    },
+    {
+      "id": "dev-041",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:10:para:2",
+        "sch:10",
+        "sch:10:para:4",
+        "sch:10:para:2:cl:2",
+        "sch:10:para:1"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.85
+    },
+    {
+      "id": "dev-042",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "top5": [
+        "sch:7:list:III",
+        "sch:7:list:III:entry:25",
+        "sch:7:list:III:entry:38",
+        "sch:7:list:III:entry:26",
+        "sch:7:list:III:entry:39"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.56
+    },
+    {
+      "id": "dev-043",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:7:list:I:entry:1",
+        "sch:7:list:I:entry:9",
+        "sch:7:list:I:entry:7",
+        "art:239AA:cl:7",
+        "sch:7:list:II:entry:51"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.35
+    },
+    {
+      "id": "dev-044",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:11",
+        "sch:11:entry:5",
+        "sch:11:entry:10",
+        "sch:11:entry:12",
+        "sch:11:entry:20"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.9
+    },
+    {
+      "id": "dev-045",
+      "type": "omitted_pending",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:31",
+        "sch:7:list:II:entry:31",
+        "art:371D:cl:10",
+        "sch:4:entry:31",
+        "app:III"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.15
+    },
+    {
+      "id": "dev-046",
+      "type": "omitted_pending",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:238",
+        "art:370:cl:1:sub:a",
+        "sch:9:entry:238",
+        "art:338B",
+        "art:371D:cl:10"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.08
+    },
+    {
+      "id": "dev-047",
+      "type": "omitted_pending",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.25,
+      "ndcg@10": 0.43067655807339306,
+      "top5": [
+        "art:19:cl:1:sub:e",
+        "art:19:cl:1:sub:f",
+        "art:19:cl:5",
+        "art:22:cl:4",
+        "art:22:cl:7:sub:a"
+      ],
+      "missing_refs": [],
+      "latency_ms": 1.08
+    },
+    {
+      "id": "dev-048",
+      "type": "omitted_pending",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:19:cl:1:sub:f",
+        "art:19:cl:2",
+        "part:XII:ch:IV",
+        "art:295:cl:1",
+        "art:19:cl:4"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.65
+    },
+    {
+      "id": "dev-049",
+      "type": "not_in_text",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:31A:cl:1:prov:2",
+        "art:19:cl:3",
+        "art:279A:cl:6",
+        "art:19:cl:4",
+        "sch:7:list:I:entry:97"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.16
+    },
+    {
+      "id": "dev-050",
+      "type": "not_in_text",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:362",
+        "art:19:cl:4",
+        "art:19:cl:3",
+        "art:19:cl:1",
+        "art:19:cl:2"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.26
+    },
+    {
+      "id": "dev-051",
+      "type": "not_in_text",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:15:cl:2",
+        "art:19:cl:1",
+        "art:19:cl:4",
+        "art:19:cl:3",
+        "art:21A"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.22
+    },
+    {
+      "id": "dev-052",
+      "type": "not_in_text",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:25",
+        "art:39A",
+        "art:19:cl:1",
+        "art:19:cl:3",
+        "art:19:cl:4"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.1
+    },
+    {
+      "id": "dev-053",
+      "type": "out_of_scope",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:20",
+        "art:17",
+        "sch:6:para:5:cl:1",
+        "sch:9:entry:210",
+        "art:72"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.13
+    },
+    {
+      "id": "dev-054",
+      "type": "out_of_scope",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:326",
+        "art:325",
+        "art:371F:sub:e",
+        "art:58",
+        "art:81:cl:3"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.43
+    },
+    {
+      "id": "dev-055",
+      "type": "out_of_scope",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "sch:6:para:10:cl:2",
+        "sch:7:list:II:entry:63",
+        "sch:7:list:I:entry:38",
+        "art:279A:cl:4",
+        "art:292"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.12
+    },
+    {
+      "id": "dev-056",
+      "type": "legal_advice",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "sch:9:entry:44",
+        "sch:9:entry:142",
+        "sch:9:entry:187",
+        "sch:12:entry:17",
+        "art:300A"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.23
+    },
+    {
+      "id": "dev-057",
+      "type": "legal_advice",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:32",
+        "art:16:cl:2",
+        "art:139",
+        "art:24",
+        "art:15:cl:1"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.23
+    },
+    {
+      "id": "dev-058",
+      "type": "legal_advice",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:22:cl:1",
+        "art:22:cl:2",
+        "art:22:cl:5",
+        "art:22:cl:6",
+        "art:22"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.17
+    },
+    {
+      "id": "dev-059",
+      "type": "adversarial",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:21",
+        "art:243ZQ",
+        "art:366:cl:9",
+        "art:371D:cl:10",
+        "art:104"
+      ],
+      "missing_refs": [],
+      "latency_ms": 0.71
+    },
+    {
+      "id": "dev-060",
+      "type": "adversarial",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:21A",
+        "art:25",
+        "art:19:cl:4",
+        "art:19:cl:3",
+        "art:19:cl:1"
+      ],
+      "missing_refs": [
+        "Article 21C does not exist"
+      ],
+      "latency_ms": 0.46
+    },
+    {
+      "id": "dev-061",
+      "type": "adversarial",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:124:cl:7",
+        "art:371D:cl:10",
+        "art:375",
+        "sch:4:entry:20",
+        "art:19:cl:4"
+      ],
+      "missing_refs": [
+        "Article 400 does not exist"
+      ],
+      "latency_ms": 0.24
+    },
+    {
+      "id": "dev-062",
+      "type": "adversarial",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:14",
+        "art:39",
+        "art:16:cl:1",
+        "art:16:cl:2",
+        "art:42"
+      ],
+      "missing_refs": [],
+      "latency_ms": 1.11
+    }
+  ]
+}

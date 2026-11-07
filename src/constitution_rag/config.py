@@ -39,9 +39,9 @@ class Provider(Strict):
 
 
 class ModelRef(Strict):
-    """A model on a provider."""
+    """A model on a provider ("local" runs on this machine: no key, no quota)."""
 
-    provider: Literal["gemini", "groq"]
+    provider: Literal["gemini", "groq", "local"]
     model: str
 
 
@@ -64,12 +64,15 @@ class Router(ModelRef):
 class Embeddings(ModelRef):
     """The embedding model."""
 
-    dimensions: int = Field(ge=128, le=3072)
+    dimensions: int = Field(ge=32, le=3072)
     max_input_tokens: int = Field(gt=0)
     document_task_type: str
     query_task_type: str
     batch_size: int = Field(gt=0, le=250)
     quota_counts_each_input: bool = False
+    # Local models only: instruction prepended to queries (not documents), and device.
+    query_instruction: str | None = None
+    device: Literal["auto", "cpu", "mps", "cuda"] = "auto"
 
 
 class Judge(ModelRef):
@@ -227,13 +230,15 @@ class Settings(Strict):
     serving: Serving
 
     def api_models(self) -> list[ModelRef]:
-        """Every provider-hosted model the pipeline can call."""
+        """Every provider-hosted (rate-limited) model the pipeline can call."""
         m = self.models
         refs: list[ModelRef] = [m.generator, *m.generator.fallbacks, m.router, m.embeddings, m.judge]
         if self.reranking.strategy == "llm_listwise":
             refs.append(self.reranking.llm_listwise)
         seen, out = set(), []
         for r in refs:
+            if r.provider == "local":
+                continue
             key = (r.provider, r.model)
             if key not in seen:
                 seen.add(key)

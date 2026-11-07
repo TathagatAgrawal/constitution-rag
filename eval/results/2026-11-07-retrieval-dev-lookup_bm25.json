@@ -92,8 +92,8 @@
   },
   "latency_ms": {
     "p50": 0.33,
-    "p95": 1.05,
-    "total_s": 0.03750454098917544
+    "p95": 1.08,
+    "total_s": 0.03833116698660888
   },
   "per_item": [
     {
@@ -111,7 +111,7 @@
         "sch:7:list:II:entry:21"
       ],
       "missing_refs": [],
-      "latency_ms": 0.34
+      "latency_ms": 0.32
     },
     {
       "id": "dev-002",
@@ -128,7 +128,7 @@
         "art:358:cl:2"
       ],
       "missing_refs": [],
-      "latency_ms": 0.55
+      "latency_ms": 0.6
     },
     {
       "id": "dev-003",
@@ -145,7 +145,7 @@
         "art:282"
       ],
       "missing_refs": [],
-      "latency_ms": 0.15
+      "latency_ms": 0.14
     },
     {
       "id": "dev-004",
@@ -162,7 +162,7 @@
         "art:30"
       ],
       "missing_refs": [],
-      "latency_ms": 0.46
+      "latency_ms": 0.5
     },
     {
       "id": "dev-005",
@@ -179,7 +179,7 @@
         "sch:12:entry:14"
       ],
       "missing_refs": [],
-      "latency_ms": 0.31
+      "latency_ms": 0.32
     },
     {
       "id": "dev-006",
@@ -213,7 +213,7 @@
         "art:239A"
       ],
       "missing_refs": [],
-      "latency_ms": 0.69
+      "latency_ms": 0.68
     },
     {
       "id": "dev-008",
@@ -230,7 +230,7 @@
         "sch:7:list:I:entry:92A"
       ],
       "missing_refs": [],
-      "latency_ms": 1.21
+      "latency_ms": 1.24
     },
     {
       "id": "dev-009",
@@ -247,7 +247,7 @@
         "art:124:cl:6"
       ],
       "missing_refs": [],
-      "latency_ms": 0.33
+      "latency_ms": 0.34
     },
     {
       "id": "dev-010",
@@ -264,7 +264,7 @@
         "art:71"
       ],
       "missing_refs": [],
-      "latency_ms": 0.34
+      "latency_ms": 0.35
     },
     {
       "id": "dev-011",
@@ -281,7 +281,7 @@
         "art:22:cl:1"
       ],
       "missing_refs": [],
-      "latency_ms": 0.38
+      "latency_ms": 0.39
     },
     {
       "id": "dev-012",
@@ -298,7 +298,7 @@
         "art:352:cl:1"
       ],
       "missing_refs": [],
-      "latency_ms": 0.37
+      "latency_ms": 0.39
     },
     {
       "id": "dev-013",
@@ -315,7 +315,7 @@
         "art:97"
       ],
       "missing_refs": [],
-      "latency_ms": 0.41
+      "latency_ms": 0.43
     },
     {
       "id": "dev-014",
@@ -332,7 +332,7 @@
         "art:243ZP"
       ],
       "missing_refs": [],
-      "latency_ms": 0.91
+      "latency_ms": 0.94
     },
     {
       "id": "dev-015",
@@ -349,7 +349,7 @@
         "art:109:cl:4"
       ],
       "missing_refs": [],
-      "latency_ms": 0.17
+      "latency_ms": 0.18
     },
     {
       "id": "dev-016",
@@ -366,7 +366,7 @@
         "sch:7:list:I:entry:9"
       ],
       "missing_refs": [],
-      "latency_ms": 0.28
+      "latency_ms": 0.29
     },
     {
       "id": "dev-017",
@@ -383,7 +383,7 @@
         "art:243ZJ:prov:1"
       ],
       "missing_refs": [],
-      "latency_ms": 0.08
+      "latency_ms": 0.09
     },
     {
       "id": "dev-018",
@@ -400,7 +400,7 @@
         "sch:7:list:III:entry:30"
       ],
       "missing_refs": [],
-      "latency_ms": 0.25
+      "latency_ms": 0.27
     },
     {
       "id": "dev-019",
@@ -417,7 +417,7 @@
         "sch:7:list:I:entry:76"
       ],
       "missing_refs": [],
-      "latency_ms": 0.94
+      "latency_ms": 0.96
     },
     {
       "id": "dev-020",
@@ -434,7 +434,7 @@
         "art:343"
       ],
       "missing_refs": [],
-      "latency_ms": 0.45
+      "latency_ms": 0.48
     },
     {
       "id": "dev-021",
@@ -485,7 +485,7 @@
         "art:226:cl:2"
       ],
       "missing_refs": [],
-      "latency_ms": 0.27
+      "latency_ms": 0.32
     },
     {
       "id": "dev-024",
@@ -502,7 +502,7 @@
         "art:64"
       ],
       "missing_refs": [],
-      "latency_ms": 0.3
+      "latency_ms": 0.33
     },
     {
       "id": "dev-025",
@@ -519,7 +519,7 @@
         "art:246A"
       ],
       "missing_refs": [],
-      "latency_ms": 0.15
+      "latency_ms": 0.16
     },
     {
       "id": "dev-026",
@@ -536,7 +536,7 @@
         "art:280:cl:1"
       ],
       "missing_refs": [],
-      "latency_ms": 0.41
+      "latency_ms": 0.4
     },
     {
       "id": "dev-027",
@@ -553,7 +553,7 @@
         "art:353"
       ],
       "missing_refs": [],
-      "latency_ms": 0.3
+      "latency_ms": 0.29
     },
     {
       "id": "dev-028",
@@ -584,7 +584,7 @@
         "art:259"
       ],
       "missing_refs": [],
-      "latency_ms": 0.66
+      "latency_ms": 0.62
     },
     {
       "id": "dev-030",
@@ -618,7 +618,7 @@
         "art:299"
       ],
       "missing_refs": [],
-      "latency_ms": 0.64
+      "latency_ms": 0.6
     },
     {
       "id": "dev-032",
@@ -669,7 +669,7 @@
         "sch:2:part:D:para:11"
       ],
       "missing_refs": [],
-      "latency_ms": 1.09
+      "latency_ms": 1.12
     },
     {
       "id": "dev-035",
@@ -686,7 +686,7 @@
         "sch:10:para:4"
       ],
       "missing_refs": [],
-      "latency_ms": 1.01
+      "latency_ms": 1.03
     },
     {
       "id": "dev-036",
@@ -703,7 +703,7 @@
         "sch:9:entry:38"
       ],
       "missing_refs": [],
-      "latency_ms": 0.69
+      "latency_ms": 0.73
     },
     {
       "id": "dev-037",
@@ -737,7 +737,7 @@
         "sch:8:entry:18"
       ],
       "missing_refs": [],
-      "latency_ms": 1.05
+      "latency_ms": 1.08
     },
     {
       "id": "dev-039",
@@ -754,7 +754,7 @@
         "sch:7:list:III:entry:4"
       ],
       "missing_refs": [],
-      "latency_ms": 1.07
+      "latency_ms": 1.17
     },
     {
       "id": "dev-040",
@@ -771,7 +771,7 @@
         "sch:8:entry:4"
       ],
       "missing_refs": [],
-      "latency_ms": 0.83
+      "latency_ms": 0.85
     },
     {
       "id": "dev-041",
@@ -788,7 +788,7 @@
         "sch:10:para:2:cl:3"
       ],
       "missing_refs": [],
-      "latency_ms": 0.75
+      "latency_ms": 0.79
     },
     {
       "id": "dev-042",
@@ -805,7 +805,7 @@
         "sch:7:list:III:entry:17A"
       ],
       "missing_refs": [],
-      "latency_ms": 0.29
+      "latency_ms": 0.28
     },
     {
       "id": "dev-043",
@@ -822,7 +822,7 @@
         "art:37"
       ],
       "missing_refs": [],
-      "latency_ms": 0.28
+      "latency_ms": 0.29
     },
     {
       "id": "dev-044",
@@ -839,7 +839,7 @@
         "sch:11:entry:11"
       ],
       "missing_refs": [],
-      "latency_ms": 0.73
+      "latency_ms": 0.76
     },
     {
       "id": "dev-045",
@@ -888,7 +888,7 @@
         "art:22:cl:7:sub:a"
       ],
       "missing_refs": [],
-      "latency_ms": 0.93
+      "latency_ms": 0.95
     },
     {
       "id": "dev-048",
@@ -905,7 +905,7 @@
         "art:295:cl:2"
       ],
       "missing_refs": [],
-      "latency_ms": 0.51
+      "latency_ms": 0.57
     },
     {
       "id": "dev-049",
@@ -922,7 +922,7 @@
         "art:31A:cl:2"
       ],
       "missing_refs": [],
-      "latency_ms": 0.09
+      "latency_ms": 0.1
     },
     {
       "id": "dev-050",
@@ -939,7 +939,7 @@
         "sch:7:list:I:entry:97"
       ],
       "missing_refs": [],
-      "latency_ms": 0.17
+      "latency_ms": 0.2
     },
     {
       "id": "dev-051",
@@ -956,7 +956,7 @@
         "art:21A"
       ],
       "missing_refs": [],
-      "latency_ms": 0.16
+      "latency_ms": 0.17
     },
     {
       "id": "dev-052",
@@ -1007,7 +1007,7 @@
         "art:377"
       ],
       "missing_refs": [],
-      "latency_ms": 0.22
+      "latency_ms": 0.23
     },
     {
       "id": "dev-055",
@@ -1092,7 +1092,7 @@
         "art:193"
       ],
       "missing_refs": [],
-      "latency_ms": 0.54
+      "latency_ms": 0.57
     },
     {
       "id": "dev-060",
@@ -1111,7 +1111,7 @@
       "missing_refs": [
         "Article 21C does not exist"
       ],
-      "latency_ms": 0.28
+      "latency_ms": 0.29
     },
     {
       "id": "dev-061",
@@ -1141,7 +1141,7 @@
         "art:16:cl:1"
       ],
       "missing_refs": [],
-      "latency_ms": 0.8
+      "latency_ms": 0.89
     }
   ]
 }

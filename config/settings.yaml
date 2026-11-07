@@ -44,18 +44,19 @@ models:
     temperature: 0.0
     max_output_tokens: 256
 
+  # Runs locally (no API key, no quota). Switched from gemini-embedding-001 on
+  # 2026-11-07: its free tier counts every text as a request (1,000/day), which
+  # made embedding the 2,092 chunks a three-day job and charged every user query.
   embeddings:
-    provider: gemini
-    model: gemini-embedding-001
-    dimensions: 768              # 128-3072 supported; 768 is a recommended size
-    max_input_tokens: 2048       # documented input limit; all chunks are below it
-    document_task_type: RETRIEVAL_DOCUMENT
-    query_task_type: RETRIEVAL_QUERY
-    batch_size: 45               # texts per call; two calls fit the 90/min effective limit
-    # The free tier counts every text in a batched call as one request (observed
-    # 2026-11-07: a second 50-text call exceeded the 100/min limit with the error
-    # metric embed_content_free_tier_requests), so the ledger charges per text.
-    quota_counts_each_input: true
+    provider: local
+    model: Qwen/Qwen3-Embedding-0.6B
+    dimensions: 1024             # model's full size (supports 32-1024)
+    max_input_tokens: 1024       # truncation bound; the largest chunk is ~600 tokens
+    document_task_type: document # labels used for the vector cache; no prompt for documents
+    query_task_type: query
+    batch_size: 16
+    query_instruction: "Given a question about the Constitution of India, retrieve the provisions of the Constitution that answer it"
+    device: auto                 # Apple GPU (MPS) when available, else CPU
 
   # Answer-correctness judge for evaluation only. A different model family from
   # the generator to reduce self-preference; validated against human labels.
@@ -132,7 +133,7 @@ rate_limits:
     gemini-3.1-flash-lite:
       rpm: 15
       rpd: 500
-    gemini-embedding-001:
+    gemini-embedding-001:        # unused since embeddings moved to a local model
       rpm: 100
       rpd: 1000
   groq:

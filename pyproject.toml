@@ -19,6 +19,13 @@ dependencies = [
 [project.scripts]
 constitution-rag = "constitution_rag.cli:main"
 
+[project.optional-dependencies]
+local = [
+    "sentence-transformers>=2.7.0",
+    "torch>=2.15.0",
+    "transformers>=4.51.0",
+]
+
 [build-system]
 requires = ["uv_build>=0.12.10,<0.13.0"]
 build-backend = "uv_build"

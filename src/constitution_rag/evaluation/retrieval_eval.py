@@ -20,15 +20,21 @@ from constitution_rag.evaluation.metrics import bootstrap_ci, mean, ndcg_at_k, r
 from constitution_rag.retrieval.retriever import Retriever
 
 
-def evaluate(db: Path, gold: Path, config: str) -> dict[str, Any]:
-    """Evaluate one retrieval configuration on one gold file."""
+def evaluate(db: Path, gold: Path, config: str, dense=None) -> dict[str, Any]:
+    """Evaluate one retrieval configuration on one gold file.
+
+    ``dense`` is a shared DenseSearcher for embedding configurations; all
+    questions are embedded in one batch first so per-query latency reflects search.
+    """
     con = store.connect(db)
     items = dataset.load(gold)
     problems = dataset.validate(items, con)
     if problems:
         raise ValueError("gold set is invalid:\n" + "\n".join(problems))
     kinds = dict(con.execute("SELECT id, kind FROM provisions").fetchall())
-    retriever = Retriever(con, config)
+    retriever = Retriever(con, config, dense=dense)
+    if dense is not None:
+        dense.prefetch([it.question for it in items])
     per_item = []
     started = time.perf_counter()
     for it in items:

@@ -53,12 +53,23 @@ def cmd_show(args: argparse.Namespace) -> int:
     return 0
 
 
+def _dense_for(configs: list[str], con):
+    """Build a shared DenseSearcher if any config needs embeddings, else None."""
+    from constitution_rag.retrieval.retriever import DENSE_CONFIGS, DenseSearcher
+
+    if not DENSE_CONFIGS.intersection(configs):
+        return None
+    from constitution_rag import config
+
+    return DenseSearcher(con, config.settings())
+
+
 def cmd_search(args: argparse.Namespace) -> int:
     """Run a retrieval configuration for a query and print ranked provisions."""
     from constitution_rag.retrieval.retriever import Retriever
 
     con = store.connect(Path(args.db))
-    res = Retriever(con, args.config).retrieve(args.query)
+    res = Retriever(con, args.config, dense=_dense_for([args.config], con)).retrieve(args.query)
     for ref in res.references:
         state = "found" if ref.exists else "NOT FOUND"
         print(f"reference {ref.mention.raw!r}: {state} {ref.id or ''} {ref.note}".rstrip())
@@ -74,8 +85,9 @@ def cmd_eval_retrieval(args: argparse.Namespace) -> int:
     from constitution_rag.evaluation import retrieval_eval
 
     results = []
+    dense = _dense_for(args.config, store.connect(Path(args.db)))
     for config in args.config:
-        result = retrieval_eval.evaluate(Path(args.db), Path(args.gold), config)
+        result = retrieval_eval.evaluate(Path(args.db), Path(args.gold), config, dense)
         path = retrieval_eval.save(result)
         print(f"saved {path}")
         results.append(result)
@@ -85,28 +97,26 @@ def cmd_eval_retrieval(args: argparse.Namespace) -> int:
 
 
 def cmd_embed(args: argparse.Namespace) -> int:
-    """Embed all corpus chunks (resumable; stops cleanly when the daily quota is used)."""
+    """Embed all corpus chunks with the configured model (resumable, cached by text)."""
+    import time
+
     from constitution_rag import config
-    from constitution_rag.llm.gemini import GeminiClient
-    from constitution_rag.llm.quota import QuotaLedger
-    from constitution_rag.retrieval.dense import embed_texts, vector_cache
+    from constitution_rag.retrieval.dense import embed_texts, make_embedder, vector_cache
 
     cfg = config.settings()
     emb = cfg.models.embeddings
-    ledger = QuotaLedger(cfg)
-    before = ledger.used_today("gemini", emb.model)
     con = store.connect(Path(args.db))
     texts = [r[0] for r in con.execute("SELECT embed_text FROM chunks ORDER BY ord, chunk_id")]
     if args.limit:
         texts = texts[: args.limit]
-    client = GeminiClient(cfg, ledger)
-    _, report = embed_texts(texts, emb.document_task_type, vector_cache(cfg), client, emb.batch_size)
+    started = time.perf_counter()
+    embedder = make_embedder(cfg)
+    _, report = embed_texts(texts, emb.document_task_type, vector_cache(cfg), embedder, emb.batch_size)
+    print(f"model: {emb.provider}:{emb.model} ({emb.dimensions}-d) on {getattr(embedder, 'device', 'API')}")
     print(f"chunks: {report.total}  already cached: {report.cached}  embedded now: {report.embedded}")
-    after = ledger.used_today("gemini", emb.model)
-    print(f"calls sent: {report.requests} (requests charged to {emb.model} today: {before} -> {after})")
-    print(f"remaining today after safety margin: {ledger.remaining_today('gemini', emb.model)}")
+    print(f"batches: {report.requests}  time: {time.perf_counter() - started:.1f}s")
     if report.stopped_for_quota:
-        print(f"stopped: {report.stopped_for_quota}\nRe-run tomorrow (after midnight Pacific) to continue.")
+        print(f"stopped: {report.stopped_for_quota}\nRe-run after the quota resets to continue.")
     print("index complete" if report.complete else "index incomplete")
     return 0 if report.complete else 2
 
@@ -149,12 +159,14 @@ def main(argv: list[str] | None = None) -> int:
     show.set_defaults(func=cmd_show)
     srch = sub.add_parser("search", help="retrieve provisions for a question (no LLM)")
     srch.add_argument("query")
-    srch.add_argument("--config", default="lookup+bm25+aliases")
+    srch.add_argument("--config", default="hybrid")
     srch.add_argument("-k", type=int, default=8)
     srch.add_argument("--db", default=str(DEFAULT_DB))
     srch.set_defaults(func=cmd_search)
     ev = sub.add_parser("eval-retrieval", help="evaluate retrieval configs on a gold split")
-    ev.add_argument("--config", nargs="+", default=["bm25", "lookup+bm25", "lookup+bm25+aliases"])
+    ev.add_argument(
+        "--config", nargs="+", default=["bm25", "lookup+bm25", "lookup+bm25+aliases", "dense", "lookup+dense", "hybrid"]
+    )
     ev.add_argument("--gold", default="eval/gold/dev.jsonl")
     ev.add_argument("--db", default=str(DEFAULT_DB))
     ev.set_defaults(func=cmd_eval_retrieval)
