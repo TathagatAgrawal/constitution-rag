@@ -8,3 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Data (raw downloads and build outputs are reproducible from sources.py)
+data/raw/
+data/build/
+.env
