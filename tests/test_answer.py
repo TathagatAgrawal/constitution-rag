@@ -186,7 +186,7 @@ def test_pipeline_skips_model_for_lookups(con, corpus):
 
 @pytest.fixture(scope="module")
 def client(con, corpus):
-    """An API client whose state is set directly (no model loading)."""
+    """Return an API client whose state is set directly (no model loading)."""
     from fastapi.testclient import TestClient
 
     from constitution_rag.api import app as api
