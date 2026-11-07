@@ -102,9 +102,8 @@ def cmd_embed(args: argparse.Namespace) -> int:
     client = GeminiClient(cfg, ledger)
     _, report = embed_texts(texts, emb.document_task_type, vector_cache(cfg), client, emb.batch_size)
     print(f"chunks: {report.total}  already cached: {report.cached}  embedded now: {report.embedded}")
-    print(
-        f"requests sent: {report.requests} (ledger for {emb.model} today: {before} -> {ledger.used_today('gemini', emb.model)})"
-    )
+    after = ledger.used_today("gemini", emb.model)
+    print(f"calls sent: {report.requests} (requests charged to {emb.model} today: {before} -> {after})")
     print(f"remaining today after safety margin: {ledger.remaining_today('gemini', emb.model)}")
     if report.stopped_for_quota:
         print(f"stopped: {report.stopped_for_quota}\nRe-run tomorrow (after midnight Pacific) to continue.")
