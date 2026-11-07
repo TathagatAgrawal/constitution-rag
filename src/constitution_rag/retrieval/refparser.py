@@ -238,6 +238,8 @@ class Resolver:
         """Return existing Article numbers closest to a missing one."""
         base = int(re.match(r"\d+", number).group())
         near = [a for a in self.articles if abs(int(re.match(r"\d+", a).group()) - base) <= 1]
+        if not near:  # e.g. "Article 400": point to the closest real number (the last Article)
+            near = sorted(self.articles, key=lambda a: abs(int(re.match(r"\d+", a).group()) - base))[:1]
         return [f"art:{a}" for a in near[:6]]
 
     def resolve(self, mention: Mention) -> Reference:
@@ -271,11 +273,15 @@ class Resolver:
         """Resolve an Article reference with an optional clause path."""
         base = f"art:{mention.number}"
         if base not in self.ids:
+            last = self.articles[-1]
+            note = f"Article {mention.number} does not exist"
+            if int(re.match(r"\d+", mention.number).group()) > int(re.match(r"\d+", last).group()):
+                note += f"; the Articles are numbered 1 to {last}, with lettered insertions such as 21A"
             return Reference(
                 mention,
                 None,
                 False,
-                note=f"Article {mention.number} does not exist",
+                note=note,
                 related=self._neighbours(mention.number),
             )
         current = base

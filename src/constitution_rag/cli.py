@@ -137,6 +137,45 @@ def cmd_embed(args: argparse.Namespace) -> int:
     return 0 if report.complete else 2
 
 
+def cmd_ask(args: argparse.Namespace) -> int:
+    """Answer a question end to end and print the answer with citations (or JSON)."""
+    import logging
+
+    from constitution_rag.api import app as api
+
+    logging.basicConfig(level=logging.WARNING)
+    api._load()
+    res = api.state.answerer.ask(args.question)
+    if args.json:
+        print(res.model_dump_json(indent=2))
+        return 0
+    v = res.verification
+    print(
+        f"[{res.answer_type}] model={res.model or '-'} {res.latency_ms} ms  verified {v.verified}/{v.total}"
+        f" repaired {v.repaired} dropped {v.dropped}"
+    )
+    if res.summary:
+        print(f"\n{res.summary}\n")
+    for claim in res.claims:
+        cites = ", ".join(c.display_ref + (f' "{c.quote}"' if c.quote else "") for c in claim.citations)
+        print(f"- {claim.text}  [{cites}]")
+    for opt in res.clarify_options:
+        print(f"  ? {opt.label} ({opt.display_ref})")
+    if res.notice:
+        print(f"\nNote: {res.notice}")
+    if res.sources:
+        print("\nSources: " + "; ".join(f"{s.display_ref} ({s.status_label})" for s in res.sources))
+    return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    """Run the API and web UI with uvicorn."""
+    import uvicorn
+
+    uvicorn.run("constitution_rag.api.app:app", host=args.host, port=args.port, log_level="info")
+    return 0
+
+
 def cmd_config(args: argparse.Namespace) -> int:
     """Validate the settings file and report unfilled rate limits and missing API keys."""
     from constitution_rag import config
@@ -201,6 +240,14 @@ def main(argv: list[str] | None = None) -> int:
     emb.add_argument("--db", default=str(DEFAULT_DB))
     emb.add_argument("--limit", type=int, help="embed only the first N chunks (for a trial run)")
     emb.set_defaults(func=cmd_embed)
+    ask = sub.add_parser("ask", help="answer a question with verified citations")
+    ask.add_argument("question")
+    ask.add_argument("--json", action="store_true", help="print the full API response")
+    ask.set_defaults(func=cmd_ask)
+    srv = sub.add_parser("serve", help="run the web app (API + UI)")
+    srv.add_argument("--host", default="127.0.0.1")
+    srv.add_argument("--port", type=int, default=8000)
+    srv.set_defaults(func=cmd_serve)
     cfg = sub.add_parser("config", help="validate config/settings.yaml and show unfilled rate limits")
     cfg.add_argument("--path", default="config/settings.yaml")
     cfg.set_defaults(func=cmd_config)

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuchhed — Ask the Constitution of India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-name">Anuchhed</span>
+    <span class="brand-sub">अनुच्छेद · Ask the Constitution of India</span>
+  </a>
+  <nav aria-label="Main" class="mainnav">
+    <a href="#/" data-nav="ask">Ask</a>
+    <a href="#/provision/preamble" data-nav="browse">Browse the text</a>
+    <a href="#/about" data-nav="about">About &amp; sources</a>
+  </nav>
+</header>
+<div class="banner" role="note"><strong>Educational tool, not legal advice.</strong> <span>Not affiliated with the Government of India. Please don’t enter personal information.</span></div>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="footer">
+  <span id="edition">Loading edition…</span>
+  <span><a href="#/about">How citations are checked</a></span>
+</footer>
+
+<div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

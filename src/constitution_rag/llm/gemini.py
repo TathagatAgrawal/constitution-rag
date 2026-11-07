@@ -93,3 +93,32 @@ class GeminiClient:
             raise ValueError(f"expected {(len(texts), emb.dimensions)} embeddings, got {vectors.shape}")
         norms = np.linalg.norm(vectors, axis=1, keepdims=True)
         return vectors / np.where(norms == 0, 1, norms)
+
+    def generate_json(
+        self,
+        model: str,
+        system: str,
+        prompt: str,
+        schema,
+        temperature: float,
+        max_output_tokens: int,
+        thinking_level: str | None = None,
+    ) -> tuple[str, dict]:
+        """Generate a JSON response matching a pydantic schema; returns (text, usage)."""
+        thinking = self.types.ThinkingConfig(thinking_level=thinking_level.upper()) if thinking_level else None
+        config = self.types.GenerateContentConfig(
+            system_instruction=system,
+            temperature=temperature,
+            max_output_tokens=max_output_tokens,
+            response_mime_type="application/json",
+            response_schema=schema,
+            thinking_config=thinking,
+        )
+        result = self._call(
+            model, lambda: self.client.models.generate_content(model=model, contents=prompt, config=config)
+        )
+        usage = result.usage_metadata
+        return result.text or "", {
+            "input_tokens": getattr(usage, "prompt_token_count", None),
+            "output_tokens": getattr(usage, "candidates_token_count", None),
+        }
