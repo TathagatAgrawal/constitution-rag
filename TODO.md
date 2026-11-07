@@ -12,16 +12,18 @@ Pending work for Anuchhed (`constitution-rag`), grouped by area. The design is i
 ## Evaluation
 
 - [ ] **Review the 70 draft dev items** (`eval/gold/dev.jsonl`, `eval/gold/dev_multiturn.jsonl`); all are `needs_review: true`. Known issue: dev-038 lists only Bodo (entry 3) as required although entries 4, 10 and 18 answer it equally.
-- [ ] Record the `fix1` run (short quotes; fewer wrong "not in the text") in the change log in `eval/README.md`.
+- [x] Record the `fix1` run (after the prompt fixes) in `eval/README.md`.
 - [ ] Write the **locked test split** (~250 questions, never used for tuning) and choose the default retrieval configuration on it.
 - [ ] Validate an **LLM judge** for free-text correctness against ~100 hand-labelled answers (accept only if Cohen's kappa ≥ 0.6), from a different model family than the generator.
 - [ ] **CI regression gate** on answer quality using recorded model responses (no quota in CI).
 - [ ] Auto-generate a results page (`eval/RESULTS.md`) from the JSON files instead of copying tables by hand.
 - [ ] Investigate why Gemini was skipped for 3–8 answers per run (reasons are now stored in `fallback_errors`).
+- [ ] **Groq fallback fails on large prompts** (HTTP 413): Groq's free plan allows 8,000 tokens/minute and the largest prompts can exceed it in one request. Trim the context for Groq (fewer blocks) or reorder the fallback chain; the `fix1` run fell through to `gemini-3.8-flash` (20 requests/day) once.
 
 ## Answer quality
 
-- [ ] Shorter quotes: measure the `fix1` prompt change; if quotes are still long, trim them in the verifier to the words that support the statement.
+- [x] Shorter quotes: prompt change measured (23.3 → 10.2 words; 63% → 36% of the provision).
+- [ ] Remaining wrong "not in the text": "What are the three kinds of emergency?" (dev-027) still gets it although the context covers Articles 352, 356 and 360.
 - [ ] Wire in the **router model** for out-of-scope detection (today only the generator decides).
 - [ ] Calibrate the **"not in the text" threshold** from reranker scores on the dev split.
 - [ ] Multi-Article questions (weakest type): split into sub-questions and guarantee each its own retrieval slots.

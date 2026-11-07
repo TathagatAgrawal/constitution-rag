@@ -88,26 +88,27 @@ Latency and memory (Apple-silicon Mac, measured 2026-11-07): search itself is un
 
 ### Results: 7 November 2026 (dev split, 62 single-turn + 8 multi-turn items, draft gold)
 
-Run: `eval-answers --system full no_retrieval naive_rag --label baseline`; files `results/2026-11-07-answers-*-baseline.json`.
+Runs: `eval-answers --system full no_retrieval naive_rag --label baseline` (files `results/2026-11-07-answers-*-baseline.json`), then, **after the prompt fixes** described in the change log below, `eval-answers --system full --label fix1` (file `results/2026-11-07-answers-full-fix1.json`). The baselines were not re-run: the prompt fixes change only the full system's answer prompt. All four runs are scored with the same (corrected) gold data.
 
 | System | Right behaviour (95% CI) | Key facts (95% CI) | Citation precision | Citation recall | Statements passing checks | Quotes exact | Avg quote words | Share of provision quoted | p50 latency |
 |---|---|---|---|---|---|---|---|---|---|
-| **full** | **97%** (93–100%) | **98%** (95–100%) | 93% | **95%** | **99%** | **100%** | 23.3 | 63% | 2.8 s |
-| no_retrieval (A0) | 87% (77–95%) | 89% (81–97%) | 98% | 87% | 88% | 64% | 21.1 | 57% | 2.4 s |
-| naive_rag (A1) | 71% (60–82%) | 78% (66–88%) | 97% | 78% | 84% | 70% | 17.9 | 48% | 3.4 s |
+| **full**, before prompt fixes (`baseline`) | 97% (93%–100%) | 98% (95%–100%) | 93% | 95% | 99% | 100% | 23.3 | 63% | 2.8 s |
+| **full**, after prompt fixes (`fix1`) | 97% (93%–100%) | 95% (88%–100%) | 91% | 95% | 99% | 100% | 10.2 | 36% | 3.4 s |
+| no_retrieval (A0) | 87% (77%–95%) | 89% (81%–97%) | 98% | 87% | 88% | 64% | 21.1 | 57% | 2.4 s |
+| naive_rag (A1) | 71% (60%–82%) | 78% (66%–88%) | 97% | 78% | 84% | 70% | 17.9 | 48% | 3.4 s |
 
 Key facts by question type (generated from the results files):
 
-| Type | n | full | no_retrieval | naive_rag |
-|---|---|---|---|---|
-| adversarial | 4 | 100% | 75% | 75% |
-| amendment | 10 | 100% | 75% | 90% |
-| conceptual | 14 | 100% | 100% | 93% |
-| direct_lookup | 8 | 100% | 100% | 75% |
-| multi_article | 6 | 83% | 100% | 58% |
-| multi_turn | 8 | 100% | — | — |
-| omitted_pending | 4 | 100% | 50% | 50% |
-| schedule | 6 | 100% | 100% | 67% |
+| Type | n | full, before fixes | full, after fixes | no_retrieval | naive_rag |
+|---|---|---|---|---|---|
+| adversarial | 4 | 100% | 100% | 75% | 75% |
+| amendment | 10 | 100% | 90% | 75% | 90% |
+| conceptual | 14 | 100% | 100% | 100% | 93% |
+| direct_lookup | 8 | 100% | 88% | 100% | 75% |
+| multi_article | 6 | 83% | 83% | 100% | 58% |
+| multi_turn | 8 | 100% | 100% | — | — |
+| omitted_pending | 4 | 100% | 100% | 50% | 50% |
+| schedule | 6 | 100% | 100% | 100% | 67% |
 
 What this shows:
 
@@ -117,6 +118,16 @@ What this shows:
 - **Follow-ups work**: all 8 multi-turn items answered with every key fact.
 - **Two weaknesses of the full system** (the target of the next change): quotes are long (23 words, 63% of the cited provision on average), and twice the model answered "not in the text" although its context contained the answer (the three kinds of emergency; which amendment inserted the Tenth Schedule).
 - Baseline fallbacks: Gemini did not answer 3 (`full`), 5 (`no_retrieval`) and 8 (`naive_rag`) questions, which Groq `gpt-oss-120b` answered instead. The reasons were not recorded in this run; later runs store them per answer (`fallback_errors`).
+
+### Effect of the prompt fixes (`fix1`)
+
+The prompt change asked for short exact quotes (3–15 words) instead of whole sentences, used "not in the text" only when nothing in the context bears on the question, and told the model that amendment notes are the official record of amendments and dates.
+
+- **Quotes: fixed.** Average quote length fell from **23.3 to 10.2 words**, and the share of the cited provision a quote covers from **63% to 36%**, so the highlight in the source panel now points at the words that matter. Quotes still match the official text exactly (100%).
+- **"Not in the text" when the answer was there: half fixed.** "Which amendment inserted it?" (follow-up about the Tenth Schedule, dev-mt-007) is now answered correctly. "What are the three kinds of emergency?" (dev-027) still gets "not in the text".
+- **Key facts: 98% → 95%, within noise** (overlapping 95% intervals; two questions). One is a genuine omission: the answer to "What does Article 368(1) say?" (dev-007) no longer mentions "constituent power". The other (dev-035, "Which amendment added the Tenth Schedule?") was answered by the **fallback model** Groq `gpt-oss-120b`, which wrongly said the text does not say; Gemini had been skipped for that question.
+- **Right behaviour 97%, citation recall 95%, statements passing checks 99%: unchanged.** Citation precision 93% → 91%. Median latency rose from 2.8 s to 3.4 s.
+- **Fallback chain weakness found:** in this run one Groq call failed with HTTP 413 (request too large). Groq's free plan allows 8,000 tokens per minute, and the largest prompts (up to ~6,000 tokens of context plus instructions and schema) can exceed that in a single request, so the Groq fallback fails on exactly the large-context questions. The answer then fell through to `gemini-3.8-flash`.
 
 ### Measurement corrections made before reading these results
 
@@ -128,6 +139,7 @@ The first scoring pass used exact phrases for key facts and so marked some corre
 | dev-012 | "war or external aggression or armed rebellion" | three facts: "war", "external aggression", "armed rebellion" | punctuation differences |
 | dev-040 | "Sanskrit" | `twenty-two \| 22` | the question asks how many languages |
 | dev-060, dev-061 | "does not exist" | `does not exist \| does not contain \| no article … \| no such article` | the old wording matched only the full system's template |
+| dev-018 | "sentence of death" | `sentence of death \| sentences of death` | plural form of the same fact (found while reading the `fix1` run; all runs re-scored) |
 | scoring | dates matched only "1 April 2010" | also "April 1, 2010"; non-breaking hyphens treated as hyphens | equally correct spellings |
 
 Effect: full 93% → 98% key facts; no_retrieval 83% → 89%; naive_rag 70% → 78%. The ranking did not change.
@@ -136,5 +148,5 @@ Effect: full 93% → 98% key facts; no_retrieval 83% → 89%; naive_rag 70% → 
 
 | Date | Change | Run label | Result |
 |---|---|---|---|
-| 2026-11-07 | Baseline | `baseline` | see above |
-| 2026-11-07 | Prompt: quotes must be short phrases (3–15 words); "not in the text" only when nothing in the context bears on the question; amendment notes are authoritative | `fix1` | _pending (run in progress)_ |
+| 2026-11-07 | Baseline (before prompt fixes) | `baseline` | see above |
+| 2026-11-07 | Prompt: quotes must be short phrases (3–15 words); "not in the text" only when nothing in the context bears on the question; amendment notes are authoritative | `fix1` | Run after the prompt fixes: quotes 23.3 → 10.2 words (63% → 36% of the provision); key facts 98% → 95% (within noise); behaviour 97% → 97%; one of two wrong "not in the text" answers fixed. **Kept.** |
