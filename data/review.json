@@ -1,0 +1,11 @@
+{
+  "edition": "2026-09-10",
+  "about": "Known source quirks found by the validation report and reviewed by hand. Listed provisions are kept exactly as printed but stored with verified=0, so answers citing them show 'text under verification'.",
+  "unverified": [
+    {
+      "id": "sch:6:para:4:cl:5:sub:a~2",
+      "reason": "The edition prints a second '(a)' after '(c)' in Sixth Schedule paragraph 4(5)(iii) (page 320); '(d)' is expected. Kept as printed.",
+      "reviewed": "2026-11-07"
+    }
+  ]
+}

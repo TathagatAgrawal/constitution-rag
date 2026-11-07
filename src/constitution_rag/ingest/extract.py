@@ -304,4 +304,36 @@ def extract(pdf_path: Path, first_page: int = 0, last_page: int | None = None) -
     """Extract and classify pages [first_page, last_page) of the PDF."""
     with pdfplumber.open(pdf_path) as pdf:
         pages = pdf.pages[first_page:last_page]
-        return [extract_page(p, first_page + i) for i, p in enumerate(pages)]
+        result = [extract_page(p, first_page + i) for i, p in enumerate(pages)]
+    _merge_footnote_continuations(result)
+    return result
+
+
+_CONTINUE = re.compile(r"^\(?\s*Foot-?\s?note\s+Contin", re.I)
+
+
+def _merge_footnote_continuations(pages: list[Page]) -> None:
+    """Move whole-page footnote continuations back into the footnote they continue.
+
+    A long footnote (the Sixth Schedule's Assam modifications, which quote
+    paragraphs 3A and 3B) runs over following pages labelled "(Foot-note
+    Continue)". Those pages are set entirely in small type; their leading
+    small-type lines are appended to the last footnote before them.
+    """
+    continuing = False
+    last_footnote: Footnote | None = None
+    for page in pages:
+        starts = bool(page.body) and bool(_CONTINUE.match(page.body[0].text))
+        if (starts or continuing) and last_footnote is not None and page.body and page.body[0].size < 13.5:
+            k = 0
+            while k < len(page.body) and page.body[k].size < 13.5:
+                text = page.body[k].text
+                if not _CONTINUE.match(text):
+                    last_footnote.text = _join(last_footnote.text, text)
+                k += 1
+            page.body = page.body[k:]
+            continuing = not page.body
+        else:
+            continuing = False
+        if page.footnotes:
+            last_footnote = page.footnotes[-1]

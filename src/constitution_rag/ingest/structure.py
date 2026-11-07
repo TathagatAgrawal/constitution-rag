@@ -32,6 +32,9 @@ ORDINALS = [
     "ELEVENTH",
     "TWELFTH",
 ]
+# Schedules whose paragraphs have bold headings; their other numbered lines (e.g.
+# the table rows in the Sixth Schedule's paragraph 20) are not new paragraphs.
+HEADED_SCHEDULES = {5, 6, 10}
 # Schedules whose numbered units are list entries rather than headed paragraphs.
 ENTRY_SCHEDULES = {1, 4, 7, 8, 9, 11, 12}
 
@@ -44,16 +47,18 @@ _APPENDIX = re.compile(r"^APPENDIX ([IVX]+)\.?\s*[—–-]?\s*(.*)$")
 _SCHED_PART = re.compile(r"^PART ([A-Z])$")
 _SCHED_ROMAN_PART = re.compile(r"^([IVX]+)\.\s+(THE [A-Z ]+)$")
 _LIST = re.compile(r"^List ([IVX]+)\s*[—–-]\s*(.*)$")
-_NUMBERED = re.compile(r"^(\d{1,3}[A-Z]{0,3})(?:\.\]?|\*)")
+# "371-I." and "243Z-I." are printed with a hyphen; numbers are normalised without it.
+_NUMBERED = re.compile(r"^(\d{1,3}(?:[A-Z]{0,2}-?[A-Z])?)(?:\.\]?|\*)")
 _ARTICLE_REFS = re.compile(r"^\(?Articles? \d")
-_BOLD_NUMBER = re.compile(r"^\d{1,3}[A-Z]{0,3}\b")
+_BOLD_NUMBER = re.compile(r"^\d{1,3}(?:[A-Z]{0,2}-?[A-Z])?\b")
 _CLAUSE = re.compile(r"^\((\d{1,2}[A-Z]{0,2})\)")
 _SUBCLAUSE = re.compile(r"^\(([a-z]{1,3})\)")
+_CLAUSE_THEN_SUB = re.compile(r"^((?:\{\^[^}]+\}|\[)*\(\d{1,2}[A-Z]{0,2}\)\s*)((?:\{\^[^}]+\}|\[)*\((a)\).*)$")
 _PROVISO = re.compile(r"^Provided\b")
 _EXPLANATION = re.compile(r"^Explanation\b")
-_DASH = re.compile(r"\.?\]?\.?\s*[—–]")
+_DASH = re.compile(r"\.?\]?\.?\s*[—–]|\.-(?=\s|$)")
 _ROMAN = re.compile(r"^(?=[ivxl]+$)l?x{0,3}(ix|iv|v?i{0,3})$")
-_TERMINAL = re.compile(r"([;:.,—–\]]|\bor|\band)\s*$")
+_TERMINAL = re.compile(r"([;:.,—–\]*]|\bor|\band)\s*$")
 
 
 @dataclass
@@ -129,7 +134,11 @@ class Parser:
         self.current: Provision | None = None
         self.pending_title: Provision | None = None
         self.title_lines = 0
+        self.heading_first = False
         self.form_base = ""
+        # Markers on lines that are not stored themselves (group headings, omitted
+        # sub-headings); they are attached to the next provision opened.
+        self.orphans: list[str] = []
         self.heading_open = False
 
     # -- node helpers -------------------------------------------------------
@@ -148,6 +157,9 @@ class Parser:
         if parent is not None:
             node.parent_id = parent.id
             parent.children.append(node.id)
+        if self.orphans and node.kind in ("article", "paragraph", "entry", "form"):
+            node.heading = "".join(re.findall(r"\{\^[^}]+\}", "".join(self.orphans))) + node.heading
+            self.orphans = []
         self.nodes[node.id] = node
         self.indent[node.id] = self.line_indent
         return node
@@ -239,6 +251,7 @@ class Parser:
         self.current = node
         self.stack = [(0, node)]
         self.heading_open = True
+        self.heading_first = True
         return node
 
     def open_entry(self, number: str, page: int, kind: str | None = None) -> Provision:
@@ -304,7 +317,17 @@ class Parser:
         t0 = lead_stripped(plain(line.text)).strip()
         page = line.page
         self.line_indent = line.x0 - self.margins.get(page, 79.7)
+        nxt_is_heading = (
+            nxt is not None and nxt.bold_chars > 2 and bool(_NUMBERED.match(lead_stripped(plain(nxt.text))))
+        )
         if not t0:
+            # A bare "{^2}* * * *" line marks omitted text. Before a heading it belongs
+            # to what follows (e.g. an omitted sub-heading); otherwise to the current text.
+            if "{^" in text:
+                if self.current is not None and not nxt_is_heading:
+                    self.append_text(self.current, text, page)
+                else:
+                    self.orphans.append(text)
             return
 
         if t0 == "PREAMBLE":
@@ -320,12 +343,15 @@ class Parser:
             return
         if m := _SCHEDULE.match(t0):
             self.open_schedule(m.group(1), m.group(2).strip(" .—"), page)
+            self._keep_lead_markers(text, self.nodes[self.schedule_id])
             return
         if self.region in ("preamble", "articles", "front") and (m := _PART.match(t0)):
             self.open_part(m.group(1), page)
+            self._keep_lead_markers(text)
             return
         if self.region == "articles" and (m := _CHAPTER.match(t0)):
             self.open_chapter(m.group(1), m.group(2).strip(), page)
+            self._keep_lead_markers(text)
             return
         if self.region == "schedules":
             # The Sixth Schedule's "PART I/II" are rows of the table in paragraph 20.
@@ -347,21 +373,22 @@ class Parser:
             else:
                 self.form_base = label
             self.pending_title = None
-            self.open_entry(label, page, kind="form")
+            node = self.open_entry(label, page, kind="form")
+            node.heading = "".join(re.findall(r"\{\^[^}]+\}", text)) + node.heading
             return
 
         # Titles that follow a Part/Chapter/Schedule heading line, e.g. "FUNDAMENTAL RIGHTS",
         # and a Schedule's "[Articles 1 and 4]" line. Titles are centred or bold.
         if self.pending_title is not None and not _NUMBERED.match(t0):
             if _ARTICLE_REFS.match(t0):
-                self.pending_title.text = _join(self.pending_title.text, plain(text).strip())
+                self.pending_title.text = _join(self.pending_title.text, text.strip())
                 return
             letters = [c for c in t0 if c.isalpha()]
             upper = bool(letters) and all(c.isupper() for c in letters)
             mostly_bold = line.bold_chars > 0.5 * len(t0.replace(" ", ""))
             first_title = self.pending_title.kind in ("schedule", "part") and line.x0 > 150 and not self.title_lines
             if (upper or mostly_bold or first_title) and len(t0) < 90 and self.title_lines < 4:
-                self.pending_title.heading = _join(self.pending_title.heading, plain(text).strip())
+                self.pending_title.heading = _join(self.pending_title.heading, text.strip())
                 self.title_lines += 1
                 return
             # A Title-case centred line after a Part/Chapter title is a group heading.
@@ -382,6 +409,7 @@ class Parser:
         ):
             self.close_unit()
             self.group = t0.strip("[]")
+            self.orphans += re.findall(r"\{\^[^}]+\}", text)
             return
 
         # Bold numbered heading: an Article, or a headed Schedule paragraph.
@@ -390,7 +418,7 @@ class Parser:
         # Schedule paragraph headings are bold but their numbers sometimes are not.
         if m and line.bold_chars >= 2 and (bold_number or (self.region == "schedules" and line.bold_chars >= 4)):
             if self.region in ("articles", "schedules"):
-                node = self.open_article(m.group(1), page)
+                node = self.open_article(m.group(1).replace("-", ""), page)
                 self._heading_line(node, text, page)
                 self.pending_title = None
                 return
@@ -405,10 +433,11 @@ class Parser:
             self.region == "schedules"
             and m
             and self.sched_container
+            and self.schedule not in HEADED_SCHEDULES
             and (self._starts_block(line, prev) or self.line_indent > 15)
         ):
             self.pending_title = None
-            node = self.open_entry(m.group(1), page)
+            node = self.open_entry(m.group(1).replace("-", ""), page)
             self.append_text(node, text, page)
             return
 
@@ -421,8 +450,7 @@ class Parser:
         self.pending_title = None
         if self.region != "appendices" and self._starts_block(line, prev):
             if m := _CLAUSE.match(t0):
-                node = self.open_child("clause", m.group(1), 1, page)
-                self.append_text(node, text, page)
+                self.open_clause(m.group(1), text, page)
                 return
             if m := _SUBCLAUSE.match(t0):
                 kind, level = self.classify_paren(m.group(1))
@@ -439,6 +467,13 @@ class Parser:
                 return
         self.append_text(self.current, text, page)
 
+    def _keep_lead_markers(self, text: str, node: Provision | None = None) -> None:
+        """Carry markers printed on a Part/Chapter/Schedule heading line into its heading."""
+        node = node or self.pending_title
+        markers = "".join(re.findall(r"\{\^[^}]+\}", text))
+        if node is not None and markers:
+            node.heading = markers + node.heading
+
     def _starts_block(self, line: Line, prev: Line | None) -> bool:
         """Decide whether a pattern-matching line really starts a new block.
 
@@ -449,15 +484,17 @@ class Parser:
         if prev is None:
             return True
         prev_text = plain(prev.text).rstrip()
-        return bool(_TERMINAL.search(prev_text)) or line.x0 > prev.x0 + 8 or prev.bold_chars > 2
+        # A centred previous line is a title ("Languages"), so this line starts a block.
+        return bool(_TERMINAL.search(prev_text)) or line.x0 > prev.x0 + 8 or prev.x0 > line.x0 + 40
 
     def _heading_line(self, node: Provision, text: str, page: int) -> None:
         """Accumulate a bold heading until its closing dash, then start the body."""
         body = plain(text)
         raw = text
-        if not node.heading:
+        if self.heading_first:
+            self.heading_first = False
             # Drop the leading number ("21A." / "[21A.") but keep any markers.
-            raw = re.sub(r"^((?:\{\^[^}]+\}|\[|\s)*)\d{1,3}[A-Z]{0,3}\.\]?\s*", r"\1", raw)
+            raw = re.sub(r"^((?:\{\^[^}]+\}|\[|\*|\s)*)\d{1,3}(?:[A-Z]{0,2}-?[A-Z])?\.\]?\s*", r"\1", raw)
         dash = _DASH.search(plain(raw)) if body else None
         if dash is None:
             node.heading = _join(node.heading, raw.strip())
@@ -466,7 +503,7 @@ class Parser:
         # Split the marker-bearing text at the same dash.
         idx = _find_dash(raw)
         head, rest = raw[:idx], raw[idx:]
-        rest = re.sub(r"^\.?\]?\.?\s*[—–]\s*", "", rest)
+        rest = re.sub(r"^(?:\.?\]?\.?\s*[—–]|\.-)\s*", "", rest)
         node.heading = _join(node.heading, head.strip()).strip()
         self.heading_open = False
         if re.match(r"^\]?\s*Omitted\b", plain(rest).strip()) or plain(node.heading).startswith("["):
@@ -476,15 +513,28 @@ class Parser:
             return
         t0 = lead_stripped(plain(rest))
         if m := _CLAUSE.match(t0):
-            child = self.open_child("clause", m.group(1), 1, page)
-            self.append_text(child, rest, page)
+            self.open_clause(m.group(1), rest, page)
         else:
             self.append_text(node, rest, page)
+
+    def open_clause(self, label: str, text: str, page: int) -> None:
+        """Open clause (n); if the line continues straight into "(a)", open that too.
+
+        Some clauses are printed as "(2)(a) There shall be ..." or "[(7) (a)]".
+        """
+        clause = self.open_child("clause", label, 1, page)
+        m = _CLAUSE_THEN_SUB.match(text)
+        if not m:
+            self.append_text(clause, text, page)
+            return
+        self.append_text(clause, m.group(1).strip(), page)
+        sub = self.open_child("subclause", m.group(3), 2, page)
+        self.append_text(sub, m.group(2), page)
 
 
 def _find_dash(text: str) -> int:
     """Return the index where the heading/body separator dash sequence starts."""
-    m = re.search(r"\.?\]?\.?\s*[—–]", text)
+    m = _DASH.search(text)
     return m.start() if m else len(text)
 
 
