@@ -19,7 +19,7 @@ def raw():
 def test_project_settings_are_valid():
     """The committed settings file loads and validates."""
     cfg = config.load()
-    assert cfg.models.generator.model == "gemini-3.8-flash"
+    assert cfg.models.generator.model == "gemini-3.5-flash-lite"
     assert cfg.reranking.strategy == "cross_encoder"
 
 

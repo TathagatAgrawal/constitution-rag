@@ -22,17 +22,19 @@ models:
   # Writes the cited answer. On quota errors (HTTP 429) or outages the pipeline
   # walks down `fallbacks` in order; if all fail it switches to lookup-only mode
   # (shows the retrieved provisions without a summary).
+  # gemini-3.8-flash would be the strongest free model, but its free tier allows
+  # only 20 requests/day, so it is the last fallback rather than the primary.
   generator:
     provider: gemini
-    model: gemini-3.8-flash
-    thinking_level: low          # 3.8 Flash supports low/medium/high, not minimal
+    model: gemini-3.5-flash-lite
+    thinking_level: low
     temperature: 0.2
     max_output_tokens: 2048
     fallbacks:
-      - provider: gemini
-        model: gemini-3.5-flash-lite
       - provider: groq
         model: openai/gpt-oss-120b
+      - provider: gemini
+        model: gemini-3.8-flash
 
   # Classifies questions the deterministic rules cannot route. Cheapest model,
   # strict JSON output, so the Flash quota is kept for answers.
