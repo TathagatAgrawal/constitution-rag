@@ -11,7 +11,7 @@ The full design (sources, models, architecture, retrieval, citation verification
 | Phase | State |
 |---|---|
 | 1. Ingestion: official PDF → provision tree + amendment history | **Done** (this README) |
-| 2. Retrieval + evaluation v0 | Next |
+| 2. Retrieval + evaluation v0 | **In progress**: chunking, BM25, reference lookup, draft dev set and metrics done; dense/hybrid and reranking need an API key |
 | 3. Answers with verified citations | Planned |
 | 4. Deployment | Not started (deliberately) |
 
@@ -59,6 +59,18 @@ Amendment history:
   - [omitted] Constitution (Thirty-sixth Amendment) Act, 1975 s. 5 (1975-04-26)
 ```
 
+## Retrieval (Phase 2, so far)
+
+- **Chunking** follows citation units: short Articles whole, long ones per clause (provisos stay with their clause), each Schedule entry separately, plus an amendment-history chunk per unit written as sentences. 2,069 chunks, all under the embedding model's 2,048-token input limit.
+- **BM25 keyword search** with SQLite FTS5 (Porter stemming, headings weighted higher), built into the same corpus file.
+- **Deterministic reference lookup**: "Art. 19(1)(a)", "clause (2) of article 19", "Articles 14 to 18", "State List entry 2", "Tenth Schedule para 4", "42nd Amendment", "Part IVA" and "अनुच्छेद 21" resolve straight to provision ids; "Article 400" or "Article 21C" are reported as non-existent instead of searched for.
+- **Evaluation**: a draft 62-question dev set across 10 question types, validated against the corpus, with Recall@k, MRR, nDCG@10 and bootstrap confidence intervals. See [eval/README.md](eval/README.md) for results and the review status of the questions.
+
+```bash
+uv run constitution-rag search "Is police a state subject?"
+uv run constitution-rag eval-retrieval
+```
+
 ## Known limitations (ingestion)
 
 - The First and Fourth Schedules are two-column tables; entries are captured but the column text is interleaved (state names mixed with territory descriptions). Column-aware extraction is planned.
@@ -69,9 +81,12 @@ Amendment history:
 ```text
 src/constitution_rag/
   ingest/      sources (pinned PDF), extract (char-level), structure (tree), footnotes (events), toc, build
+  retrieval/   chunker, lexical (BM25), refparser (exact references), aliases, retriever configs
+  evaluation/  dataset validation, metrics, retrieval evaluation
   refs.py      citation strings and breadcrumbs
   store.py     SQLite schema and access
-  cli.py       `constitution-rag ingest | show`
+  cli.py       `constitution-rag ingest | show | search | eval-retrieval`
 tests/         unit tests + golden tests on the built corpus
+eval/          gold questions and saved results
 data/review.json  hand-reviewed source quirks
 ```

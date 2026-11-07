@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import sqlite3
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,6 +23,7 @@ from constitution_rag.ingest.sources import PRIMARY, Source, fetch
 from constitution_rag.ingest.structure import Provision, parse, plain
 from constitution_rag.ingest.toc import parse_toc, reconcile
 from constitution_rag.refs import breadcrumb, display_ref
+from constitution_rag.retrieval.chunker import Chunker, write_chunks
 
 PARSER_VERSION = "1"
 UNIT_KINDS = {"preamble", "article", "paragraph", "entry", "form", "appendix"}
@@ -243,6 +245,17 @@ def build(
     }
     db = out_dir / f"corpus-{source.edition_date}.sqlite"
     store.write(db, meta, rows, events.values(), links)
+    con = sqlite3.connect(db)
+    try:
+        chunks = Chunker(con).chunks()
+        write_chunks(con, chunks)
+    finally:
+        con.close()
+    report["chunks"] = {
+        "count": len(chunks),
+        "by_level": dict(Counter(c.level for c in chunks)),
+        "max_tokens_est": max(c.token_est for c in chunks),
+    }
     store.dump_json(report, out_dir / f"validation-{source.edition_date}.json")
     (out_dir / f"validation-{source.edition_date}.md").write_text(report_markdown(report))
     report["database"] = str(db)

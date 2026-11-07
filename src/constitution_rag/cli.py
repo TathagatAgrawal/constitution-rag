@@ -53,6 +53,37 @@ def cmd_show(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_search(args: argparse.Namespace) -> int:
+    """Run a retrieval configuration for a query and print ranked provisions."""
+    from constitution_rag.retrieval.retriever import Retriever
+
+    con = store.connect(Path(args.db))
+    res = Retriever(con, args.config).retrieve(args.query)
+    for ref in res.references:
+        state = "found" if ref.exists else "NOT FOUND"
+        print(f"reference {ref.mention.raw!r}: {state} {ref.id or ''} {ref.note}".rstrip())
+    for rank, (pid, score) in enumerate(zip(res.provisions[: args.k], res.scores, strict=False), 1):
+        row = con.execute("SELECT display_ref, heading, text FROM provisions WHERE id = ?", (pid,)).fetchone()
+        label = "exact" if score == float("inf") else f"{score:.2f}"
+        print(f"{rank:2}. [{label}] {row['display_ref']} — {row['heading']}  {row['text'][:90]}")
+    return 0
+
+
+def cmd_eval_retrieval(args: argparse.Namespace) -> int:
+    """Evaluate retrieval configurations on a gold split and save results."""
+    from constitution_rag.evaluation import retrieval_eval
+
+    results = []
+    for config in args.config:
+        result = retrieval_eval.evaluate(Path(args.db), Path(args.gold), config)
+        path = retrieval_eval.save(result)
+        print(f"saved {path}")
+        results.append(result)
+    print()
+    print(retrieval_eval.markdown(results))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Entry point for the ``constitution-rag`` command."""
     parser = argparse.ArgumentParser(prog="constitution-rag")
@@ -65,6 +96,17 @@ def main(argv: list[str] | None = None) -> int:
     show.add_argument("id")
     show.add_argument("--db", default=str(DEFAULT_DB))
     show.set_defaults(func=cmd_show)
+    srch = sub.add_parser("search", help="retrieve provisions for a question (no LLM)")
+    srch.add_argument("query")
+    srch.add_argument("--config", default="lookup+bm25+aliases")
+    srch.add_argument("-k", type=int, default=8)
+    srch.add_argument("--db", default=str(DEFAULT_DB))
+    srch.set_defaults(func=cmd_search)
+    ev = sub.add_parser("eval-retrieval", help="evaluate retrieval configs on a gold split")
+    ev.add_argument("--config", nargs="+", default=["bm25", "lookup+bm25", "lookup+bm25+aliases"])
+    ev.add_argument("--gold", default="eval/gold/dev.jsonl")
+    ev.add_argument("--db", default=str(DEFAULT_DB))
+    ev.set_defaults(func=cmd_eval_retrieval)
     args = parser.parse_args(argv)
     return args.func(args)
 
