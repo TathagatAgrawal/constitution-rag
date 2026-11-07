@@ -89,8 +89,12 @@ reranking:
   strategy: cross_encoder
   cross_encoder:
     model: BAAI/bge-reranker-v2-m3
-    runtime: onnx-int8           # run locally on CPU
+    # torch: PyTorch on the Apple GPU / CUDA / CPU (development). onnx-int8 is the
+    # planned serving runtime for a CPU-only container (not implemented yet).
+    runtime: torch
     max_length: 512
+    precision: float16           # on GPU: 1.1 GB, ~430 ms per 40 pairs on an M-series Mac; same ranking as float32
+    batch_size: 16
   llm_listwise:
     # Used only if strategy is llm_listwise (costs generator-class quota).
     provider: gemini

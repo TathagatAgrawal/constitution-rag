@@ -132,6 +132,9 @@ class CrossEncoder(Strict):
     model: str
     runtime: Literal["onnx-int8", "onnx-fp32", "torch"]
     max_length: int = Field(gt=0)
+    # float16 on a GPU (MPS/CUDA); CPUs always use float32.
+    precision: Literal["float16", "float32"] = "float16"
+    batch_size: int = Field(default=16, gt=0)
 
 
 class Reranking(Strict):

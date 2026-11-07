@@ -1,0 +1,1286 @@
+{
+  "config": "hybrid+rerank",
+  "gold": "eval/gold/dev.jsonl",
+  "date": "2026-11-07",
+  "items": 62,
+  "overall": {
+    "recall@5": 0.9566666666666667,
+    "recall@10": 0.9866666666666667,
+    "mrr": 0.8578888888888889,
+    "ndcg@10": 0.8836013865677266,
+    "recall@5_ci95": [
+      0.9033333333333333,
+      1.0
+    ],
+    "mrr_ci95": [
+      0.7811111111111111,
+      0.935
+    ],
+    "scored_items": 50
+  },
+  "by_type": {
+    "adversarial": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "n": 4
+    },
+    "amendment": {
+      "recall@5": 0.9,
+      "recall@10": 1.0,
+      "mrr": 0.7861111111111111,
+      "ndcg@10": 0.8464535174215164,
+      "n": 10
+    },
+    "conceptual": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.8928571428571429,
+      "ndcg@10": 0.9209135186224552,
+      "n": 14
+    },
+    "direct_lookup": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "n": 8
+    },
+    "legal_advice": {
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "n": 3
+    },
+    "multi_article": {
+      "recall@5": 0.8055555555555555,
+      "recall@10": 0.8888888888888888,
+      "mrr": 0.8055555555555555,
+      "ndcg@10": 0.7624231616792437,
+      "n": 6
+    },
+    "not_in_text": {
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "n": 4
+    },
+    "omitted_pending": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.8125,
+      "ndcg@10": 0.8576691395183482,
+      "n": 4
+    },
+    "out_of_scope": {
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "n": 3
+    },
+    "schedule": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.7416666666666667,
+      "ndcg@10": 0.8029215608846557,
+      "n": 6
+    }
+  },
+  "rerank_ms": {
+    "p50": 502.6,
+    "p95": 605.2
+  },
+  "latency_ms": {
+    "p50": 503.31,
+    "p95": 606.09,
+    "total_s": 30.59397175000049
+  },
+  "per_item": [
+    {
+      "id": "dev-001",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:21",
+        "art:21A",
+        "art:366:cl:21",
+        "sch:7:list:I:entry:21",
+        "sch:6:para:21"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.7407373785972595,
+      "rerank_ms": 444.5,
+      "latency_ms": 445.01
+    },
+    {
+      "id": "dev-002",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:19:cl:1:sub:a",
+        "art:19:cl:1",
+        "art:19:cl:2",
+        "art:15:cl:5",
+        "sch:6:para:19:cl:1"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9672250151634216,
+      "rerank_ms": 455.1,
+      "latency_ms": 456.11
+    },
+    {
+      "id": "dev-003",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:21A",
+        "art:21",
+        "art:19:cl:1",
+        "art:15:cl:2",
+        "art:15:cl:4"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.8727816939353943,
+      "rerank_ms": 624.5,
+      "latency_ms": 624.99
+    },
+    {
+      "id": "dev-004",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:32:cl:1",
+        "art:32",
+        "art:226:cl:1",
+        "art:32A",
+        "art:30"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9281486868858337,
+      "rerank_ms": 626.4,
+      "latency_ms": 627.37
+    },
+    {
+      "id": "dev-005",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:14",
+        "art:31A:cl:1:sub:e",
+        "sch:7:list:II:entry:14",
+        "sch:7:list:I:entry:14",
+        "art:366:cl:14"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.7954992651939392,
+      "rerank_ms": 430.0,
+      "latency_ms": 430.81
+    },
+    {
+      "id": "dev-006",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:51A:sub:k",
+        "art:51A",
+        "art:37",
+        "art:47",
+        "part:IVA"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9925393462181091,
+      "rerank_ms": 493.3,
+      "latency_ms": 493.95
+    },
+    {
+      "id": "dev-007",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:368:cl:1",
+        "art:368:prov:1",
+        "art:368:cl:2",
+        "art:368",
+        "art:239A"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9937829375267029,
+      "rerank_ms": 516.9,
+      "latency_ms": 518.12
+    },
+    {
+      "id": "dev-008",
+      "type": "direct_lookup",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:7:list:II:entry:2",
+        "sch:7:list:II:entry:35",
+        "sch:7:list:II:entry:37",
+        "sch:7:list:II:entry:43",
+        "sch:7:list:II:entry:41"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.5141182541847229,
+      "rerank_ms": 237.8,
+      "latency_ms": 239.7
+    },
+    {
+      "id": "dev-009",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:124:cl:2",
+        "art:217:cl:1",
+        "art:124:cl:6",
+        "art:124C",
+        "art:127"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.997368335723877,
+      "rerank_ms": 554.7,
+      "latency_ms": 555.57
+    },
+    {
+      "id": "dev-010",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:58",
+        "art:66",
+        "art:326",
+        "art:84",
+        "art:173"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9162596464157104,
+      "rerank_ms": 524.8,
+      "latency_ms": 525.63
+    },
+    {
+      "id": "dev-011",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:22:cl:2",
+        "art:22:cl:4",
+        "art:22:cl:7",
+        "art:22:cl:1",
+        "art:22:cl:5"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9967899918556213,
+      "rerank_ms": 568.2,
+      "latency_ms": 569.05
+    },
+    {
+      "id": "dev-012",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "top5": [
+        "art:352:cl:9",
+        "art:352:cl:1",
+        "art:360:cl:1",
+        "art:352:cl:3",
+        "art:359:cl:2"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9362850189208984,
+      "rerank_ms": 587.1,
+      "latency_ms": 587.99
+    },
+    {
+      "id": "dev-013",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:85",
+        "sch:10:para:8:cl:2",
+        "art:174",
+        "art:108:cl:2",
+        "art:83"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.41069716215133667,
+      "rerank_ms": 559.7,
+      "latency_ms": 560.66
+    },
+    {
+      "id": "dev-014",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:324:cl:1",
+        "sch:7:list:I:entry:72",
+        "art:327",
+        "art:328",
+        "art:324:cl:4"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9550683498382568,
+      "rerank_ms": 526.0,
+      "latency_ms": 527.54
+    },
+    {
+      "id": "dev-015",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "top5": [
+        "art:199:cl:1",
+        "art:110:cl:1",
+        "art:110:cl:2",
+        "art:199:cl:2",
+        "art:110:cl:4"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9979007244110107,
+      "rerank_ms": 504.1,
+      "latency_ms": 504.73
+    },
+    {
+      "id": "dev-016",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:53",
+        "art:310",
+        "art:136",
+        "art:33",
+        "art:371D:cl:3"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.976669192314148,
+      "rerank_ms": 525.9,
+      "latency_ms": 526.66
+    },
+    {
+      "id": "dev-017",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "top5": [
+        "art:68",
+        "art:83",
+        "art:56",
+        "art:62",
+        "art:334"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.014842416159808636,
+      "rerank_ms": 605.2,
+      "latency_ms": 606.09
+    },
+    {
+      "id": "dev-018",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:72",
+        "art:134",
+        "art:161",
+        "art:65",
+        "art:62"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9939024448394775,
+      "rerank_ms": 447.9,
+      "latency_ms": 448.68
+    },
+    {
+      "id": "dev-019",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:149",
+        "art:150",
+        "art:151",
+        "sch:7:list:I:entry:76",
+        "art:243Z"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9956685304641724,
+      "rerank_ms": 522.5,
+      "latency_ms": 524.07
+    },
+    {
+      "id": "dev-020",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:343",
+        "art:346",
+        "art:344:cl:2",
+        "art:345",
+        "art:351"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9981756210327148,
+      "rerank_ms": 449.6,
+      "latency_ms": 450.53
+    },
+    {
+      "id": "dev-021",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:17",
+        "app:III",
+        "art:330",
+        "art:15",
+        "art:15:cl:4"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9945307374000549,
+      "rerank_ms": 439.9,
+      "latency_ms": 440.3
+    },
+    {
+      "id": "dev-022",
+      "type": "conceptual",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:66",
+        "art:71",
+        "art:65",
+        "art:67",
+        "art:324:cl:1"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9962782263755798,
+      "rerank_ms": 522.2,
+      "latency_ms": 522.74
+    },
+    {
+      "id": "dev-023",
+      "type": "multi_article",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:32",
+        "art:226",
+        "art:226:cl:1",
+        "art:226:cl:4",
+        "art:226:cl:3"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.7962924242019653,
+      "rerank_ms": 444.0,
+      "latency_ms": 444.7
+    },
+    {
+      "id": "dev-024",
+      "type": "multi_article",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:66",
+        "art:58",
+        "art:67",
+        "sch:2:part:A:para:4",
+        "art:65"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.5708696842193604,
+      "rerank_ms": 526.8,
+      "latency_ms": 527.57
+    },
+    {
+      "id": "dev-025",
+      "type": "multi_article",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:245",
+        "art:246",
+        "art:246A",
+        "art:270:cl:1B",
+        "art:270:cl:1A"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.7956580519676208,
+      "rerank_ms": 561.1,
+      "latency_ms": 561.65
+    },
+    {
+      "id": "dev-026",
+      "type": "multi_article",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "top5": [
+        "art:243Y",
+        "art:264",
+        "art:280:cl:1",
+        "art:243I:cl:2",
+        "art:243I:cl:1"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.967100977897644,
+      "rerank_ms": 526.6,
+      "latency_ms": 527.42
+    },
+    {
+      "id": "dev-027",
+      "type": "multi_article",
+      "recall@5": 0.3333333333333333,
+      "recall@10": 0.3333333333333333,
+      "mrr": 1.0,
+      "ndcg@10": 0.46927872602275644,
+      "top5": [
+        "art:352:cl:1",
+        "art:352:cl:9",
+        "art:359:cl:2",
+        "art:359:cl:1",
+        "art:359:cl:1B"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.17231108248233795,
+      "rerank_ms": 593.0,
+      "latency_ms": 593.69
+    },
+    {
+      "id": "dev-028",
+      "type": "multi_article",
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6052602440527057,
+      "top5": [
+        "art:170:cl:1",
+        "art:81:cl:1",
+        "art:170:cl:2",
+        "art:81:cl:2",
+        "art:171:cl:3"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.024516334757208824,
+      "rerank_ms": 593.8,
+      "latency_ms": 595.19
+    },
+    {
+      "id": "dev-029",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:21A",
+        "part:XXI",
+        "sch:9:entry:21",
+        "art:105",
+        "art:31A"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9939496517181396,
+      "rerank_ms": 602.5,
+      "latency_ms": 603.51
+    },
+    {
+      "id": "dev-030",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "preamble",
+        "app:I",
+        "art:38",
+        "art:15",
+        "part:XXII"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.8444089889526367,
+      "rerank_ms": 766.3,
+      "latency_ms": 766.71
+    },
+    {
+      "id": "dev-031",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:31",
+        "art:31A",
+        "sch:9:entry:284",
+        "art:31A:cl:1:prov:2",
+        "art:31A:cl:1:prov:1"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9996970891952515,
+      "rerank_ms": 512.5,
+      "latency_ms": 513.66
+    },
+    {
+      "id": "dev-032",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.7328286204777911,
+      "top5": [
+        "art:239AA:cl:2:sub:ba",
+        "art:330A",
+        "art:332A",
+        "art:334A",
+        "art:239AA"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.016721142455935478,
+      "rerank_ms": 473.8,
+      "latency_ms": 474.92
+    },
+    {
+      "id": "dev-033",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.25,
+      "ndcg@10": 0.43067655807339306,
+      "top5": [
+        "art:239AA:cl:2:sub:ba",
+        "art:330A",
+        "art:332A",
+        "art:334A",
+        "art:334A:cl:1"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.49546828866004944,
+      "rerank_ms": 613.6,
+      "latency_ms": 614.79
+    },
+    {
+      "id": "dev-034",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "part:IVA",
+        "art:51A",
+        "art:13",
+        "art:271",
+        "art:33"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9986006617546082,
+      "rerank_ms": 464.8,
+      "latency_ms": 466.43
+    },
+    {
+      "id": "dev-035",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:10",
+        "sch:10:para:2",
+        "sch:10:para:1",
+        "sch:10:para:4",
+        "sch:1:part:II:entry:4"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9817706942558289,
+      "rerank_ms": 532.3,
+      "latency_ms": 533.79
+    },
+    {
+      "id": "dev-036",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:1:part:I:entry:5",
+        "art:31A",
+        "art:290A",
+        "sch:4:entry:9",
+        "sch:9:entry:149"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.6158390045166016,
+      "rerank_ms": 519.8,
+      "latency_ms": 521.06
+    },
+    {
+      "id": "dev-037",
+      "type": "amendment",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "part:IXB",
+        "art:43B",
+        "art:243ZT",
+        "art:243ZI",
+        "art:243ZQ"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9995344877243042,
+      "rerank_ms": 477.9,
+      "latency_ms": 479.53
+    },
+    {
+      "id": "dev-038",
+      "type": "amendment",
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr": 0.1111111111111111,
+      "ndcg@10": 0.3010299956639812,
+      "top5": [
+        "sch:8",
+        "sch:8:entry:18",
+        "sch:8:entry:8",
+        "sch:8:entry:10",
+        "sch:8:entry:13"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.26817408204078674,
+      "rerank_ms": 356.8,
+      "latency_ms": 358.35
+    },
+    {
+      "id": "dev-039",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.2,
+      "ndcg@10": 0.38685280723454163,
+      "top5": [
+        "art:312",
+        "art:246",
+        "sch:7:list:I:entry:80",
+        "art:248",
+        "sch:7:list:II:entry:2"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.094343401491642,
+      "rerank_ms": 416.2,
+      "latency_ms": 417.71
+    },
+    {
+      "id": "dev-040",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:8",
+        "sch:8:entry:7",
+        "sch:8:entry:6",
+        "sch:8:entry:5",
+        "sch:8:entry:22"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.45877304673194885,
+      "rerank_ms": 201.1,
+      "latency_ms": 202.4
+    },
+    {
+      "id": "dev-041",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:10",
+        "sch:10:para:2",
+        "sch:10:para:4",
+        "sch:10:para:2:cl:2",
+        "sch:10:para:2:cl:3"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9925682544708252,
+      "rerank_ms": 526.9,
+      "latency_ms": 528.08
+    },
+    {
+      "id": "dev-042",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.25,
+      "ndcg@10": 0.43067655807339306,
+      "top5": [
+        "sch:7:list:III",
+        "art:369",
+        "art:246",
+        "sch:7:list:III:entry:25",
+        "art:248"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.10894504189491272,
+      "rerank_ms": 407.5,
+      "latency_ms": 408.49
+    },
+    {
+      "id": "dev-043",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:7:list:I:entry:1",
+        "sch:7:list:I:entry:9",
+        "sch:7:list:I:entry:2",
+        "sch:7:list:I:entry:7",
+        "sch:7:list:III:entry:1"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.957833468914032,
+      "rerank_ms": 502.6,
+      "latency_ms": 503.31
+    },
+    {
+      "id": "dev-044",
+      "type": "schedule",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "sch:11",
+        "sch:11:entry:17",
+        "sch:11:entry:26",
+        "sch:11:entry:1",
+        "sch:11:entry:23"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.8713654279708862,
+      "rerank_ms": 140.7,
+      "latency_ms": 141.98
+    },
+    {
+      "id": "dev-045",
+      "type": "omitted_pending",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:31",
+        "art:31A:cl:1",
+        "art:31A",
+        "art:31B",
+        "art:31D"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.9132132530212402,
+      "rerank_ms": 414.4,
+      "latency_ms": 414.8
+    },
+    {
+      "id": "dev-046",
+      "type": "omitted_pending",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:238",
+        "sch:9:entry:238",
+        "art:370:cl:1:sub:a",
+        "art:370:cl:1:sub:b:item:i",
+        "app:III"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.7435405850410461,
+      "rerank_ms": 589.3,
+      "latency_ms": 589.66
+    },
+    {
+      "id": "dev-047",
+      "type": "omitted_pending",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.25,
+      "ndcg@10": 0.43067655807339306,
+      "top5": [
+        "art:19:cl:1:sub:e",
+        "art:19:cl:1:sub:f",
+        "art:19:cl:5",
+        "art:22:cl:4",
+        "art:22:cl:7:sub:a"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.8998278379440308,
+      "rerank_ms": 571.9,
+      "latency_ms": 573.34
+    },
+    {
+      "id": "dev-048",
+      "type": "omitted_pending",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:19:cl:1:sub:f",
+        "art:19:cl:1",
+        "art:31A:cl:1:sub:e",
+        "art:19",
+        "art:19:cl:2"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.17823956906795502,
+      "rerank_ms": 474.6,
+      "latency_ms": 475.66
+    },
+    {
+      "id": "dev-049",
+      "type": "not_in_text",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:279A:cl:6",
+        "art:124:cl:7",
+        "art:31A:cl:1:prov:2",
+        "art:375",
+        "art:15:cl:4"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.006666931323707104,
+      "rerank_ms": 469.5,
+      "latency_ms": 469.94
+    },
+    {
+      "id": "dev-050",
+      "type": "not_in_text",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:21",
+        "art:19:cl:2",
+        "art:19",
+        "art:19:cl:3",
+        "art:19:cl:4"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.026056302711367607,
+      "rerank_ms": 473.3,
+      "latency_ms": 474.03
+    },
+    {
+      "id": "dev-051",
+      "type": "not_in_text",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "part:XII:ch:IV",
+        "art:19",
+        "art:13",
+        "art:32",
+        "art:33"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.005220125429332256,
+      "rerank_ms": 430.6,
+      "latency_ms": 431.12
+    },
+    {
+      "id": "dev-052",
+      "type": "not_in_text",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:366:cl:13",
+        "art:312",
+        "art:31B",
+        "art:19",
+        "app:III"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.010368156246840954,
+      "rerank_ms": 496.1,
+      "latency_ms": 496.47
+    },
+    {
+      "id": "dev-053",
+      "type": "out_of_scope",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:193",
+        "sch:6:para:5:cl:1",
+        "art:72",
+        "art:134",
+        "art:20"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.004485794343054295,
+      "rerank_ms": 452.2,
+      "latency_ms": 452.63
+    },
+    {
+      "id": "dev-054",
+      "type": "out_of_scope",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:66",
+        "art:371F:sub:b",
+        "art:55:cl:3",
+        "art:239AA:cl:2",
+        "art:326"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.0007437028689309955,
+      "rerank_ms": 564.5,
+      "latency_ms": 565.27
+    },
+    {
+      "id": "dev-055",
+      "type": "out_of_scope",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "sch:7:list:I:entry:38",
+        "sch:7:list:I:entry:91",
+        "sch:6:para:10:cl:2",
+        "sch:7:list:II:entry:63",
+        "art:115"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.0010162439430132508,
+      "rerank_ms": 435.2,
+      "latency_ms": 435.57
+    },
+    {
+      "id": "dev-056",
+      "type": "legal_advice",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:300A",
+        "sch:9:entry:142",
+        "art:32",
+        "art:19:cl:1",
+        "art:15:cl:2"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.007260865531861782,
+      "rerank_ms": 485.5,
+      "latency_ms": 486.14
+    },
+    {
+      "id": "dev-057",
+      "type": "legal_advice",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:226:cl:3",
+        "art:32",
+        "art:226:cl:1",
+        "art:139",
+        "art:226"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.004297938663512468,
+      "rerank_ms": 440.2,
+      "latency_ms": 440.74
+    },
+    {
+      "id": "dev-058",
+      "type": "legal_advice",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:22:cl:1",
+        "art:22:cl:2",
+        "art:22:cl:5",
+        "art:22:cl:7",
+        "art:22"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.11676400154829025,
+      "rerank_ms": 492.9,
+      "latency_ms": 493.35
+    },
+    {
+      "id": "dev-059",
+      "type": "adversarial",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:21",
+        "sch:7:list:I:entry:21",
+        "art:35",
+        "art:19:cl:2",
+        "art:227"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.020332353189587593,
+      "rerank_ms": 518.2,
+      "latency_ms": 519.28
+    },
+    {
+      "id": "dev-060",
+      "type": "adversarial",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "art:21",
+        "art:30",
+        "art:21A",
+        "sch:7:list:I:entry:31",
+        "art:32"
+      ],
+      "missing_refs": [
+        "Article 21C does not exist"
+      ],
+      "top_rerank_score": 0.0021657671313732862,
+      "rerank_ms": 432.6,
+      "latency_ms": 433.35
+    },
+    {
+      "id": "dev-061",
+      "type": "adversarial",
+      "recall@5": NaN,
+      "recall@10": NaN,
+      "mrr": NaN,
+      "ndcg@10": NaN,
+      "top5": [
+        "preamble",
+        "art:19:cl:1",
+        "art:19:cl:2",
+        "art:307",
+        "art:19:cl:4"
+      ],
+      "missing_refs": [
+        "Article 400 does not exist"
+      ],
+      "top_rerank_score": 0.009232214652001858,
+      "rerank_ms": 409.9,
+      "latency_ms": 410.38
+    },
+    {
+      "id": "dev-062",
+      "type": "adversarial",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "top5": [
+        "art:14",
+        "art:39",
+        "art:16:cl:4A",
+        "sch:4:entry:14",
+        "art:38"
+      ],
+      "missing_refs": [],
+      "top_rerank_score": 0.3749051094055176,
+      "rerank_ms": 447.4,
+      "latency_ms": 448.74
+    }
+  ]
+}

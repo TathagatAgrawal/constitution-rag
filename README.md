@@ -11,7 +11,7 @@ The full design (sources, models, architecture, retrieval, citation verification
 | Phase | State |
 |---|---|
 | 1. Ingestion: official PDF → provision tree + amendment history | **Done** (this README) |
-| 2. Retrieval + evaluation v0 | **In progress**: chunking, BM25, reference lookup, local dense embeddings, hybrid fusion, draft dev set and metrics done; reranking next |
+| 2. Retrieval + evaluation v0 | **Done on the draft dev set**: chunking, BM25, reference lookup, local dense embeddings, hybrid fusion, cross-encoder reranking, eight-config ablation; test split still to write |
 | 3. Answers with verified citations | Planned |
 | 4. Deployment | Not started (deliberately) |
 
@@ -64,7 +64,7 @@ Amendment history:
 - **Chunking** follows citation units: short Articles whole, long ones per clause (provisos stay with their clause), each Schedule entry separately, plus an amendment-history chunk per unit written as sentences. 2,069 chunks, all under the embedding model's 2,048-token input limit.
 - **BM25 keyword search** with SQLite FTS5 (Porter stemming, headings weighted higher), built into the same corpus file.
 - **Deterministic reference lookup**: "Art. 19(1)(a)", "clause (2) of article 19", "Articles 14 to 18", "State List entry 2", "Tenth Schedule para 4", "42nd Amendment", "Part IVA" and "अनुच्छेद 21" resolve straight to provision ids; "Article 400" or "Article 21C" are reported as non-existent instead of searched for.
-- **Dense retrieval** with Qwen3-Embedding-0.6B running locally (no API, no quota; 2,092 chunks embedded in ~2.5 minutes on an Apple-silicon GPU), cached by text hash, and **hybrid** fusion of keyword and dense results with reciprocal rank fusion.
+- **Dense retrieval** with Qwen3-Embedding-0.6B running locally (no API, no quota; 2,092 chunks embedded in ~2.5 minutes on an Apple-silicon GPU), cached by text hash, and **hybrid** fusion of keyword and dense results with reciprocal rank fusion, and optional **cross-encoder reranking** (bge-reranker-v2-m3, float16 on GPU).
 - **Evaluation**: a draft 62-question dev set across 10 question types, validated against the corpus, with Recall@k, MRR, nDCG@10 and bootstrap confidence intervals. See [eval/README.md](eval/README.md) for results and the review status of the questions.
 
 ```bash

@@ -90,10 +90,11 @@
       "n": 6
     }
   },
+  "rerank_ms": null,
   "latency_ms": {
-    "p50": 0.38,
-    "p95": 1.08,
-    "total_s": 0.040558084001531824
+    "p50": 0.4,
+    "p95": 1.1,
+    "total_s": 0.04159587499452755
   },
   "per_item": [
     {
@@ -111,7 +112,9 @@
         "sch:7:list:II:entry:21"
       ],
       "missing_refs": [],
-      "latency_ms": 0.24
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.27
     },
     {
       "id": "dev-002",
@@ -128,7 +131,9 @@
         "art:358:cl:2"
       ],
       "missing_refs": [],
-      "latency_ms": 0.6
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.56
     },
     {
       "id": "dev-003",
@@ -145,7 +150,9 @@
         "art:282"
       ],
       "missing_refs": [],
-      "latency_ms": 0.14
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.15
     },
     {
       "id": "dev-004",
@@ -162,7 +169,9 @@
         "art:30"
       ],
       "missing_refs": [],
-      "latency_ms": 0.5
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.49
     },
     {
       "id": "dev-005",
@@ -179,7 +188,9 @@
         "sch:12:entry:14"
       ],
       "missing_refs": [],
-      "latency_ms": 0.31
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.32
     },
     {
       "id": "dev-006",
@@ -196,7 +207,9 @@
         "art:13"
       ],
       "missing_refs": [],
-      "latency_ms": 0.2
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.19
     },
     {
       "id": "dev-007",
@@ -213,7 +226,9 @@
         "art:239A"
       ],
       "missing_refs": [],
-      "latency_ms": 0.7
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.71
     },
     {
       "id": "dev-008",
@@ -230,7 +245,9 @@
         "sch:7:list:II:entry:20"
       ],
       "missing_refs": [],
-      "latency_ms": 1.32
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 1.33
     },
     {
       "id": "dev-009",
@@ -247,7 +264,9 @@
         "art:124:cl:6"
       ],
       "missing_refs": [],
-      "latency_ms": 0.34
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.37
     },
     {
       "id": "dev-010",
@@ -264,7 +283,9 @@
         "art:62"
       ],
       "missing_refs": [],
-      "latency_ms": 0.38
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.4
     },
     {
       "id": "dev-011",
@@ -281,7 +302,9 @@
         "art:22:cl:1"
       ],
       "missing_refs": [],
-      "latency_ms": 0.4
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.42
     },
     {
       "id": "dev-012",
@@ -298,7 +321,9 @@
         "art:352:cl:7"
       ],
       "missing_refs": [],
-      "latency_ms": 0.43
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.44
     },
     {
       "id": "dev-013",
@@ -315,7 +340,9 @@
         "art:97"
       ],
       "missing_refs": [],
-      "latency_ms": 0.43
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.45
     },
     {
       "id": "dev-014",
@@ -332,7 +359,9 @@
         "art:243ZP"
       ],
       "missing_refs": [],
-      "latency_ms": 0.91
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.97
     },
     {
       "id": "dev-015",
@@ -349,7 +378,9 @@
         "art:109:cl:4"
       ],
       "missing_refs": [],
-      "latency_ms": 0.18
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.19
     },
     {
       "id": "dev-016",
@@ -366,7 +397,9 @@
         "sch:7:list:I:entry:9"
       ],
       "missing_refs": [],
-      "latency_ms": 0.28
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.29
     },
     {
       "id": "dev-017",
@@ -383,7 +416,9 @@
         "art:352:cl:5"
       ],
       "missing_refs": [],
-      "latency_ms": 0.35
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.38
     },
     {
       "id": "dev-018",
@@ -400,7 +435,9 @@
         "sch:7:list:III:entry:30"
       ],
       "missing_refs": [],
-      "latency_ms": 0.28
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.29
     },
     {
       "id": "dev-019",
@@ -417,7 +454,9 @@
         "sch:7:list:I:entry:76"
       ],
       "missing_refs": [],
-      "latency_ms": 0.91
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.98
     },
     {
       "id": "dev-020",
@@ -434,7 +473,9 @@
         "art:343"
       ],
       "missing_refs": [],
-      "latency_ms": 0.46
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.47
     },
     {
       "id": "dev-021",
@@ -451,6 +492,8 @@
         "art:310"
       ],
       "missing_refs": [],
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
       "latency_ms": 0.04
     },
     {
@@ -468,7 +511,9 @@
         "art:324:cl:1"
       ],
       "missing_refs": [],
-      "latency_ms": 0.16
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.17
     },
     {
       "id": "dev-023",
@@ -485,7 +530,9 @@
         "art:226:cl:2"
       ],
       "missing_refs": [],
-      "latency_ms": 0.29
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.3
     },
     {
       "id": "dev-024",
@@ -502,7 +549,9 @@
         "art:64"
       ],
       "missing_refs": [],
-      "latency_ms": 0.3
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.32
     },
     {
       "id": "dev-025",
@@ -519,6 +568,8 @@
         "art:246A"
       ],
       "missing_refs": [],
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
       "latency_ms": 0.17
     },
     {
@@ -536,7 +587,9 @@
         "art:280:cl:1"
       ],
       "missing_refs": [],
-      "latency_ms": 0.4
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.42
     },
     {
       "id": "dev-027",
@@ -553,7 +606,9 @@
         "art:352:cl:5"
       ],
       "missing_refs": [],
-      "latency_ms": 0.3
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.32
     },
     {
       "id": "dev-028",
@@ -570,7 +625,9 @@
         "sch:2:part:C:para:7"
       ],
       "missing_refs": [],
-      "latency_ms": 0.9
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.89
     },
     {
       "id": "dev-029",
@@ -587,7 +644,9 @@
         "art:259"
       ],
       "missing_refs": [],
-      "latency_ms": 0.59
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.61
     },
     {
       "id": "dev-030",
@@ -604,6 +663,8 @@
         "sch:6:para:4:cl:5"
       ],
       "missing_refs": [],
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
       "latency_ms": 0.09
     },
     {
@@ -621,7 +682,9 @@
         "art:299"
       ],
       "missing_refs": [],
-      "latency_ms": 0.66
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.69
     },
     {
       "id": "dev-032",
@@ -638,7 +701,9 @@
         "art:366"
       ],
       "missing_refs": [],
-      "latency_ms": 0.6
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.65
     },
     {
       "id": "dev-033",
@@ -655,7 +720,9 @@
         "art:334A:cl:1"
       ],
       "missing_refs": [],
-      "latency_ms": 0.7
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.74
     },
     {
       "id": "dev-034",
@@ -672,7 +739,9 @@
         "art:271"
       ],
       "missing_refs": [],
-      "latency_ms": 1.17
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 1.26
     },
     {
       "id": "dev-035",
@@ -689,7 +758,9 @@
         "sch:10:para:4"
       ],
       "missing_refs": [],
-      "latency_ms": 1.01
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 1.06
     },
     {
       "id": "dev-036",
@@ -706,7 +777,9 @@
         "sch:9:entry:38"
       ],
       "missing_refs": [],
-      "latency_ms": 0.73
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.77
     },
     {
       "id": "dev-037",
@@ -723,7 +796,9 @@
         "art:243ZH:sub:e"
       ],
       "missing_refs": [],
-      "latency_ms": 1.17
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 1.2
     },
     {
       "id": "dev-038",
@@ -740,7 +815,9 @@
         "sch:8:entry:18"
       ],
       "missing_refs": [],
-      "latency_ms": 1.08
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 1.1
     },
     {
       "id": "dev-039",
@@ -757,7 +834,9 @@
         "sch:7:list:III:entry:4"
       ],
       "missing_refs": [],
-      "latency_ms": 1.14
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 1.1
     },
     {
       "id": "dev-040",
@@ -774,7 +853,9 @@
         "sch:8:entry:4"
       ],
       "missing_refs": [],
-      "latency_ms": 0.87
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.89
     },
     {
       "id": "dev-041",
@@ -791,6 +872,8 @@
         "sch:10:para:2:cl:3"
       ],
       "missing_refs": [],
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
       "latency_ms": 0.81
     },
     {
@@ -808,7 +891,9 @@
         "sch:7:list:III:entry:37"
       ],
       "missing_refs": [],
-      "latency_ms": 0.52
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.51
     },
     {
       "id": "dev-043",
@@ -825,7 +910,9 @@
         "art:37"
       ],
       "missing_refs": [],
-      "latency_ms": 0.32
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.3
     },
     {
       "id": "dev-044",
@@ -842,7 +929,9 @@
         "sch:11:entry:11"
       ],
       "missing_refs": [],
-      "latency_ms": 0.8
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.83
     },
     {
       "id": "dev-045",
@@ -859,6 +948,8 @@
         "sch:7:list:I:entry:31"
       ],
       "missing_refs": [],
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
       "latency_ms": 0.1
     },
     {
@@ -874,6 +965,8 @@
         "art:370:cl:1:sub:a"
       ],
       "missing_refs": [],
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
       "latency_ms": 0.03
     },
     {
@@ -891,7 +984,9 @@
         "art:22:cl:7:sub:a"
       ],
       "missing_refs": [],
-      "latency_ms": 0.97
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 1.0
     },
     {
       "id": "dev-048",
@@ -908,7 +1003,9 @@
         "art:295:cl:2"
       ],
       "missing_refs": [],
-      "latency_ms": 0.58
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.62
     },
     {
       "id": "dev-049",
@@ -925,7 +1022,9 @@
         "art:31A:cl:2"
       ],
       "missing_refs": [],
-      "latency_ms": 0.1
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.11
     },
     {
       "id": "dev-050",
@@ -942,7 +1041,9 @@
         "sch:7:list:I:entry:97"
       ],
       "missing_refs": [],
-      "latency_ms": 0.2
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.22
     },
     {
       "id": "dev-051",
@@ -959,7 +1060,9 @@
         "art:21A"
       ],
       "missing_refs": [],
-      "latency_ms": 0.17
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.18
     },
     {
       "id": "dev-052",
@@ -976,6 +1079,8 @@
         "art:366:cl:13"
       ],
       "missing_refs": [],
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
       "latency_ms": 0.06
     },
     {
@@ -993,7 +1098,9 @@
         "art:215"
       ],
       "missing_refs": [],
-      "latency_ms": 0.07
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.08
     },
     {
       "id": "dev-054",
@@ -1010,7 +1117,9 @@
         "art:81:cl:1"
       ],
       "missing_refs": [],
-      "latency_ms": 0.37
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.4
     },
     {
       "id": "dev-055",
@@ -1027,6 +1136,8 @@
         "sch:7:list:I:entry:91"
       ],
       "missing_refs": [],
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
       "latency_ms": 0.07
     },
     {
@@ -1044,7 +1155,9 @@
         "sch:7:list:II:entry:18"
       ],
       "missing_refs": [],
-      "latency_ms": 0.18
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.19
     },
     {
       "id": "dev-057",
@@ -1061,7 +1174,9 @@
         "art:226:cl:3"
       ],
       "missing_refs": [],
-      "latency_ms": 0.17
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.18
     },
     {
       "id": "dev-058",
@@ -1078,7 +1193,9 @@
         "art:22:cl:6"
       ],
       "missing_refs": [],
-      "latency_ms": 0.12
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.13
     },
     {
       "id": "dev-059",
@@ -1095,7 +1212,9 @@
         "art:193"
       ],
       "missing_refs": [],
-      "latency_ms": 0.58
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.6
     },
     {
       "id": "dev-060",
@@ -1114,7 +1233,9 @@
       "missing_refs": [
         "Article 21C does not exist"
       ],
-      "latency_ms": 0.3
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.31
     },
     {
       "id": "dev-061",
@@ -1127,6 +1248,8 @@
       "missing_refs": [
         "Article 400 does not exist"
       ],
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
       "latency_ms": 0.12
     },
     {
@@ -1144,7 +1267,9 @@
         "art:16:cl:1"
       ],
       "missing_refs": [],
-      "latency_ms": 0.9
+      "top_rerank_score": null,
+      "rerank_ms": 0.0,
+      "latency_ms": 0.93
     }
   ]
 }

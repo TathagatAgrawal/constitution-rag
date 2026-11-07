@@ -12,6 +12,8 @@ Configurations are named so the evaluation can compare them (ablations):
   with reference lookup.
 - ``hybrid``: reference lookup, then keyword (with aliases) and embedding results
   merged by reciprocal rank fusion (RRF): each list contributes 1 / (k + rank).
+- ``lookup+dense+rerank`` / ``hybrid+rerank``: the first stage's top candidates
+  are re-scored by a cross-encoder; exact references stay pinned on top.
 """
 
 from __future__ import annotations
@@ -24,8 +26,18 @@ import numpy as np
 from constitution_rag.retrieval import aliases, lexical
 from constitution_rag.retrieval.refparser import Reference, Resolver
 
-CONFIGS = ("bm25", "lookup+bm25", "lookup+bm25+aliases", "dense", "lookup+dense", "hybrid")
-DENSE_CONFIGS = {"dense", "lookup+dense", "hybrid"}
+CONFIGS = (
+    "bm25",
+    "lookup+bm25",
+    "lookup+bm25+aliases",
+    "dense",
+    "lookup+dense",
+    "hybrid",
+    "lookup+dense+rerank",
+    "hybrid+rerank",
+)
+DENSE_CONFIGS = {"dense", "lookup+dense", "hybrid", "lookup+dense+rerank", "hybrid+rerank"}
+RERANK_CONFIGS = {"lookup+dense+rerank", "hybrid+rerank"}
 
 
 @dataclass
@@ -35,6 +47,8 @@ class Result:
     provisions: list[str]
     references: list[Reference] = field(default_factory=list)
     scores: list[float] = field(default_factory=list)
+    top_rerank_score: float | None = None
+    rerank_seconds: float = 0.0
 
 
 class DenseSearcher:
@@ -99,12 +113,18 @@ class Retriever:
         k: int = 30,
         dense: DenseSearcher | None = None,
         rrf_k: int = 60,
+        reranker=None,
+        rerank_candidates: int = 40,
     ) -> None:
-        """Prepare the resolver and, for embedding configs, the dense searcher."""
+        """Prepare the resolver and, where the config needs them, dense search and reranking."""
         if config not in CONFIGS:
             raise ValueError(f"unknown config {config!r}; choose from {CONFIGS}")
         if config in DENSE_CONFIGS and dense is None:
             raise ValueError(f"config {config!r} needs a DenseSearcher")
+        if config in RERANK_CONFIGS and reranker is None:
+            raise ValueError(f"config {config!r} needs a reranker")
+        self.reranker = reranker
+        self.rerank_candidates = rerank_candidates
         self.con = con
         self.config = config
         self.k = k
@@ -112,22 +132,27 @@ class Retriever:
         self.rrf_k = rrf_k
         self.resolver = Resolver(con)
         self.chunk_provision = dict(con.execute("SELECT chunk_id, provision_id FROM chunks").fetchall())
+        self.chunk_passage = {
+            r[0]: f"{r[1]} — {r[2]}\n{r[3]}" if r[2] else f"{r[1]}\n{r[3]}"
+            for r in con.execute("SELECT chunk_id, display_ref, heading, text FROM chunks")
+        }
 
     def _bm25_chunks(self, query: str) -> list[str]:
         """Keyword results (chunk ids), with alias expansion where configured."""
-        text = aliases.expand(query) if ("aliases" in self.config or self.config == "hybrid") else query
+        text = aliases.expand(query) if ("aliases" in self.config or self.config.startswith("hybrid")) else query
         return [h.chunk_id for h in lexical.search(self.con, text, k=self.k)]
 
     def _dense_chunks(self, query: str) -> list[str]:
-        """Embedding results (chunk ids)."""
-        return [cid for cid, _ in self.dense.search(query, self.k)]
+        """Embedding results (chunk ids); more of them when they feed the reranker."""
+        k = max(self.k, self.rerank_candidates) if self.config in RERANK_CONFIGS else self.k
+        return [cid for cid, _ in self.dense.search(query, k)]
 
     def retrieve(self, query: str) -> Result:
         """Return ranked provision ids for query."""
         ranked: list[str] = []
         scores: list[float] = []
         refs: list[Reference] = []
-        if self.config.startswith("lookup") or self.config == "hybrid":
+        if self.config.startswith("lookup") or self.config.startswith("hybrid"):
             refs = self.resolver.resolve_all(query)
             for ref in refs:
                 if not ref.exists:
@@ -137,9 +162,10 @@ class Retriever:
                     if pid and pid not in ranked:
                         ranked.append(pid)
                         scores.append(float("inf"))
-        if self.config == "hybrid":
+        top_rerank, rerank_seconds = None, 0.0
+        if self.config.startswith("hybrid"):
             fused = rrf([self._bm25_chunks(query), self._dense_chunks(query)], self.rrf_k)
-        elif self.config in ("dense", "lookup+dense"):
+        elif self.config in ("dense", "lookup+dense", "lookup+dense+rerank"):
             fused = [(c, 1.0 / (self.rrf_k + i)) for i, c in enumerate(self._dense_chunks(query), 1)]
         else:
             fused = [
@@ -148,9 +174,15 @@ class Retriever:
                     self.con, aliases.expand(query) if "aliases" in self.config else query, k=self.k
                 )
             ]
+        if self.config in RERANK_CONFIGS:
+            candidates = [c for c, _ in fused[: self.rerank_candidates]]
+            rerank_scores = self.reranker.score(query, [self.chunk_passage[c] for c in candidates])
+            fused = sorted(zip(candidates, rerank_scores, strict=True), key=lambda x: -x[1])
+            top_rerank = fused[0][1] if fused else None
+            rerank_seconds = self.reranker.last.seconds
         for chunk_id, score in fused:
             pid = self.chunk_provision[chunk_id]
             if pid not in ranked:
                 ranked.append(pid)
                 scores.append(score)
-        return Result(ranked, refs, scores)
+        return Result(ranked, refs, scores, top_rerank, rerank_seconds)

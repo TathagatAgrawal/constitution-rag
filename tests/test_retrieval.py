@@ -105,3 +105,63 @@ def test_chunks_fit_embedding_limit():
     """No chunk exceeds the embedding model's 2,048-token input limit (estimated)."""
     con = store.connect(Path(DEFAULT_DB))
     assert con.execute("SELECT max(token_est) FROM chunks").fetchone()[0] < 2048
+
+
+def test_rrf_rewards_agreement():
+    """An item ranked well by both lists beats one ranked first by a single list."""
+    from constitution_rag.retrieval.retriever import rrf
+
+    fused = dict(rrf([["a", "b", "c"], ["b", "d", "a"]], k=60))
+    assert fused["b"] > fused["a"] > fused["d"]
+
+
+class FakeDense:
+    """Dense searcher stand-in returning a fixed ranking."""
+
+    def __init__(self, chunks):
+        """Remember the chunk ids to return."""
+        self.chunks = chunks
+
+    def search(self, query, k):
+        """Return the fixed chunks with decreasing scores."""
+        return [(c, 1.0 - i / 100) for i, c in enumerate(self.chunks[:k])]
+
+
+class FakeReranker:
+    """Reranker stand-in that prefers passages mentioning a keyword."""
+
+    def __init__(self, keyword):
+        """Set the preferred keyword."""
+        self.keyword = keyword
+        from constitution_rag.retrieval.rerank import RerankStats
+
+        self.last = RerankStats()
+
+    def score(self, query, passages):
+        """Score 1.0 for passages containing the keyword, else 0.1."""
+        return [1.0 if self.keyword in p else 0.1 for p in passages]
+
+
+@needs_corpus
+def test_rerank_reorders_candidates_but_keeps_pinned_references():
+    """Reranking reorders first-stage candidates; exact references stay first."""
+    from constitution_rag.retrieval.retriever import Retriever
+
+    con = store.connect(Path(DEFAULT_DB))
+    dense = FakeDense(["art:14", "art:21A", "art:21"])
+    r = Retriever(con, "hybrid+rerank", dense=dense, reranker=FakeReranker("education"))
+    res = r.retrieve("Compare Article 19 with the right to education")
+    assert res.provisions[0] == "art:19"  # pinned by reference lookup
+    assert res.provisions[1] == "art:21A"  # promoted by the reranker
+    assert res.top_rerank_score == 1.0
+
+
+@needs_corpus
+def test_every_hybrid_config_uses_lookup():
+    """Regression: hybrid variants must all pin explicit references (hybrid+rerank once skipped it)."""
+    from constitution_rag.retrieval.retriever import CONFIGS, Retriever
+
+    con = store.connect(Path(DEFAULT_DB))
+    for config in (c for c in CONFIGS if c.startswith("hybrid")):
+        r = Retriever(con, config, dense=FakeDense(["art:14"]), reranker=FakeReranker("x"))
+        assert r.retrieve("What does Article 21 say?").provisions[0] == "art:21", config

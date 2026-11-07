@@ -20,7 +20,7 @@ from constitution_rag.evaluation.metrics import bootstrap_ci, mean, ndcg_at_k, r
 from constitution_rag.retrieval.retriever import Retriever
 
 
-def evaluate(db: Path, gold: Path, config: str, dense=None) -> dict[str, Any]:
+def evaluate(db: Path, gold: Path, config: str, dense=None, reranker=None) -> dict[str, Any]:
     """Evaluate one retrieval configuration on one gold file.
 
     ``dense`` is a shared DenseSearcher for embedding configurations; all
@@ -32,7 +32,7 @@ def evaluate(db: Path, gold: Path, config: str, dense=None) -> dict[str, Any]:
     if problems:
         raise ValueError("gold set is invalid:\n" + "\n".join(problems))
     kinds = dict(con.execute("SELECT id, kind FROM provisions").fetchall())
-    retriever = Retriever(con, config, dense=dense)
+    retriever = Retriever(con, config, dense=dense, reranker=reranker)
     if dense is not None:
         dense.prefetch([it.question for it in items])
     per_item = []
@@ -52,6 +52,8 @@ def evaluate(db: Path, gold: Path, config: str, dense=None) -> dict[str, Any]:
                 "ndcg@10": ndcg_at_k(res.provisions, required, 10, kinds),
                 "top5": res.provisions[:5],
                 "missing_refs": [r.note for r in res.references if not r.exists],
+                "top_rerank_score": res.top_rerank_score,
+                "rerank_ms": round(res.rerank_seconds * 1000, 1),
                 "latency_ms": round(ms, 2),
             }
         )
@@ -72,6 +74,7 @@ def evaluate(db: Path, gold: Path, config: str, dense=None) -> dict[str, Any]:
         "items": len(items),
         "overall": overall,
         "by_type": dict(by_type),
+        "rerank_ms": _percentiles([p["rerank_ms"] for p in per_item if p["rerank_ms"]]),
         "latency_ms": {
             "p50": lat[len(lat) // 2],
             "p95": lat[int(len(lat) * 0.95) - 1],
@@ -79,6 +82,14 @@ def evaluate(db: Path, gold: Path, config: str, dense=None) -> dict[str, Any]:
         },
         "per_item": per_item,
     }
+
+
+def _percentiles(values: list[float]) -> dict[str, float] | None:
+    """Return p50/p95 of values, or None if empty."""
+    if not values:
+        return None
+    v = sorted(values)
+    return {"p50": v[len(v) // 2], "p95": v[max(0, int(len(v) * 0.95) - 1)]}
 
 
 def _fmt(x: float) -> str:

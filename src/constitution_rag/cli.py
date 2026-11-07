@@ -64,12 +64,25 @@ def _dense_for(configs: list[str], con):
     return DenseSearcher(con, config.settings())
 
 
+def _reranker_for(configs: list[str]):
+    """Load the cross-encoder if any config reranks, else None."""
+    from constitution_rag.retrieval.retriever import RERANK_CONFIGS
+
+    if not RERANK_CONFIGS.intersection(configs):
+        return None
+    from constitution_rag import config
+    from constitution_rag.retrieval.rerank import CrossEncoderReranker
+
+    return CrossEncoderReranker(config.settings())
+
+
 def cmd_search(args: argparse.Namespace) -> int:
     """Run a retrieval configuration for a query and print ranked provisions."""
     from constitution_rag.retrieval.retriever import Retriever
 
     con = store.connect(Path(args.db))
-    res = Retriever(con, args.config, dense=_dense_for([args.config], con)).retrieve(args.query)
+    retriever = Retriever(con, args.config, dense=_dense_for([args.config], con), reranker=_reranker_for([args.config]))
+    res = retriever.retrieve(args.query)
     for ref in res.references:
         state = "found" if ref.exists else "NOT FOUND"
         print(f"reference {ref.mention.raw!r}: {state} {ref.id or ''} {ref.note}".rstrip())
@@ -86,8 +99,11 @@ def cmd_eval_retrieval(args: argparse.Namespace) -> int:
 
     results = []
     dense = _dense_for(args.config, store.connect(Path(args.db)))
+    reranker = _reranker_for(args.config)
     for config in args.config:
-        result = retrieval_eval.evaluate(Path(args.db), Path(args.gold), config, dense)
+        result = retrieval_eval.evaluate(Path(args.db), Path(args.gold), config, dense, reranker)
+        if result.get("rerank_ms"):
+            print(f"{config}: rerank time per question p50={result['rerank_ms']['p50']:.0f} ms")
         path = retrieval_eval.save(result)
         print(f"saved {path}")
         results.append(result)
@@ -165,7 +181,18 @@ def main(argv: list[str] | None = None) -> int:
     srch.set_defaults(func=cmd_search)
     ev = sub.add_parser("eval-retrieval", help="evaluate retrieval configs on a gold split")
     ev.add_argument(
-        "--config", nargs="+", default=["bm25", "lookup+bm25", "lookup+bm25+aliases", "dense", "lookup+dense", "hybrid"]
+        "--config",
+        nargs="+",
+        default=[
+            "bm25",
+            "lookup+bm25",
+            "lookup+bm25+aliases",
+            "dense",
+            "lookup+dense",
+            "hybrid",
+            "lookup+dense+rerank",
+            "hybrid+rerank",
+        ],
     )
     ev.add_argument("--gold", default="eval/gold/dev.jsonl")
     ev.add_argument("--db", default=str(DEFAULT_DB))
