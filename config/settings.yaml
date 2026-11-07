@@ -49,7 +49,11 @@ models:
     max_input_tokens: 2048       # documented input limit; all chunks are below it
     document_task_type: RETRIEVAL_DOCUMENT
     query_task_type: RETRIEVAL_QUERY
-    batch_size: 50               # texts per request when embedding the corpus
+    batch_size: 45               # texts per call; two calls fit the 90/min effective limit
+    # The free tier counts every text in a batched call as one request (observed
+    # 2026-11-07: a second 50-text call exceeded the 100/min limit with the error
+    # metric embed_content_free_tier_requests), so the ledger charges per text.
+    quota_counts_each_input: true
 
   # Answer-correctness judge for evaluation only. A different model family from
   # the generator to reduce self-preference; validated against human labels.
@@ -118,17 +122,17 @@ rate_limits:
   reset_timezone: America/Los_Angeles
   gemini:
     gemini-3.8-flash:
-      rpm: null
-      rpd: null
+      rpm: 5
+      rpd: 20
     gemini-3.5-flash-lite:
-      rpm: null
-      rpd: null
+      rpm: 15
+      rpd: 500
     gemini-3.1-flash-lite:
-      rpm: null
-      rpd: null
+      rpm: 15
+      rpd: 500
     gemini-embedding-001:
-      rpm: null
-      rpd: null
+      rpm: 100
+      rpd: 1000
   groq:
     # From Groq's rate-limits page (checked 2026-11-07), which labels these as
     # Developer-plan base limits; confirm on your organisation's limits page.

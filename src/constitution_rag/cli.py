@@ -84,6 +84,34 @@ def cmd_eval_retrieval(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_embed(args: argparse.Namespace) -> int:
+    """Embed all corpus chunks (resumable; stops cleanly when the daily quota is used)."""
+    from constitution_rag import config
+    from constitution_rag.llm.gemini import GeminiClient
+    from constitution_rag.llm.quota import QuotaLedger
+    from constitution_rag.retrieval.dense import embed_texts, vector_cache
+
+    cfg = config.settings()
+    emb = cfg.models.embeddings
+    ledger = QuotaLedger(cfg)
+    before = ledger.used_today("gemini", emb.model)
+    con = store.connect(Path(args.db))
+    texts = [r[0] for r in con.execute("SELECT embed_text FROM chunks ORDER BY ord, chunk_id")]
+    if args.limit:
+        texts = texts[: args.limit]
+    client = GeminiClient(cfg, ledger)
+    _, report = embed_texts(texts, emb.document_task_type, vector_cache(cfg), client, emb.batch_size)
+    print(f"chunks: {report.total}  already cached: {report.cached}  embedded now: {report.embedded}")
+    print(
+        f"requests sent: {report.requests} (ledger for {emb.model} today: {before} -> {ledger.used_today('gemini', emb.model)})"
+    )
+    print(f"remaining today after safety margin: {ledger.remaining_today('gemini', emb.model)}")
+    if report.stopped_for_quota:
+        print(f"stopped: {report.stopped_for_quota}\nRe-run tomorrow (after midnight Pacific) to continue.")
+    print("index complete" if report.complete else "index incomplete")
+    return 0 if report.complete else 2
+
+
 def cmd_config(args: argparse.Namespace) -> int:
     """Validate the settings file and report unfilled rate limits and missing API keys."""
     from constitution_rag import config
@@ -131,6 +159,10 @@ def main(argv: list[str] | None = None) -> int:
     ev.add_argument("--gold", default="eval/gold/dev.jsonl")
     ev.add_argument("--db", default=str(DEFAULT_DB))
     ev.set_defaults(func=cmd_eval_retrieval)
+    emb = sub.add_parser("embed", help="embed corpus chunks with the configured embedding model")
+    emb.add_argument("--db", default=str(DEFAULT_DB))
+    emb.add_argument("--limit", type=int, help="embed only the first N chunks (for a trial run)")
+    emb.set_defaults(func=cmd_embed)
     cfg = sub.add_parser("config", help="validate config/settings.yaml and show unfilled rate limits")
     cfg.add_argument("--path", default="config/settings.yaml")
     cfg.set_defaults(func=cmd_config)

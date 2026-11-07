@@ -13,3 +13,4 @@ wheels/
 data/raw/
 data/build/
 .env
+data/state/

@@ -43,6 +43,7 @@ def test_safety_margin_and_unfilled_limits(raw):
     """Effective limits apply the margin; null limits are reported as unfilled."""
     filled = copy.deepcopy(raw)
     filled["rate_limits"]["gemini"]["gemini-3.8-flash"] = {"rpm": 10, "rpd": 250}
+    filled["rate_limits"]["gemini"]["gemini-embedding-001"] = {"rpm": None, "rpd": None}
     cfg = Settings.model_validate(filled)
     assert cfg.rate_limits.effective("gemini", "gemini-3.8-flash") == (9, 225)
     assert not any(u.startswith("gemini:gemini-3.8-flash") for u in cfg.unfilled_limits())

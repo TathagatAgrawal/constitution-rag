@@ -69,6 +69,7 @@ class Embeddings(ModelRef):
     document_task_type: str
     query_task_type: str
     batch_size: int = Field(gt=0, le=250)
+    quota_counts_each_input: bool = False
 
 
 class Judge(ModelRef):
