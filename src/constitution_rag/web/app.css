@@ -122,6 +122,25 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
 .error { color: #8A1C1C; background: #FBEAEA; border-radius: 10px; padding: 12px 14px; font-size: 14px; }
 
+/* Chat list */
+.chatlist { flex: 1 1 200px; max-width: 250px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.chatlist h2 { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--muted-2); text-transform: uppercase; letter-spacing: 0.6px; }
+.chatlist .hint { font-size: 12px; line-height: 1.5; }
+.chatlist-items { display: flex; flex-direction: column; gap: 2px; }
+.chat-item { display: flex; align-items: center; gap: 2px; border-radius: 10px; }
+.chat-item a { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: var(--ink); font-size: 14px; }
+.chat-item a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-item a small { font-size: 12px; color: var(--muted-2); }
+.chat-item.current a { background: var(--accent-tint); color: var(--accent); font-weight: 600; }
+.chat-del { flex: none; min-width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--muted-2); cursor: pointer; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.chat-del:hover { background: var(--grey-tint); color: #8A1C1C; }
+.chat-del[data-armed="1"] { color: #8A1C1C; padding: 0 8px; }
+.interpreted { align-self: flex-end; max-width: 80%; margin-top: -12px; font-size: 13px; color: var(--muted-2); text-align: right; }
+.interpreted q { color: var(--ink-2); }
+.recent-list { display: flex; flex-direction: column; gap: 8px; }
+.recent-list a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: 15px; }
+.recent-list small { color: var(--muted-2); font-size: 13px; }
+
 /* Source panel (desktop) / bottom sheet (phone) */
 .panel { flex: 1 1 380px; max-width: 460px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; position: sticky; top: 16px; max-height: calc(100vh - 32px); }
 .panel[hidden] { display: none; }
@@ -196,6 +215,8 @@ details.pending p { margin: 10px 0 0; }
   .qbubble { max-width: 90%; }
   .panel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-width: none; max-height: 78vh; border-radius: 20px 20px 0 0; z-index: 30; }
   .toc { position: static; max-width: none; max-height: none; }
+  .chatlist { position: static; max-width: none; max-height: none; flex-basis: 100%; }
+  .chatlist .hint { display: none; }
   .doc { padding: 20px 16px; }
   .source-row { flex-wrap: wrap; gap: 4px 12px; }
   .source-row .ref { min-width: 0; }

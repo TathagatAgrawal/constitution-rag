@@ -219,6 +219,15 @@ class Serving(Strict):
     per_client: PerClient
 
 
+class Conversation(Strict):
+    """Multi-turn chats: storage and follow-up rewriting."""
+
+    database: Path = Path("data/state/conversations.sqlite")
+    # The rewrite prompt includes the complete chat history; this only caps
+    # pathological chats so a single prompt cannot grow without bound.
+    history_char_limit: int = Field(default=200_000, gt=0)
+
+
 class Settings(Strict):
     """The whole configuration file."""
 
@@ -231,6 +240,7 @@ class Settings(Strict):
     verification: Verification
     rate_limits: RateLimits
     serving: Serving
+    conversation: Conversation = Conversation()
 
     def api_models(self) -> list[ModelRef]:
         """Every provider-hosted (rate-limited) model the pipeline can call."""

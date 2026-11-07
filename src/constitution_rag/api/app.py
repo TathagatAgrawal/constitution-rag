@@ -19,6 +19,8 @@ from pydantic import BaseModel, Field
 from constitution_rag import config, store
 from constitution_rag.answer.pipeline import Answerer
 from constitution_rag.answer.schema import AnswerResponse
+from constitution_rag.conversation.rewrite import Rewriter
+from constitution_rag.conversation.store import ChatStore, ConversationService, NotFound, chat_dict, valid_id
 from constitution_rag.corpus import Corpus, human_date, ordinal
 from constitution_rag.llm.cascade import Cascade
 from constitution_rag.llm.quota import QuotaLedger
@@ -35,6 +37,8 @@ class State:
     corpus: Corpus
     answerer: Answerer
     search: Retriever
+    chats: ConversationService
+    # One answer at a time: the local embedding and reranking models are not shared safely.
     lock = threading.Lock()
 
 
@@ -66,6 +70,7 @@ def _load() -> None:
     state.corpus = corpus
     state.search = Retriever(con, "lookup+bm25+aliases")
     state.answerer = Answerer(cfg, corpus, retriever, Cascade(cfg, QuotaLedger(cfg)), cfg.serving.answer_cache_size)
+    state.chats = ConversationService(ChatStore(cfg.conversation.database), state.answerer, Rewriter(cfg))
     log.info("loaded corpus %s with retrieval config %s", corpus.edition, name)
 
 
@@ -90,6 +95,69 @@ def ask(req: AskRequest) -> AnswerResponse:
     """Answer a question with verified citations."""
     with state.lock:
         return state.answerer.ask(req.question)
+
+
+class NewChat(BaseModel):
+    """Create a chat for an anonymous browser id."""
+
+    user_id: str
+
+
+class ChatMessage(BaseModel):
+    """A message sent to a chat."""
+
+    user_id: str
+    question: str = Field(min_length=2, max_length=1000)
+
+
+def _check_user(user_id: str) -> str:
+    """Reject malformed anonymous ids."""
+    if not valid_id(user_id):
+        raise HTTPException(400, "invalid user_id")
+    return user_id
+
+
+@app.post("/api/chats")
+def create_chat(req: NewChat) -> dict:
+    """Start a new, empty chat."""
+    return chat_dict(state.chats.store.create(_check_user(req.user_id)))
+
+
+@app.get("/api/chats")
+def list_chats(user_id: str) -> list[dict]:
+    """List a user's chats, most recent first."""
+    return [chat_dict(c) for c in state.chats.store.list(_check_user(user_id))]
+
+
+@app.get("/api/chats/{chat_id}")
+def get_chat(chat_id: str, user_id: str) -> dict:
+    """Return a chat and all its messages."""
+    try:
+        chat = state.chats.store.get(_check_user(user_id), chat_id)
+        return {"chat": chat_dict(chat), "messages": state.chats.messages(user_id, chat_id)}
+    except NotFound:
+        raise HTTPException(404, "chat not found") from None
+
+
+@app.delete("/api/chats/{chat_id}")
+def delete_chat(chat_id: str, user_id: str) -> dict:
+    """Delete a chat and its messages."""
+    try:
+        state.chats.store.delete(_check_user(user_id), chat_id)
+    except NotFound:
+        raise HTTPException(404, "chat not found") from None
+    return {"deleted": chat_id}
+
+
+@app.post("/api/chats/{chat_id}/messages")
+def send_message(chat_id: str, req: ChatMessage) -> dict:
+    """Ask a question in a chat; follow-ups are interpreted with the chat's full history."""
+    try:
+        with state.lock:
+            chat, message = state.chats.send(_check_user(req.user_id), chat_id, req.question.strip())
+    except NotFound:
+        raise HTTPException(404, "chat not found") from None
+    return {"chat": chat_dict(chat), "message": message}
 
 
 def _event(e: dict, provision_id: str) -> dict:

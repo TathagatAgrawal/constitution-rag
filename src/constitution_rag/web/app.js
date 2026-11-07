@@ -7,10 +7,45 @@ const app = document.getElementById('app');
 const state = {
   meta: null,
   contents: null,
-  exchanges: [],        // [{question, response, error, loading}]
+  exchanges: [],        // current chat: [{question, standalone, rewritten, response, error, loading}]
+  chatId: null,         // current chat id (server-side; the URL is #/chat/<id>)
+  chats: [],            // this browser's chats, most recent first
   selected: null,       // {exchange, provisionId, quote}
   provisionCache: new Map(),
 };
+
+// Anonymous id for this browser: chats are stored on the server under it. No account or login.
+function userId() {
+  let id = null;
+  try { id = localStorage.getItem('anuchhed-user'); } catch (e) { /* storage blocked */ }
+  if (!id) {
+    id = (crypto.randomUUID && crypto.randomUUID()) || `u-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+    try { localStorage.setItem('anuchhed-user', id); } catch (e) { /* stays for this page only */ }
+  }
+  return id;
+}
+const USER = userId();
+async function loadChats() {
+  try { state.chats = await getJSON(`/api/chats?user_id=${encodeURIComponent(USER)}`); } catch (e) { state.chats = []; }
+  return state.chats;
+}
+function exchangesFrom(messages) {
+  return messages.filter((m) => m.role === 'assistant').map((m) => ({
+    question: m.question, standalone: m.standalone, rewritten: m.rewritten, response: m.response, error: null, loading: false,
+  }));
+}
+async function openChat(id) {
+  if (state.chatId === id && state.exchanges.length) return true;
+  try {
+    const d = await getJSON(`/api/chats/${encodeURIComponent(id)}?user_id=${encodeURIComponent(USER)}`);
+    state.chatId = id;
+    state.exchanges = exchangesFrom(d.messages);
+    state.selected = null;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
 
 // ---------- helpers ----------
 function h(tag, attrs, ...children) {
@@ -100,9 +135,10 @@ function route() {
   } else if (hash.startsWith('#/about')) {
     document.querySelector('[data-nav="about"]').classList.add('active');
     renderAbout();
-  } else if (hash.startsWith('#/chat') && state.exchanges.length) {
+  } else if (hash.startsWith('#/chat/')) {
     document.querySelector('[data-nav="ask"]').classList.add('active');
-    renderChat();
+    const id = decodeURIComponent(hash.slice('#/chat/'.length));
+    openChat(id).then((ok) => { if (ok) renderChat(); else { location.hash = '#/'; } });
   } else {
     document.querySelector('[data-nav="ask"]').classList.add('active');
     renderHome();
@@ -131,21 +167,60 @@ function renderHome() {
       h('h1', {}, 'What would you like to know about the Constitution?'),
       h('p', { class: 'lead' }, 'Every answer cites the exact Article, clause or Schedule entry it comes from. Click a citation to read the official text.')),
     form,
-    state.exchanges.length ? h('a', { href: '#/chat', class: 'hint' }, `Back to your conversation (${state.exchanges.length} question${state.exchanges.length > 1 ? 's' : ''})`) : null,
+    recentChats(),
     h('section', { class: 'examples', 'aria-labelledby': 'ex' },
       h('h2', { id: 'ex' }, 'Try one of these'),
       h('div', { class: 'example-grid' }, EXAMPLES.map(([tag, q]) =>
         h('button', { type: 'button', class: 'example', onclick: () => ask(q) }, h('small', {}, tag), h('span', {}, q)))))));
+  window.scrollTo(0, 0);
   input.focus();
+  state.chatId = null;
+  state.exchanges = [];
+  state.selected = null;
+  loadChats().then(() => { const box = document.getElementById('recent'); if (box) box.replaceWith(recentChats()); });
+}
+function recentChats() {
+  const recent = state.chats.slice(0, 5);
+  if (!recent.length) return h('span', { id: 'recent' });
+  return h('section', { id: 'recent', class: 'examples', 'aria-labelledby': 'rc' },
+    h('h2', { id: 'rc' }, 'Your recent chats'),
+    h('div', { class: 'recent-list' }, recent.map((c) => h('a', { href: `#/chat/${encodeURIComponent(c.id)}` },
+      h('span', {}, c.title), h('small', {}, `${c.message_count / 2} question${c.message_count === 2 ? '' : 's'} · ${when(c.updated_at)}`)))));
+}
+function when(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const days = Math.floor((Date.now() - d.getTime()) / 86400000);
+  return days < 1 ? 'today' : days < 2 ? 'yesterday' : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 }
 
 // ---------- asking ----------
 async function ask(question) {
-  const ex = { question, response: null, error: null, loading: true, started: Date.now() };
-  state.exchanges.push(ex);
-  if (location.hash !== '#/chat') location.hash = '#/chat'; else renderChat();
+  const ex = { question, standalone: '', rewritten: false, response: null, error: null, loading: true, started: Date.now() };
   try {
-    ex.response = await getJSON('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) });
+    if (!state.chatId) {
+      const chat = await getJSON('/api/chats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user_id: USER }) });
+      state.chatId = chat.id;
+      state.exchanges = [];
+      state.selected = null;
+    }
+  } catch (e) {
+    ex.error = 'Could not start a new chat. Please try again.';
+  }
+  const chatId = state.chatId;
+  state.exchanges.push(ex);
+  const target = `#/chat/${encodeURIComponent(chatId)}`;
+  if (location.hash !== target) location.hash = target; else renderChat();
+  if (ex.error) { ex.loading = false; renderChat(); return; }
+  try {
+    const d = await getJSON(`/api/chats/${encodeURIComponent(chatId)}/messages`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user_id: USER, question }) });
+    ex.response = d.message.response;
+    ex.standalone = d.message.standalone;
+    ex.rewritten = d.message.rewritten;
+    const i = state.chats.findIndex((c) => c.id === d.chat.id);
+    if (i >= 0) state.chats.splice(i, 1);
+    state.chats.unshift(d.chat);
     const first = firstCitation(ex.response);
     if (first && window.matchMedia('(min-width: 721px)').matches) state.selected = { exchange: ex, ...first };
   } catch (e) {
@@ -153,7 +228,7 @@ async function ask(question) {
     console.error(e);
   }
   ex.loading = false;
-  if (location.hash === '#/chat') renderChat();
+  if (state.chatId === chatId && location.hash === target) renderChat();
 }
 function firstCitation(r) {
   if (r.claims && r.claims.length) return { provisionId: r.claims[0].citations[0].provision_id, quote: r.claims[0].citations[0].quote };
@@ -162,10 +237,33 @@ function firstCitation(r) {
 }
 
 // ---------- chat ----------
+function chatList() {
+  const list = h('div', { class: 'chatlist-items' });
+  const paint = () => list.replaceChildren(...state.chats.map((c) => {
+    const del = h('button', { type: 'button', class: 'chat-del', 'aria-label': `Delete chat: ${c.title}`, title: 'Delete chat',
+      onclick: async (e) => {
+        const b = e.currentTarget;
+        if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Delete?'; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.replaceChildren(ICON.close()); } }, 3000); return; }
+        await fetch(`/api/chats/${encodeURIComponent(c.id)}?user_id=${encodeURIComponent(USER)}`, { method: 'DELETE' });
+        state.chats = state.chats.filter((x) => x.id !== c.id);
+        if (c.id === state.chatId) { location.hash = '#/'; } else paint();
+      } }, ICON.close());
+    return h('div', { class: `chat-item ${c.id === state.chatId ? 'current' : ''}` },
+      h('a', { href: `#/chat/${encodeURIComponent(c.id)}`, 'aria-current': c.id === state.chatId ? 'page' : null }, h('span', {}, c.title), h('small', {}, when(c.updated_at))),
+      del);
+  }));
+  paint();
+  if (!state.chats.length) loadChats().then(paint);
+  return h('nav', { class: 'chatlist', 'aria-label': 'Your chats' },
+    h('a', { class: 'btn btn-secondary newchat', href: '#/' }, '+ New chat'),
+    h('h2', {}, 'Your chats'), list,
+    h('p', { class: 'hint' }, 'Chats are saved on this server under a random ID kept in this browser. No account needed.'));
+}
 function renderChat() {
   const conv = h('section', { class: 'conversation', 'aria-label': 'Conversation' });
   for (const ex of state.exchanges) {
     conv.append(h('div', { class: 'qbubble' }, ex.question));
+    if (ex.rewritten && ex.standalone) conv.append(h('div', { class: 'interpreted' }, 'Interpreted as: ', h('q', {}, ex.standalone)));
     conv.append(ex.loading ? progressCard(ex) : ex.error ? h('div', { class: 'error', role: 'alert' }, ex.error) : answerCard(ex));
   }
   const input = h('input', { id: 'followup', type: 'text', placeholder: 'Ask a follow-up…', autocomplete: 'off', maxlength: 1000 });
@@ -173,9 +271,10 @@ function renderChat() {
     h('label', { for: 'followup', class: 'sr-only' }, 'Ask another question'), input,
     h('button', { type: 'submit', class: 'btn btn-primary', disabled: state.exchanges.some((x) => x.loading) }, 'Ask')));
   const panel = h('aside', { class: 'panel', id: 'panel', 'aria-label': 'Official text of the selected citation', hidden: !state.selected });
-  app.replaceChildren(h('div', { class: 'chat' }, conv, panel));
+  app.replaceChildren(h('div', { class: 'chat' }, chatList(), conv, panel));
   if (state.selected) renderPanel(panel, state.selected);
-  const last = conv.querySelector('.qbubble:last-of-type');
+  const bubbles = conv.querySelectorAll('.qbubble');
+  const last = bubbles[bubbles.length - 1];
   if (last) last.scrollIntoView({ block: 'start', behavior: 'smooth' });
   if (!state.exchanges.some((x) => x.loading)) input.focus({ preventScroll: true });
 }
@@ -403,7 +502,8 @@ function renderAbout() {
     h('h2', {}, 'How citations are checked'),
     h('p', {}, 'Every statement must cite a provision that was retrieved for your question. Quoted words are compared with the official text character by character; near misses are replaced by the exact words, and statements that cannot be checked are removed. Citation labels are generated from the database, never written by the model.'),
     h('h2', {}, 'Privacy'),
-    h('p', {}, 'Questions are sent to a third-party language model (Google Gemini, with Groq as a fallback) to write the answer; on free tiers the provider may use them to improve its services. Please do not include personal information.')));
+    h('p', {}, 'Questions are sent to a third-party language model (Google Gemini, with Groq as a fallback) to write the answer, and follow-up questions are sent together with the earlier messages of that chat so they can be understood; on free tiers the provider may use them to improve its services. Please do not include personal information.'),
+    h('p', {}, 'Your chats are stored on this server so you can come back to them. They are linked only to a random ID kept in your browser (no account, no name or email). You can delete any chat from the chat list; deleting removes its messages from the server. Clearing your browser data loses access to your chats.')));
 }
 
 // ---------- start ----------

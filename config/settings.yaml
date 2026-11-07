@@ -155,3 +155,11 @@ serving:
   per_client:
     requests_per_minute: 10
     requests_per_day: 60
+
+conversation:
+  # Chats (one per conversation, many per browser) and their full message
+  # history, persisted with LangGraph's SQLite checkpointer.
+  database: data/state/conversations.sqlite
+  # Follow-ups are rewritten into standalone questions by models.router using
+  # the complete chat history; this cap only guards against pathological chats.
+  history_char_limit: 200000

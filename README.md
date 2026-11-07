@@ -12,7 +12,7 @@ The full design (sources, models, architecture, retrieval, citation verification
 |---|---|
 | 1. Ingestion: official PDF → provision tree + amendment history | **Done** (this README) |
 | 2. Retrieval + evaluation v0 | **Done on the draft dev set**: chunking, BM25, reference lookup, local dense embeddings, hybrid fusion, cross-encoder reranking, eight-config ablation; test split still to write |
-| 3. Answers with verified citations | Planned |
+| 3. Answers with verified citations | **Working**: answer pipeline, citation verification, web UI, multi-chat follow-ups (LangGraph); answer-level evaluation still to build |
 | 4. Deployment | Not started (deliberately) |
 
 ## Source of truth
@@ -73,6 +73,14 @@ uv run constitution-rag search "Is police a state subject?"
 uv run constitution-rag eval-retrieval
 ```
 
+## Answers, chats and follow-up questions (Phase 3)
+
+`uv run constitution-rag serve` starts the API and web UI on http://127.0.0.1:8000.
+
+- **Answer pipeline:** deterministic routing (direct look-ups, non-existent provisions, curated not-in-text concepts, clarifying questions, legal-advice requests) → hybrid retrieval with reranking → `gemini-3.5-flash-lite` structured output (Groq `gpt-oss-120b`, then `gemini-3.8-flash` as fallbacks) → a deterministic citation verifier (cited ids must have been provided, quotes must match the official text, numbers must appear in the cited provisions) with one regeneration.
+- **Chats and follow-ups (LangGraph):** each chat is a LangGraph thread checkpointed in SQLite. A chat's first message goes straight to the pipeline; every follow-up is first rewritten into a standalone question by `gemini-3.1-flash-lite` (its own daily quota) using the chat's complete history, and the UI shows "Interpreted as: …". Chats belong to an anonymous ID kept in the browser (no accounts) and can be deleted. Each stored message keeps the full structured answer, so features such as exporting a report of a conversation can be added as another graph node.
+- **Planned, not implemented:** a small local answer model with Gemini as a one-call planner, later fine-tuned (SFT, then preference training using the citation verifier as the reward). See [docs/plans/local-answer-model.md](docs/plans/local-answer-model.md).
+
 ## Known limitations (ingestion)
 
 - The First and Fourth Schedules are two-column tables; entries are captured but the column text is interleaved (state names mixed with territory descriptions). Column-aware extraction is planned.
@@ -87,7 +95,11 @@ src/constitution_rag/
   evaluation/  dataset validation, metrics, retrieval evaluation
   refs.py      citation strings and breadcrumbs
   store.py     SQLite schema and access
-  cli.py       `constitution-rag ingest | show | search | eval-retrieval`
+  answer/      routing, context assembly, citation verification, the answer pipeline
+  conversation/ LangGraph chat graph, follow-up rewriting, chat storage
+  llm/         Gemini and Groq clients, fallback cascade, quota ledger, local embedder
+  api/, web/   FastAPI app and the static web UI
+  cli.py       `constitution-rag ingest | show | search | eval-retrieval | embed | ask | serve | config`
 tests/         unit tests + golden tests on the built corpus
 eval/          gold questions and saved results
 data/review.json  hand-reviewed source quirks
