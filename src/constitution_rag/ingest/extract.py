@@ -30,7 +30,7 @@ _FOOTNOTE_START = re.compile(r"^(\d{1,2})(?:\.\s*(?=\S)|\s+(?=[A-Z“\"*(]))")
 _OVERLAY_ARTEFACT = re.compile(r"^\(?(date yet to be|notified\)\.?|\(date yet to be notified\)\.?)$")
 _HEADER_TEXT = re.compile(r"^(?:\(?[0-9ivxlc]+\)?\s+.*CONSTITUTION OF INDIA.*|.*Contents|\(.*\))$")
 _FOOTER_TEXT = re.compile(r"^\(?[0-9ivxlc]+\)?$")
-_MARKER_TOKEN = re.compile(r"\{\^(\d+|\*)\}")
+_MARKER_TOKEN = re.compile(r"\{\^(\d+|\*+)\}")
 
 
 @dataclass
@@ -57,10 +57,15 @@ class Footnote:
 
 @dataclass
 class Note:
-    """An un-numbered small-type note, e.g. a substitution 'yet to be notified'."""
+    """An un-numbered small-type note, e.g. a substitution 'yet to be notified'.
+
+    ``symbol`` is the run of asterisks that introduces it ("*", "**"), or "" when
+    the note has no symbol.
+    """
 
     page: int
     text: str
+    symbol: str = ""
 
 
 @dataclass
@@ -105,7 +110,8 @@ def _line_text(line: dict, marker_max: float) -> tuple[str, int, str]:
                 # "2***" (marker followed by omission asterisks) -> {^2}***
                 out.append("{^" + m.group(1) + "}" + m.group(2))
             else:
-                out.append("{^*}")
+                # Symbol markers keep their star count: "**" refers to the "**" note.
+                out.append("{^" + "*" * max(1, token.count("*") + token.count("\uf02a")) + "}")
             pending_marker.clear()
 
     for ch in line["text"]:
@@ -150,7 +156,11 @@ def extract_page(page: pdfplumber.page.Page, index: int) -> Page:
             for c in ln["chars"]:
                 if c["text"].strip():
                     weights[round(c["size"], 1)] += 1
-    body_size = weights.most_common(1)[0][0] if weights else 14.0
+    # The body is the largest size covering a fifth of the page: notes or footnotes
+    # can outnumber the body text on a page, so the plain mode is not enough.
+    total = sum(weights.values())
+    common = [size for size, n in weights.items() if size >= 10.5 and n >= 0.2 * total]
+    body_size = max(common) if common else (weights.most_common(1)[0][0] if weights else 14.0)
 
     result = Page(index=index, body_size=body_size)
     lines: list[Line] = []
@@ -212,7 +222,7 @@ def _split_merged_markers(page: Page) -> None:
     def fix(m: re.Match[str]) -> str:
         """Rewrite one marker token if it cannot be a footnote on this page."""
         token = m.group(1)
-        if token == "*" or int(token) <= count:
+        if token.startswith("*") or int(token) <= count:
             return m.group(0)
         for cut in range(len(token) - 1, 0, -1):
             if 1 <= int(token[:cut]) <= count:
@@ -267,7 +277,9 @@ def _split_small_zone(zone: list[Line], result: Page, referenced: set[int]) -> N
             result.footnotes.append(current)
             expected += 1
         elif _is_note_start(ln.text):
-            current = Note(page=result.index, text=ln.text.removeprefix("{^*}").strip())
+            m = re.match(r"^(?:\{\^(\*+)\}|(\*+))\s*", ln.text)
+            symbol = (m.group(1) or m.group(2)) if m else ""
+            current = Note(page=result.index, text=ln.text[m.end() if m else 0 :].strip(), symbol=symbol)
             result.notes.append(current)
         elif current is not None:
             current.text = _join(current.text, ln.text)
@@ -278,7 +290,7 @@ def _split_small_zone(zone: list[Line], result: Page, referenced: set[int]) -> N
 
 def _is_note_start(text: str) -> bool:
     """Return True for a small-type note line that begins with an asterisk-style symbol."""
-    return text.startswith("{^*}") or text.startswith("*")
+    return text.startswith("{^*") or text.startswith("*")
 
 
 def _join(a: str, b: str) -> str:
