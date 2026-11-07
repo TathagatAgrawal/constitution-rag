@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -168,6 +169,31 @@ def cmd_ask(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_eval_answers(args: argparse.Namespace) -> int:
+    """Evaluate whole answers for one or more systems, or rescore a saved run."""
+    import logging
+
+    from constitution_rag.evaluation import answer_eval
+
+    logging.basicConfig(level=logging.WARNING)
+    if args.rescore:
+        results = [answer_eval.rescore(Path(p), Path(args.db)) for p in args.rescore]
+        for r, p in zip(results, args.rescore, strict=True):
+            Path(p).write_text(json.dumps(r, indent=2, default=lambda x: None) + "\n")
+        print(answer_eval.markdown(results))
+        return 0
+    runner = answer_eval.Runner(Path(args.db))
+    results = []
+    for system in args.system:
+        label = f"{system}{'-' + args.label if args.label else ''}"
+        result = answer_eval.evaluate(Path(args.db), [Path(g) for g in args.gold], system, runner, label)
+        print(f"saved {answer_eval.save(result)}")
+        results.append(result)
+    print()
+    print(answer_eval.markdown(results))
+    return 0
+
+
 def cmd_serve(args: argparse.Namespace) -> int:
     """Run the API and web UI with uvicorn."""
     import uvicorn
@@ -244,6 +270,13 @@ def main(argv: list[str] | None = None) -> int:
     ask.add_argument("question")
     ask.add_argument("--json", action="store_true", help="print the full API response")
     ask.set_defaults(func=cmd_ask)
+    ea = sub.add_parser("eval-answers", help="evaluate whole answers (spends model quota unless --rescore)")
+    ea.add_argument("--system", nargs="+", default=["full"], choices=["full", "no_retrieval", "naive_rag"])
+    ea.add_argument("--gold", nargs="+", default=["eval/gold/dev.jsonl", "eval/gold/dev_multiturn.jsonl"])
+    ea.add_argument("--label", default="", help="suffix for the results file, e.g. a change being tested")
+    ea.add_argument("--rescore", nargs="+", help="recompute metrics for saved results files (no model calls)")
+    ea.add_argument("--db", default=str(DEFAULT_DB))
+    ea.set_defaults(func=cmd_eval_answers)
     srv = sub.add_parser("serve", help="run the web app (API + UI)")
     srv.add_argument("--host", default="127.0.0.1")
     srv.add_argument("--port", type=int, default=8000)

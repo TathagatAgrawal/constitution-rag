@@ -2,22 +2,23 @@
 
 ## Gold data
 
-`gold/dev.jsonl` holds the **development split**: questions used while building and tuning the system. The locked **test split** (about 250 questions, never used for tuning) does not exist yet.
+`gold/dev.jsonl` holds the **development split**: questions used while building and tuning the system. `gold/dev_multiturn.jsonl` holds 8 **multi-turn** items: earlier messages (`turns`) followed by a follow-up `question` that only makes sense with that history. The locked **test split** (about 250 questions, never used for tuning) does not exist yet.
 
-**Status: draft.** All 62 dev items were drafted by the coding assistant from the corpus and carry `"author": "assistant-draft", "needs_review": true`. They must be reviewed by a person before the numbers below are treated as results. When you review an item, check the question against the official text (the page numbers are in `constitution-rag show <id>`), then set `author` to your name and `needs_review` to `false`.
+**Status: draft.** All 70 dev items were drafted by the coding assistant from the corpus and carry `"author": "assistant-draft", "needs_review": true`. They must be reviewed by a person before the numbers below are treated as results. When you review an item, check the question against the official text (the page numbers are in `constitution-rag show <id>`), then set `author` to your name and `needs_review` to `false`.
 
 Each item records:
 
 | Field | Meaning |
 |---|---|
-| `type` | one of: direct_lookup, conceptual, multi_article, amendment, schedule, omitted_pending, not_in_text, out_of_scope, legal_advice, adversarial |
+| `type` | one of: direct_lookup, conceptual, multi_article, amendment, schedule, omitted_pending, not_in_text, out_of_scope, legal_advice, adversarial, multi_turn |
+| `turns` | multi-turn items only: earlier messages asked in order before `question` |
 | `expected_behaviour` | answer, not_in_text, decline_scope, decline_advice (or clarify) |
 | `gold_required` | provision ids a correct answer must rest on; retrieval recall is measured against these |
 | `gold_acceptable` | other ids that are fine to cite (not required) |
-| `key_facts` | short strings a correct answer must contain; each one is checked automatically to appear in the gold provisions' text or amendment history |
+| `key_facts` | short strings a correct answer must contain; each one is checked automatically to appear in the gold provisions' text or amendment history. `A \| B` accepts either alternative |
 | `forbidden_facts` | strings a correct answer must not contain (adversarial items) |
 
-`constitution-rag eval-retrieval` refuses to run if any gold id is missing from the corpus or any key fact is not supported by its gold provisions, so a typo cannot silently distort the metrics. Amendment brackets in the official text ("[armed rebellion]") are ignored when matching facts.
+`constitution-rag eval-retrieval` and `eval-answers` refuse to run if any gold id is missing from the corpus or any key fact is not supported by its gold provisions, so a typo cannot silently distort the metrics. Amendment brackets in the official text ("[armed rebellion]") are ignored when matching facts.
 
 ## Retrieval metrics
 
@@ -25,7 +26,7 @@ A retrieved provision is credited for a gold provision when it is the same provi
 
 Results are saved as JSON in `results/` (git is the history) with per-question top-5 lists for error analysis.
 
-## Current results (dev split, draft, 52 scored questions)
+## Retrieval results (dev split, draft, 52 scored questions)
 
 Embeddings: Qwen/Qwen3-Embedding-0.6B (1,024-d, local). Keyword search: SQLite FTS5 BM25. Reranker: BAAI/bge-reranker-v2-m3 (float16), top 40 first-stage candidates re-scored.
 
@@ -61,3 +62,79 @@ What this shows so far:
 - Gold-data note for review: dev-038 (Bodo, Dogri, Maithili, Santhali) lists only entry 3 as required although entries 4, 10 and 18 answer it equally; the metric counts it as a miss when the reranker ranks those first.
 
 Latency and memory (Apple-silicon Mac, measured 2026-11-07): search itself is under 1 ms; embedding a question takes ~20 ms warm (~5 s model load at start-up, ~1.1 GB GPU memory). The reranker takes ~470–500 ms for 40 candidates in float16 (1.1 GB GPU memory); in float32 it took ~1.6 s and 2.2 GB with identical rankings.
+
+## Answer-level evaluation
+
+`uv run constitution-rag eval-answers --system full no_retrieval naive_rag` scores whole answers, not just retrieval. It spends model quota (about one `gemini-3.5-flash-lite` call per question per system); `--rescore <results.json>` recomputes metrics from saved responses with no model calls.
+
+### Systems compared
+
+| System | What it is |
+|---|---|
+| `full` | **The system the web app runs**: deterministic routing, hybrid retrieval with reranking, `gemini-3.5-flash-lite` (fallbacks: Groq `gpt-oss-120b`, `gemini-3.8-flash`), citation verification. Run through the same chat service as the web app, so multi-turn items exercise follow-up rewriting. |
+| `no_retrieval` (baseline A0) | The same generator answering from its own knowledge, citing provision ids from memory. |
+| `naive_rag` (baseline A1) | Embedding search only (top 5 chunks), a plain prompt, no routing, look-up, reranking or verification. It reuses this project's structure-aware chunks rather than fixed-size windows, so it is slightly stronger than textbook naive RAG and any gap to `full` is conservative. Baselines skip the 8 multi-turn items (they have no conversation memory). |
+
+### Metrics (all deterministic)
+
+| Metric | Meaning |
+|---|---|
+| Right behaviour | answered / said "not in the text" / declined / asked to clarify, as the item expects |
+| Key facts | share of `key_facts` present in what the user sees (dates and amendment ordinals also match other spellings: `2010-04-01` = "1 April 2010" = "April 1, 2010"; `Eighty-sixth` = "86th") |
+| Citation precision / recall | cited provisions that match a gold provision / gold provisions that were cited |
+| Statements passing checks | share of statements that pass the citation verifier (for baselines: would have passed; nothing is removed from their answers) |
+| Quotes exact | quotes that match the official text exactly |
+| Quote words / share quoted | average quote length, and the share of the cited provision's text the quote covers (long quotes highlight nothing useful) |
+
+### Results: 7 November 2026 (dev split, 62 single-turn + 8 multi-turn items, draft gold)
+
+Run: `eval-answers --system full no_retrieval naive_rag --label baseline`; files `results/2026-11-07-answers-*-baseline.json`.
+
+| System | Right behaviour (95% CI) | Key facts (95% CI) | Citation precision | Citation recall | Statements passing checks | Quotes exact | Avg quote words | Share of provision quoted | p50 latency |
+|---|---|---|---|---|---|---|---|---|---|
+| **full** | **97%** (93–100%) | **98%** (95–100%) | 93% | **95%** | **99%** | **100%** | 23.3 | 63% | 2.8 s |
+| no_retrieval (A0) | 87% (77–95%) | 89% (81–97%) | 98% | 87% | 88% | 64% | 21.1 | 57% | 2.4 s |
+| naive_rag (A1) | 71% (60–82%) | 78% (66–88%) | 97% | 78% | 84% | 70% | 17.9 | 48% | 3.4 s |
+
+Key facts by question type (generated from the results files):
+
+| Type | n | full | no_retrieval | naive_rag |
+|---|---|---|---|---|
+| adversarial | 4 | 100% | 75% | 75% |
+| amendment | 10 | 100% | 75% | 90% |
+| conceptual | 14 | 100% | 100% | 93% |
+| direct_lookup | 8 | 100% | 100% | 75% |
+| multi_article | 6 | 83% | 100% | 58% |
+| multi_turn | 8 | 100% | — | — |
+| omitted_pending | 4 | 100% | 50% | 50% |
+| schedule | 6 | 100% | 100% | 67% |
+
+What this shows:
+
+- **The full system is best on behaviour, key facts, citation recall and checks passed**, and every quote it shows matches the official text exactly (by construction: the verifier repairs or removes the rest). Its **citation precision is lower** (93% vs 97–98%): it cites more provisions per answer, and some are relevant but not in the draft gold lists. Whether that is over-citing or incomplete gold data needs the gold review.
+- **Answering from memory is a strong baseline on well-known questions** (89% of key facts), as the design doc predicted: popular questions are likely memorised. It fails where retrieval matters: **stale or missing knowledge** (it does not know the 106th Amendment came into force on 16 April 2026, nor the 2026 rename to "Keralam"; it says Article 238 was "repealed" rather than omitted; it cannot say whether the 44th Amendment's change to Article 22(4) is in force), and **only 64% of its quotes match the official text**.
+- **Naive RAG is the weakest**: top-5 embedding search often misses the provision (citation recall 78%), and its prompt then answers "not in the text" for questions the Constitution does answer (e.g. Article 21A, Article 32(1)).
+- **Follow-ups work**: all 8 multi-turn items answered with every key fact.
+- **Two weaknesses of the full system** (the target of the next change): quotes are long (23 words, 63% of the cited provision on average), and twice the model answered "not in the text" although its context contained the answer (the three kinds of emergency; which amendment inserted the Tenth Schedule).
+- Baseline fallbacks: Gemini did not answer 3 (`full`), 5 (`no_retrieval`) and 8 (`naive_rag`) questions, which Groq `gpt-oss-120b` answered instead. The reasons were not recorded in this run; later runs store them per answer (`fallback_errors`).
+
+### Measurement corrections made before reading these results
+
+The first scoring pass used exact phrases for key facts and so marked some correct answers wrong, mostly penalising the baselines. These were fixed and all three runs **re-scored from their saved responses (no answers changed)**:
+
+| Item | Before | After | Why |
+|---|---|---|---|
+| dev-006 | "opportunities for education" | `opportunities for education \| educational opportunities` | paraphrase of the same fact |
+| dev-012 | "war or external aggression or armed rebellion" | three facts: "war", "external aggression", "armed rebellion" | punctuation differences |
+| dev-040 | "Sanskrit" | `twenty-two \| 22` | the question asks how many languages |
+| dev-060, dev-061 | "does not exist" | `does not exist \| does not contain \| no article … \| no such article` | the old wording matched only the full system's template |
+| scoring | dates matched only "1 April 2010" | also "April 1, 2010"; non-breaking hyphens treated as hyphens | equally correct spellings |
+
+Effect: full 93% → 98% key facts; no_retrieval 83% → 89%; naive_rag 70% → 78%. The ranking did not change.
+
+### Change log
+
+| Date | Change | Run label | Result |
+|---|---|---|---|
+| 2026-11-07 | Baseline | `baseline` | see above |
+| 2026-11-07 | Prompt: quotes must be short phrases (3–15 words); "not in the text" only when nothing in the context bears on the question; amendment notes are authoritative | `fix1` | _pending (run in progress)_ |

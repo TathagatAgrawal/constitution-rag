@@ -4,7 +4,7 @@ Citation-first question answering over the Constitution of India. The user-facin
 
 > Independent educational project. Not legal advice. Not affiliated with the Government of India.
 
-The full design (sources, models, architecture, retrieval, citation verification, evaluation, deployment, plan) is in [anuchhed-design-doc.md](anuchhed-design-doc.md).
+The full design (sources, models, architecture, retrieval, citation verification, evaluation, deployment, plan) is in [anuchhed-design-doc.md](anuchhed-design-doc.md). Pending work is tracked in [TODO.md](TODO.md); evaluation results are in [eval/README.md](eval/README.md).
 
 ## Status
 

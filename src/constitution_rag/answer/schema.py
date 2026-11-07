@@ -112,3 +112,5 @@ class AnswerResponse(BaseModel):
     retrieved: list[str] = []
     timings_ms: dict[str, int] = {}
     attempts: int = 0
+    # Why earlier models in the fallback chain were skipped (quota, invalid output, provider error).
+    fallback_errors: list[str] = []

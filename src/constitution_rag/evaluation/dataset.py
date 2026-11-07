@@ -27,6 +27,7 @@ TYPES = {
     "out_of_scope",
     "legal_advice",
     "adversarial",
+    "multi_turn",
 }
 
 
@@ -46,6 +47,9 @@ class Item:
     edition: str = ""
     author: str = ""
     needs_review: bool = False
+    # Multi-turn items: earlier messages of the chat, asked in order before ``question``.
+    # The gold fields always describe the answer to the final ``question``.
+    turns: list[str] = field(default_factory=list)
 
 
 def load(path: Path) -> list[Item]:
@@ -92,6 +96,7 @@ def validate(items: list[Item], con: sqlite3.Connection) -> list[str]:
         if it.expected_behaviour == "answer" and it.gold_required:
             evidence = " ".join(_evidence(con, pid) for pid in it.gold_required + it.gold_acceptable)
             for fact in it.key_facts:
-                if fact.lower() not in evidence:
+                # "A | B" accepts either alternative; at least one must be supported by the gold text.
+                if not any(alt.strip().lower() in evidence for alt in fact.split(" | ")):
                     problems.append(f"{it.id}: key fact {fact!r} not found in gold provisions")
     return problems

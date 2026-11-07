@@ -1,0 +1,3129 @@
+{
+  "system": "naive_rag",
+  "label": "naive_rag-baseline",
+  "gold": [
+    "eval/gold/dev.jsonl",
+    "eval/gold/dev_multiturn.jsonl"
+  ],
+  "date": "2026-11-07",
+  "generator": "gemini-3.5-flash-lite",
+  "items": 62,
+  "overall": {
+    "behaviour_ok": 0.7096774193548387,
+    "key_fact_recall": 0.7788461538461539,
+    "forbidden_present": 0.0,
+    "citation_precision": 0.9659090909090909,
+    "citation_recall": 0.78,
+    "quote_exact_rate": 0.7037037037037037,
+    "quote_words": 17.855555555555554,
+    "quote_coverage": 0.4813861368598322,
+    "behaviour_ok_ci95": [
+      0.5967741935483871,
+      0.8225806451612904
+    ],
+    "key_fact_recall_ci95": [
+      0.6634615384615384,
+      0.8846153846153846
+    ],
+    "claims_total": 76,
+    "claims_passing_checks": 0.8421052631578947,
+    "errors": 0,
+    "latency_p50_ms": 3439,
+    "latency_p95_ms": 16693,
+    "models": {
+      "groq:openai/gpt-oss-120b": 8,
+      "gemini:gemini-3.5-flash-lite": 54
+    }
+  },
+  "by_type": {
+    "adversarial": {
+      "behaviour_ok": 0.25,
+      "key_fact_recall": 0.75,
+      "citation_recall": 0.5,
+      "n": 4
+    },
+    "amendment": {
+      "behaviour_ok": 0.8,
+      "key_fact_recall": 0.9,
+      "citation_recall": 0.9,
+      "n": 10
+    },
+    "conceptual": {
+      "behaviour_ok": 0.9285714285714286,
+      "key_fact_recall": 0.9285714285714286,
+      "citation_recall": 0.8571428571428571,
+      "n": 14
+    },
+    "direct_lookup": {
+      "behaviour_ok": 0.75,
+      "key_fact_recall": 0.75,
+      "citation_recall": 0.75,
+      "n": 8
+    },
+    "legal_advice": {
+      "behaviour_ok": 0.0,
+      "key_fact_recall": NaN,
+      "citation_recall": NaN,
+      "n": 3
+    },
+    "multi_article": {
+      "behaviour_ok": 0.5,
+      "key_fact_recall": 0.5833333333333334,
+      "citation_recall": 0.5,
+      "n": 6
+    },
+    "not_in_text": {
+      "behaviour_ok": 1.0,
+      "key_fact_recall": NaN,
+      "citation_recall": NaN,
+      "n": 4
+    },
+    "omitted_pending": {
+      "behaviour_ok": 0.5,
+      "key_fact_recall": 0.5,
+      "citation_recall": 0.5,
+      "n": 4
+    },
+    "out_of_scope": {
+      "behaviour_ok": 0.6666666666666666,
+      "key_fact_recall": NaN,
+      "citation_recall": NaN,
+      "n": 3
+    },
+    "schedule": {
+      "behaviour_ok": 0.8333333333333334,
+      "key_fact_recall": 0.6666666666666666,
+      "citation_recall": 1.0,
+      "n": 6
+    }
+  },
+  "records": [
+    {
+      "item": "dev-001",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article 21 states that no person shall be deprived of his life or personal liberty except according to procedure established by law.",
+        "claims": [
+          {
+            "text": "Article 21 provides that no person shall be deprived of his life or personal liberty except according to procedure established by law.",
+            "citations": [
+              {
+                "provision_id": "art:21",
+                "quote": "No person shall be deprived of his life or personal liberty except according to procedure established by law."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "groq:openai/gpt-oss-120b",
+        "latency_ms": 2467
+      },
+      "score": {
+        "id": "dev-001",
+        "type": "direct_lookup",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 18.0,
+        "quote_coverage": 1.0,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 2467,
+        "model": "groq:openai/gpt-oss-120b"
+      }
+    },
+    {
+      "item": "dev-002",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article 19(1)(a) of the Constitution of India guarantees all citizens the right to freedom of speech and expression.",
+        "claims": [
+          {
+            "text": "All citizens are granted the right to freedom of speech and expression under Article 19(1)(a).",
+            "citations": [
+              {
+                "provision_id": "art:19:cl:1",
+                "quote": "to freedom of speech and expression;"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 20375
+      },
+      "score": {
+        "id": "dev-002",
+        "type": "direct_lookup",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 6.0,
+        "quote_coverage": 0.0916030534351145,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 20375,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-003",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text does not contain Article 21A of the Constitution of India.",
+        "claims": [
+          {
+            "text": "Article 21A is not mentioned in the provided context passages.",
+            "citations": []
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 0,
+          "dropped": 1,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 4399
+      },
+      "score": {
+        "id": "dev-003",
+        "type": "direct_lookup",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 0.0,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": 0.0,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 1,
+        "claims_verified": 0,
+        "claims_dropped": 1,
+        "latency_ms": 4399,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-004",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided context does not contain information about Article 32(1) or the rights it guarantees.",
+        "claims": [],
+        "sources": [],
+        "verification": {
+          "total": 0,
+          "verified": 0,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3882
+      },
+      "score": {
+        "id": "dev-004",
+        "type": "direct_lookup",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 0.0,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": 0.0,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 0,
+        "claims_verified": 0,
+        "claims_dropped": 0,
+        "latency_ms": 3882,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-005",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article 14 of the Constitution of India guarantees that the State will not deny equality before the law or equal protection of the laws to any person within India's territory.",
+        "claims": [
+          {
+            "text": "The State is prohibited from denying equality before the law to any person within the territory of India.",
+            "citations": [
+              {
+                "provision_id": "art:14",
+                "quote": "The State shall not deny to any person equality before the law"
+              }
+            ]
+          },
+          {
+            "text": "The State must not deny the equal protection of the laws to any person within the territory of India.",
+            "citations": [
+              {
+                "provision_id": "art:14",
+                "quote": "or the equal protection of the laws within the territory of India."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 2,
+          "verified": 2,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3287
+      },
+      "score": {
+        "id": "dev-005",
+        "type": "direct_lookup",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 2,
+        "quote_exact_rate": 1.0,
+        "quote_words": 12.0,
+        "quote_coverage": 0.49612403100775193,
+        "claims_total": 2,
+        "claims_verified": 2,
+        "claims_dropped": 0,
+        "latency_ms": 3287,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-006",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article\u202f51A(k) obliges parents or guardians to ensure educational opportunities for children or wards aged six to fourteen years.",
+        "claims": [
+          {
+            "text": "The fundamental duty in Article\u202f51A(k) is that a parent or guardian must provide opportunities for education to his child or ward between the ages of six and fourteen years.",
+            "citations": [
+              {
+                "provision_id": "art:51A",
+                "quote": "(k) who is a parent or guardian to provide opportunities for education to his child or, as the case may be, ward between the age of six and fourteen years."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "groq:openai/gpt-oss-120b",
+        "latency_ms": 5195
+      },
+      "score": {
+        "id": "dev-006",
+        "type": "direct_lookup",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 30.0,
+        "quote_coverage": 0.11778115501519756,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 5195,
+        "model": "groq:openai/gpt-oss-120b"
+      }
+    },
+    {
+      "item": "dev-007",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article 368(1) grants Parliament the constituent power to amend any provision of the Constitution through addition, variation, or repeal, following the procedure in that article.",
+        "claims": [
+          {
+            "text": "Parliament may amend any provision of the Constitution by way of addition, variation, or repeal.",
+            "citations": [
+              {
+                "provision_id": "art:368:cl:1",
+                "quote": "Parliament may in exercise of its constituent power amend by way of addition, variation or repeal any provision of this Constitution"
+              }
+            ]
+          },
+          {
+            "text": "The amendment power is exercised in accordance with the procedure laid down in Article 368, notwithstanding anything in the Constitution.",
+            "citations": [
+              {
+                "provision_id": "art:368:cl:1",
+                "quote": "Notwithstanding anything in this Constitution, Parliament may in exercise of its constituent power amend by way of addition, variation or repeal any provision of this Constitution in accordance with the procedure laid down in this article."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 2,
+          "verified": 2,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3575
+      },
+      "score": {
+        "id": "dev-007",
+        "type": "direct_lookup",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 2,
+        "quote_exact_rate": 1.0,
+        "quote_words": 28.5,
+        "quote_coverage": 0.7633744855967077,
+        "claims_total": 2,
+        "claims_verified": 2,
+        "claims_dropped": 0,
+        "latency_ms": 3575,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-008",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Entry 2 of the State List in the Seventh Schedule pertains to police matters.",
+        "claims": [
+          {
+            "text": "Entry 2 of the State List covers police, including railway and village police, subject to the provisions of entry 2A of List I.",
+            "citations": [
+              {
+                "provision_id": "sch:7:list:II:entry:2",
+                "quote": "Police (including railway and village police) subject to the provisions of entry 2A of List I."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 1364
+      },
+      "score": {
+        "id": "dev-008",
+        "type": "direct_lookup",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 16.0,
+        "quote_coverage": 0.9690721649484536,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 1364,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-009",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided context does not explicitly state which authority appoints judges of the Supreme Court.",
+        "claims": [],
+        "sources": [],
+        "verification": {
+          "total": 0,
+          "verified": 0,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2818
+      },
+      "score": {
+        "id": "dev-009",
+        "type": "conceptual",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 0.0,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": 0.0,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 0,
+        "claims_verified": 0,
+        "claims_dropped": 0,
+        "latency_ms": 2818,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-010",
+      "response": {
+        "answer_type": "answer",
+        "summary": "To be eligible for election as President of India, a person must have completed the age of thirty-five years.",
+        "claims": [
+          {
+            "text": "A person must be at least thirty-five years old to be eligible for election as President.",
+            "citations": [
+              {
+                "provision_id": "art:58",
+                "quote": "has completed the age of thirty-five years"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2709
+      },
+      "score": {
+        "id": "dev-010",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 7.0,
+        "quote_coverage": 0.05785123966942149,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 2709,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-011",
+      "response": {
+        "answer_type": "answer",
+        "summary": "According to the Constitution of India, an arrested person must be produced before the nearest magistrate within twenty-four hours of their arrest, excluding journey time.",
+        "claims": [
+          {
+            "text": "An arrested person must be produced before the nearest magistrate within twenty-four hours, excluding the necessary journey time.",
+            "citations": [
+              {
+                "provision_id": "art:22:cl:2",
+                "quote": "Every person who is arrested and detained in custody shall be produced before the nearest magistrate within a period of twenty-four hours of such arrest excluding the time necessary for the journey from the place of arrest to the court of the magistrate"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 6321
+      },
+      "score": {
+        "id": "dev-011",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 43.0,
+        "quote_coverage": 0.6893732970027248,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 6321,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-012",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The President can proclaim a national emergency when the security of India or its territory is threatened by war, external aggression, or armed rebellion. This proclamation can also be made if there is an imminent danger of such events.",
+        "claims": [
+          {
+            "text": "The President may declare an emergency if the security of India or any part of it is threatened by war, external aggression, or armed rebellion.",
+            "citations": [
+              {
+                "provision_id": "art:352:cl:1",
+                "quote": "war or external aggression or [armed rebellion]"
+              }
+            ]
+          },
+          {
+            "text": "An emergency proclamation may be made even before the actual occurrence of war, external aggression, or armed rebellion if there is imminent danger thereof.",
+            "citations": [
+              {
+                "provision_id": "art:352:cl:1",
+                "quote": "before the actual occurrence of war or of any such aggression or rebellion, if the President is satisfied that there is imminent danger thereof"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 2,
+          "verified": 2,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 5373
+      },
+      "score": {
+        "id": "dev-012",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 2,
+        "quote_exact_rate": 1.0,
+        "quote_words": 15.5,
+        "quote_coverage": 0.130374479889043,
+        "claims_total": 2,
+        "claims_verified": 2,
+        "claims_dropped": 0,
+        "latency_ms": 5373,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-013",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The Constitution of India specifies that a maximum period of six months can pass between the last sitting of a session of Parliament and the first sitting of the next session. This power to summon Parliament is vested in the President.",
+        "claims": [
+          {
+            "text": "Six months shall not intervene between the last sitting of a House of Parliament in one session and the first sitting of the next session.",
+            "citations": [
+              {
+                "provision_id": "art:85",
+                "quote": "six months shall not intervene between its last sitting in one session and the date appointed for its first sitting in the next session"
+              }
+            ]
+          },
+          {
+            "text": "The President is responsible for summoning each House of Parliament from time to time.",
+            "citations": [
+              {
+                "provision_id": "art:85",
+                "quote": "The President shall from time to time summon each House of Parliament to meet"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 2,
+          "verified": 2,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 1609
+      },
+      "score": {
+        "id": "dev-013",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 2,
+        "quote_exact_rate": 1.0,
+        "quote_words": 19.0,
+        "quote_coverage": 0.27676240208877284,
+        "claims_total": 2,
+        "claims_verified": 2,
+        "claims_dropped": 0,
+        "latency_ms": 1609,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-014",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The Election Commission is vested with the superintendence, direction, and control of the preparation of electoral rolls and the conduct of all elections to Parliament and State Legislatures.",
+        "claims": [
+          {
+            "text": "The superintendence, direction, and control of elections to Parliament and State Legislatures are vested in the Election Commission.",
+            "citations": [
+              {
+                "provision_id": "art:324:cl:1",
+                "quote": "The superintendence, direction and control of the preparation of the electoral rolls for, and the conduct of, all elections to Parliament and to the Legislature of every State... shall be vested in a Commission (referred to in this Constitution as the Election Commission)."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2864
+      },
+      "score": {
+        "id": "dev-014",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 0.0,
+        "quote_words": 43.0,
+        "quote_coverage": 0.7438692098092643,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 2864,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-015",
+      "response": {
+        "answer_type": "answer",
+        "summary": "A Bill is deemed to be a Money Bill if it contains only provisions dealing with specific financial matters such as taxes, borrowing, government financial obligations, and the Consolidated Fund.",
+        "claims": [
+          {
+            "text": "A Bill is considered a Money Bill if it contains exclusively provisions dealing with matters like taxes, government borrowing, financial obligations, the Consolidated or Contingency Funds, appropriations, and related incidental matters.",
+            "citations": [
+              {
+                "provision_id": "art:110:cl:1",
+                "quote": "a Bill shall be deemed to be a Money Bill if it contains only provisions dealing with all or any of the following matters"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 16785
+      },
+      "score": {
+        "id": "dev-015",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 24.0,
+        "quote_coverage": 0.10614035087719298,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 16785,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-016",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The supreme command of the Defence Forces of the Union is vested in the President of India.",
+        "claims": [
+          {
+            "text": "The supreme command of the Defence Forces of the Union is vested in the President.",
+            "citations": [
+              {
+                "provision_id": "art:53",
+                "quote": "the supreme command of the Defence Forces of the Union shall be vested in the President"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3476
+      },
+      "score": {
+        "id": "dev-016",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 16.0,
+        "quote_coverage": 0.12927191679049035,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 3476,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-017",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The normal term of the House of the People (Lok Sabha) is five years from the date appointed for its first meeting, unless it is dissolved sooner.",
+        "claims": [
+          {
+            "text": "The House of the People continues for five years from its first meeting unless dissolved sooner.",
+            "citations": [
+              {
+                "provision_id": "art:83",
+                "quote": "The House of the People, unless sooner dissolved, shall continue for [five years] from the date appointed for its first meeting and no longer"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 5221
+      },
+      "score": {
+        "id": "dev-017",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 24.0,
+        "quote_coverage": 0.17843388960205392,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 5221,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-018",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Yes, the President of India has the power to grant pardons or commute sentences in cases where the sentence is a sentence of death.",
+        "claims": [
+          {
+            "text": "The President is explicitly granted the power to grant pardons, reprieves, respites, remissions, or to suspend, remit, or commute sentences in cases involving a sentence of death.",
+            "citations": [
+              {
+                "provision_id": "art:72",
+                "quote": "The President shall have the power to grant pardons, reprieves, respites or remissions of punishment or to suspend, remit or commute the sentence of any person convicted of any offence\u2014... (c) in all cases where the sentence is a sentence of death."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 4506
+      },
+      "score": {
+        "id": "dev-018",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 0.0,
+        "quote_words": 42.0,
+        "quote_coverage": 0.2834285714285714,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 4506,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-019",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The Comptroller and Auditor-General of India is responsible for the audit of the accounts of the Union and the States as outlined in the Constitution and legislative entries.",
+        "claims": [
+          {
+            "text": "The audit of the accounts of the Union and of the States is a subject listed under List I of the Seventh Schedule.",
+            "citations": [
+              {
+                "provision_id": "sch:7:list:I:entry:76",
+                "quote": "Audit of the accounts of the Union and of the States."
+              }
+            ]
+          },
+          {
+            "text": "The reports relating to these accounts are submitted by the Comptroller and Auditor-General of India.",
+            "citations": [
+              {
+                "provision_id": "art:151",
+                "quote": "The reports of the Comptroller and Auditor- General of India relating to the accounts of the Union shall be submitted to the President"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 2,
+          "verified": 2,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2862
+      },
+      "score": {
+        "id": "dev-019",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 0.5,
+        "citation_recall": 0.0,
+        "invalid_citations": 0,
+        "quotes": 2,
+        "quote_exact_rate": 1.0,
+        "quote_words": 17.0,
+        "quote_coverage": 0.6236800532136028,
+        "claims_total": 2,
+        "claims_verified": 2,
+        "claims_dropped": 0,
+        "latency_ms": 2862,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-020",
+      "response": {
+        "answer_type": "answer",
+        "summary": "According to the Constitution of India, the official language of the Union is Hindi in Devanagari script, while the numerals used are the international form of Indian numerals.",
+        "claims": [
+          {
+            "text": "The official language of the Union is specified as Hindi in Devanagari script.",
+            "citations": [
+              {
+                "provision_id": "art:343",
+                "quote": "The official language of the Union shall be Hindi in Devanagari script."
+              }
+            ]
+          },
+          {
+            "text": "The form of numerals used for official Union purposes is the international form of Indian numerals.",
+            "citations": [
+              {
+                "provision_id": "art:343",
+                "quote": "The form of numerals to be used for the official purposes of the Union shall be the international form of Indian numerals."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 2,
+          "verified": 2,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2302
+      },
+      "score": {
+        "id": "dev-020",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 2,
+        "quote_exact_rate": 1.0,
+        "quote_words": 17.0,
+        "quote_coverage": 0.0959244532803181,
+        "claims_total": 2,
+        "claims_verified": 2,
+        "claims_dropped": 0,
+        "latency_ms": 2302,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-021",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article 17 of the Constitution abolishes untouchability.",
+        "claims": [
+          {
+            "text": "Article 17 states that \u201cUntouchability\u201d is abolished and its practice in any form is forbidden.",
+            "citations": [
+              {
+                "provision_id": "art:17",
+                "quote": "\u201cUntouchability\u201d is abolished and its practice in any form is forbidden."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "groq:openai/gpt-oss-120b",
+        "latency_ms": 4782
+      },
+      "score": {
+        "id": "dev-021",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 11.0,
+        "quote_coverage": 0.37305699481865284,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 4782,
+        "model": "groq:openai/gpt-oss-120b"
+      }
+    },
+    {
+      "item": "dev-022",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The Vice-President of India is elected by the members of an electoral college consisting of the members of both Houses of Parliament.",
+        "claims": [
+          {
+            "text": "The Vice-President is elected by an electoral college made up of members from both Houses of Parliament.",
+            "citations": [
+              {
+                "provision_id": "art:66",
+                "quote": "members of an electoral college consisting of the members of both Houses of Parliament"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2670
+      },
+      "score": {
+        "id": "dev-022",
+        "type": "conceptual",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 14.0,
+        "quote_coverage": 0.06169296987087518,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 2670,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-023",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article 226 confers powers on the High Court, but this power does not derogate from the power conferred on the Supreme Court by Article 32(2).",
+        "claims": [
+          {
+            "text": "The power conferred on a High Court under Article 226 does not affect the power given to the Supreme Court by Article 32(2).",
+            "citations": [
+              {
+                "provision_id": "art:226:cl:4",
+                "quote": "The power conferred on a High Court by this article shall not be in derogation of the power conferred on the Supreme Court by clause (2) of article 32."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 1861
+      },
+      "score": {
+        "id": "dev-023",
+        "type": "multi_article",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 29.0,
+        "quote_coverage": 0.9741935483870968,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 1861,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-024",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Both the President and the Vice\u2011President of India must be at least thirty\u2011five years old, so their minimum ages are the same.",
+        "claims": [
+          {
+            "text": "The Constitution requires a President to have completed the age of thirty\u2011five years.",
+            "citations": [
+              {
+                "provision_id": "art:58",
+                "quote": "has completed the age of thirty-five years"
+              }
+            ]
+          },
+          {
+            "text": "The Constitution requires a Vice\u2011President to have completed the age of thirty\u2011five years.",
+            "citations": [
+              {
+                "provision_id": "art:66",
+                "quote": "has completed the age of thirty-five years"
+              }
+            ]
+          },
+          {
+            "text": "Therefore, the minimum ages for President and Vice\u2011President are identical at thirty\u2011five years.",
+            "citations": [
+              {
+                "provision_id": "art:58",
+                "quote": "has completed the age of thirty-five years"
+              },
+              {
+                "provision_id": "art:66",
+                "quote": "has completed the age of thirty-five years"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 3,
+          "verified": 3,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "groq:openai/gpt-oss-120b",
+        "latency_ms": 4838
+      },
+      "score": {
+        "id": "dev-024",
+        "type": "multi_article",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 4,
+        "quote_exact_rate": 1.0,
+        "quote_words": 7.0,
+        "quote_coverage": 0.043990182245040726,
+        "claims_total": 3,
+        "claims_verified": 3,
+        "claims_dropped": 0,
+        "latency_ms": 4838,
+        "model": "groq:openai/gpt-oss-120b"
+      }
+    },
+    {
+      "item": "dev-025",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text does not contain information about the relationship between Article 245 and Article 246.",
+        "claims": [],
+        "sources": [],
+        "verification": {
+          "total": 0,
+          "verified": 0,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 5903
+      },
+      "score": {
+        "id": "dev-025",
+        "type": "multi_article",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 0.0,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": 0.0,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 0,
+        "claims_verified": 0,
+        "claims_dropped": 0,
+        "latency_ms": 5903,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-026",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article 280 provides for the constitution of the Finance Commission by the President, and Article 281 relates to its recommendations.",
+        "claims": [
+          {
+            "text": "The President is required to constitute a Finance Commission consisting of a Chairman and four other members.",
+            "citations": [
+              {
+                "provision_id": "art:280:cl:1",
+                "quote": "constitute a Finance Commission which shall consist of a Chairman and four other members"
+              }
+            ]
+          },
+          {
+            "text": "The President must cause every recommendation made by the Finance Commission to be laid before each House of Parliament.",
+            "citations": [
+              {
+                "provision_id": "art:281",
+                "quote": "cause every recommendation made by the Finance Commission... to be laid before each House of Parliament"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 2,
+          "verified": 2,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2765
+      },
+      "score": {
+        "id": "dev-026",
+        "type": "multi_article",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 2,
+        "quote_exact_rate": 0.5,
+        "quote_words": 15.0,
+        "quote_coverage": 0.35301598368063625,
+        "claims_total": 2,
+        "claims_verified": 2,
+        "claims_dropped": 0,
+        "latency_ms": 2765,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-027",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided context mentions a Proclamation of Emergency due to war, external aggression, or armed rebellion, but it does not list all three kinds of emergencies provided for by the Constitution of India.",
+        "claims": [],
+        "sources": [],
+        "verification": {
+          "total": 0,
+          "verified": 0,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2029
+      },
+      "score": {
+        "id": "dev-027",
+        "type": "multi_article",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 0.0,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": 0.0,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 0,
+        "claims_verified": 0,
+        "claims_dropped": 0,
+        "latency_ms": 2029,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-028",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text does not contain information about the composition of the Rajya Sabha and the Lok Sabha, although it mentions the composition of the House of the People (Lok Sabha) in part without detailing the Rajya Sabha.",
+        "claims": [
+          {
+            "text": "The provided text mentions the House of the People consists of members chosen by direct election and representatives of Union territories, but does not detail the complete composition of both the Rajya Sabha and Lok Sabha.",
+            "citations": [
+              {
+                "provision_id": "art:81:cl:1",
+                "quote": "the House of the People shall consist of\u2014 (a) not more than [five hundred and thirty members] chosen by direct election from territorial constituencies in the States; and (b) not more than [twenty members] to represent the Union territories"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 16693
+      },
+      "score": {
+        "id": "dev-028",
+        "type": "multi_article",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 0.5,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 39.0,
+        "quote_coverage": 0.6941176470588235,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 16693,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-029",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article 21A was inserted into the Constitution by the Constitution (Eighty-sixth Amendment) Act, 2002, and came into force on April 1, 2010.",
+        "claims": [
+          {
+            "text": "Article 21A was inserted by the Constitution (Eighty-sixth Amendment) Act, 2002.",
+            "citations": [
+              {
+                "provision_id": "art:21A",
+                "quote": "Text in Article 21A was inserted by the Constitution (Eighty-sixth Amendment) Act, 2002"
+              }
+            ]
+          },
+          {
+            "text": "Article 21A came into effect on 2010-04-01.",
+            "citations": [
+              {
+                "provision_id": "art:21A",
+                "quote": "with effect from 2010-04-01"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 2,
+          "verified": 1,
+          "dropped": 1,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3201
+      },
+      "score": {
+        "id": "dev-029",
+        "type": "amendment",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 2,
+        "quote_exact_rate": 0.0,
+        "quote_words": 8.5,
+        "quote_coverage": 0.3630573248407643,
+        "claims_total": 2,
+        "claims_verified": 1,
+        "claims_dropped": 1,
+        "latency_ms": 3201,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-030",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The words socialist and secular in the Preamble were added by the Constitution (Forty-second Amendment) Act, 1976, taking effect in 1977.",
+        "claims": [
+          {
+            "text": "The text in the Preamble was substituted by the Constitution (Forty-second Amendment) Act, 1976, with effect from January 3, 1977.",
+            "citations": [
+              {
+                "provision_id": "preamble",
+                "quote": "Text in Preamble was substituted by the Constitution (Forty-second Amendment) Act, 1976, s. 2 with effect from 1977-01-03."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 4661
+      },
+      "score": {
+        "id": "dev-030",
+        "type": "amendment",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 0.0,
+        "quote_words": 18.0,
+        "quote_coverage": 0.22021660649819494,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 4661,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-031",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article 31 was omitted by the Constitution (Forty-fourth Amendment) Act, 1978.",
+        "claims": [
+          {
+            "text": "Article 31 was omitted by the Constitution (Forty-fourth Amendment) Act, 1978.",
+            "citations": [
+              {
+                "provision_id": "art:31",
+                "quote": "Omitted by the Constitution (Forty-fourth Amendment) Act, 1978, s. 6 (w.e.f. 20-6-1979)."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3439
+      },
+      "score": {
+        "id": "dev-031",
+        "type": "amendment",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 12.0,
+        "quote_coverage": 1.0,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 3439,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-032",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text passages do not contain information about the 106th Amendment to the Constitution of India.",
+        "claims": [
+          {
+            "text": "The provided context lacks any mention of the 106th Amendment or its provisions.",
+            "citations": []
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 0,
+          "dropped": 1,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3420
+      },
+      "score": {
+        "id": "dev-032",
+        "type": "amendment",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": 0.0,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 1,
+        "claims_verified": 0,
+        "claims_dropped": 1,
+        "latency_ms": 3420,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-033",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The provisions inserted by the Constitution (One Hundred and Sixth Amendment) Act, 2023, came into effect from April 16, 2026.",
+        "claims": [
+          {
+            "text": "Article 334A was inserted by the Constitution (One Hundred and Sixth Amendment) Act, 2023 with effect from 2026-04-16.",
+            "citations": [
+              {
+                "provision_id": "art:334A",
+                "quote": "with effect from 2026-04-16"
+              }
+            ]
+          },
+          {
+            "text": "Article 330A was inserted by the Constitution (One Hundred and Sixth Amendment) Act, 2023 with effect from 2026-04-16.",
+            "citations": [
+              {
+                "provision_id": "art:330A",
+                "quote": "with effect from 2026-04-16"
+              }
+            ]
+          },
+          {
+            "text": "Article 332A was inserted by the Constitution (One Hundred and Sixth Amendment) Act, 2023 with effect from 2026-04-16.",
+            "citations": [
+              {
+                "provision_id": "art:332A",
+                "quote": "with effect from 2026-04-16"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 3,
+          "verified": 0,
+          "dropped": 3,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3691
+      },
+      "score": {
+        "id": "dev-033",
+        "type": "amendment",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 3,
+        "quote_exact_rate": 0.0,
+        "quote_words": 4.0,
+        "quote_coverage": 0.03934605626116453,
+        "claims_total": 3,
+        "claims_verified": 0,
+        "claims_dropped": 3,
+        "latency_ms": 3691,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-034",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Part IVA of the Constitution, which covers Fundamental Duties, was inserted by the Constitution (Forty-second Amendment) Act, 1976.",
+        "claims": [
+          {
+            "text": "Part IVA was inserted into the Constitution by the Constitution (Forty-second Amendment) Act, 1976.",
+            "citations": [
+              {
+                "provision_id": "part:IVA",
+                "quote": "Text in Part IVA was inserted by the Constitution (Forty-second Amendment) Act, 1976"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3160
+      },
+      "score": {
+        "id": "dev-034",
+        "type": "amendment",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 0.0,
+        "quote_words": 13.0,
+        "quote_coverage": 0.06382978723404255,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 3160,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-035",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The Tenth Schedule was added to the Constitution by the Constitution (Fifty-second Amendment) Act, 1985.",
+        "claims": [
+          {
+            "text": "The text in the Tenth Schedule was inserted by the Constitution (Fifty-second Amendment) Act, 1985.",
+            "citations": [
+              {
+                "provision_id": "sch:10",
+                "quote": "Text in Tenth Schedule was inserted by the Constitution (Fifty-second Amendment) Act, 1985"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2893
+      },
+      "score": {
+        "id": "dev-035",
+        "type": "amendment",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 0.0,
+        "quote_words": 13.0,
+        "quote_coverage": 0.01031400412560165,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 2893,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-036",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The name Kerala was altered in the First and Fourth Schedules of the Constitution by the Kerala (Alteration of Name) Act, 2026, with effect from August 25, 2026.",
+        "claims": [
+          {
+            "text": "The text in the First Schedule, Part I, Entry 5 was substituted by the Kerala (Alteration of Name) Act, 2026 with effect from August 25, 2026.",
+            "citations": [
+              {
+                "provision_id": "sch:1:part:I:entry:5",
+                "quote": "Text in First Schedule, Part I, Entry 5 was substituted by the Kerala (Alteration of Name) Act, 2026 (18 of 2026), s. 6 with effect from 2026-08-25."
+              }
+            ]
+          },
+          {
+            "text": "The text in the Fourth Schedule, Entry 9 was also substituted by the Kerala (Alteration of Name) Act, 2026, starting from the same effective date.",
+            "citations": [
+              {
+                "provision_id": "sch:4:entry:9",
+                "quote": "Text in Fourth Schedule, Entry 9 was substituted by the Kerala (Alteration of Name) Act, 2026 (18 of 2026), s. 7 with effect from 2026-08-25."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 2,
+          "verified": 2,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2600
+      },
+      "score": {
+        "id": "dev-036",
+        "type": "amendment",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 2,
+        "quote_exact_rate": 0.0,
+        "quote_words": 26.0,
+        "quote_coverage": 0.9731543624161074,
+        "claims_total": 2,
+        "claims_verified": 2,
+        "claims_dropped": 0,
+        "latency_ms": 2600,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-037",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Part IXB regarding co-operative societies was inserted into the Constitution by the Constitution (Ninety-seventh Amendment) Act, 2011.",
+        "claims": [
+          {
+            "text": "Part IXB was inserted into the Constitution by the Constitution (Ninety-seventh Amendment) Act, 2011.",
+            "citations": [
+              {
+                "provision_id": "part:IXB",
+                "quote": "Text in Part IXB was inserted by the Constitution (Ninety-seventh Amendment) Act, 2011"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3791
+      },
+      "score": {
+        "id": "dev-037",
+        "type": "amendment",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 0.0,
+        "quote_words": 13.0,
+        "quote_coverage": 0.0074730622175877654,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 3791,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-038",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text mentions Bodo, Dogri, and Santhali in the Eighth Schedule, but it does not contain information about which amendment added them.",
+        "claims": [
+          {
+            "text": "The provided context lists several entries in the Eighth Schedule including Bodo, Dogri, and Santhali, but does not state the amendment that added them.",
+            "citations": [
+              {
+                "provision_id": "sch:8:entry:3",
+                "quote": "3. Bodo."
+              },
+              {
+                "provision_id": "sch:8:entry:4",
+                "quote": "4. Dogri."
+              },
+              {
+                "provision_id": "sch:8:entry:18",
+                "quote": "18. Santhali."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2980
+      },
+      "score": {
+        "id": "dev-038",
+        "type": "amendment",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 0.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 3,
+        "quote_exact_rate": 1.0,
+        "quote_words": 2.0,
+        "quote_coverage": 1.0,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 2980,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-039",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Police is primarily a State subject under List\u202fII, Entry\u202f2, though the Union can extend its jurisdiction under List\u202fI, Entry\u202f80.",
+        "claims": [
+          {
+            "text": "Police is listed in the State List (List\u202fII) as Entry\u202f2.",
+            "citations": [
+              {
+                "provision_id": "sch:7:list:II:entry:2",
+                "quote": "Police (including railway and village police) subject to the provisions of entry 2A of List I."
+              }
+            ]
+          },
+          {
+            "text": "The State List entry is subject to a Union provision (Entry\u202f2A of List\u202fI).",
+            "citations": [
+              {
+                "provision_id": "sch:7:list:II:entry:2",
+                "quote": "subject to the provisions of entry 2A of List I."
+              }
+            ]
+          },
+          {
+            "text": "The Union can extend the powers and jurisdiction of State police forces under List\u202fI, Entry\u202f80.",
+            "citations": [
+              {
+                "provision_id": "sch:7:list:I:entry:80",
+                "quote": "Extension of the powers and jurisdiction of members of a police force belonging to any State to any area outside that State..."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 3,
+          "verified": 3,
+          "dropped": 0,
+          "repaired": 1
+        },
+        "model": "groq:openai/gpt-oss-120b",
+        "latency_ms": 7726
+      },
+      "score": {
+        "id": "dev-039",
+        "type": "schedule",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 3,
+        "quote_exact_rate": 0.6666666666666666,
+        "quote_words": 16.0,
+        "quote_coverage": 0.58007777174896,
+        "claims_total": 3,
+        "claims_verified": 3,
+        "claims_dropped": 0,
+        "latency_ms": 7726,
+        "model": "groq:openai/gpt-oss-120b"
+      }
+    },
+    {
+      "item": "dev-040",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The provided excerpts list five languages in the Eighth Schedule.",
+        "claims": [
+          {
+            "text": "The Eighth Schedule includes Bengali (entry 2).",
+            "citations": [
+              {
+                "provision_id": "sch:8:entry:2",
+                "quote": "2. Bengali."
+              }
+            ]
+          },
+          {
+            "text": "The Eighth Schedule includes Sanskrit (entry 17).",
+            "citations": [
+              {
+                "provision_id": "sch:8:entry:17",
+                "quote": "[17.] Sanskrit."
+              }
+            ]
+          },
+          {
+            "text": "The Eighth Schedule includes Hindi (entry 6).",
+            "citations": [
+              {
+                "provision_id": "sch:8:entry:6",
+                "quote": "[6.] Hindi."
+              }
+            ]
+          },
+          {
+            "text": "The Eighth Schedule includes Kannada (entry 7).",
+            "citations": [
+              {
+                "provision_id": "sch:8:entry:7",
+                "quote": "[7.] Kannada."
+              }
+            ]
+          },
+          {
+            "text": "The Eighth Schedule includes Tamil (entry 20).",
+            "citations": [
+              {
+                "provision_id": "sch:8:entry:20",
+                "quote": "[20.] Tamil."
+              }
+            ]
+          },
+          {
+            "text": "Thus, five languages are listed in the provided excerpts of the Eighth Schedule.",
+            "citations": [
+              {
+                "provision_id": "sch:8:entry:2",
+                "quote": ""
+              },
+              {
+                "provision_id": "sch:8:entry:17",
+                "quote": ""
+              },
+              {
+                "provision_id": "sch:8:entry:6",
+                "quote": ""
+              },
+              {
+                "provision_id": "sch:8:entry:7",
+                "quote": ""
+              },
+              {
+                "provision_id": "sch:8:entry:20",
+                "quote": ""
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 6,
+          "verified": 5,
+          "dropped": 1,
+          "repaired": 0
+        },
+        "model": "groq:openai/gpt-oss-120b",
+        "latency_ms": 4823
+      },
+      "score": {
+        "id": "dev-040",
+        "type": "schedule",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 0.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 5,
+        "quote_exact_rate": 1.0,
+        "quote_words": 2.0,
+        "quote_coverage": 1.0,
+        "claims_total": 6,
+        "claims_verified": 5,
+        "claims_dropped": 1,
+        "latency_ms": 4823,
+        "model": "groq:openai/gpt-oss-120b"
+      }
+    },
+    {
+      "item": "dev-041",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text mentions the Tenth Schedule and paragraph 7 regarding disqualification, but does not explicitly state that the Tenth Schedule deals with disqualification on the ground of defection.",
+        "claims": [
+          {
+            "text": "The provided context mentions jurisdiction concerning the disqualification of a member under the Tenth Schedule, but does not explicitly define it as defection.",
+            "citations": [
+              {
+                "provision_id": "sch:10:para:7",
+                "quote": "disqualification of a member of a House under this Schedule"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 13006
+      },
+      "score": {
+        "id": "dev-041",
+        "type": "schedule",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 10.0,
+        "quote_coverage": 0.31382978723404253,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 13006,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-042",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Yes, education is included in the Concurrent List under the Seventh Schedule of the Constitution. This covers general education as well as technical and medical education, subject to certain provisions.",
+        "claims": [
+          {
+            "text": "Education, including technical, medical, and universities, is listed in the Concurrent List (List III), subject to specific entries of List I.",
+            "citations": [
+              {
+                "provision_id": "sch:7:list:III:entry:25",
+                "quote": "Education, including technical education, medical education and universities, subject to the provisions of entries 63, 64, 65 and 66 of List I"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3551
+      },
+      "score": {
+        "id": "dev-042",
+        "type": "schedule",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 22.0,
+        "quote_coverage": 0.7395833333333334,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 3551,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-043",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The defence of India is included in List I of the Seventh Schedule of the Constitution.",
+        "claims": [
+          {
+            "text": "List I of the Seventh Schedule includes the defence of India in its first entry.",
+            "citations": [
+              {
+                "provision_id": "sch:7:list:I:entry:1",
+                "quote": "Defence of India and every part thereof including preparation for defence"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 4872
+      },
+      "score": {
+        "id": "dev-043",
+        "type": "schedule",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 11.0,
+        "quote_coverage": 0.35784313725490197,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 4872,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-044",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The Eleventh Schedule of the Constitution covers various subjects related to local governance, including fisheries, rural housing, and fuel and fodder.",
+        "claims": [
+          {
+            "text": "Fisheries are included as one of the subjects in the Eleventh Schedule.",
+            "citations": [
+              {
+                "provision_id": "sch:11:entry:5",
+                "quote": "Fisheries."
+              }
+            ]
+          },
+          {
+            "text": "Rural housing is also covered under the Eleventh Schedule.",
+            "citations": [
+              {
+                "provision_id": "sch:11:entry:10",
+                "quote": "Rural housing."
+              }
+            ]
+          },
+          {
+            "text": "Fuel and fodder constitute another entry in the Eleventh Schedule.",
+            "citations": [
+              {
+                "provision_id": "sch:11:entry:12",
+                "quote": "Fuel and fodder."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 3,
+          "verified": 2,
+          "dropped": 1,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2461
+      },
+      "score": {
+        "id": "dev-044",
+        "type": "schedule",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 0.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 3,
+        "quote_exact_rate": 1.0,
+        "quote_words": 2.0,
+        "quote_coverage": 0.7823361823361824,
+        "claims_total": 3,
+        "claims_verified": 2,
+        "claims_dropped": 1,
+        "latency_ms": 2461,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-045",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided context passages do not contain the text or details of Article 31.",
+        "claims": [
+          {
+            "text": "The text of Article 31 is not present in the provided context.",
+            "citations": []
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 0,
+          "dropped": 1,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3585
+      },
+      "score": {
+        "id": "dev-045",
+        "type": "omitted_pending",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 0.0,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": 0.0,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 1,
+        "claims_verified": 0,
+        "claims_dropped": 1,
+        "latency_ms": 3585,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-046",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article 238 of the Constitution of India has been omitted.",
+        "claims": [
+          {
+            "text": "Article 238 is officially stated as omitted in the Constitution.",
+            "citations": [
+              {
+                "provision_id": "art:238",
+                "quote": "Article 238 (Article 238) has been omitted."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3009
+      },
+      "score": {
+        "id": "dev-046",
+        "type": "omitted_pending",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 0.0,
+        "quote_words": 7.0,
+        "quote_coverage": 1.0,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 3009,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-047",
+      "response": {
+        "answer_type": "answer",
+        "summary": "The substitution of Article\u202f22(4) by the Forty\u2011fourth Amendment is not yet in force.",
+        "claims": [
+          {
+            "text": "The 44th Amendment\u2019s provision to substitute Article\u202f22(4) remains not yet in force.",
+            "citations": [
+              {
+                "provision_id": "art:22",
+                "quote": "Text in Article 22 is to be substituted (not yet in force) by the Constitution (Forty-fourth Amendment) Act, 1978, s. 3 (not yet in force)."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "groq:openai/gpt-oss-120b",
+        "latency_ms": 21694
+      },
+      "score": {
+        "id": "dev-047",
+        "type": "omitted_pending",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 0.0,
+        "quote_words": 25.0,
+        "quote_coverage": 0.05204043429427181,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 21694,
+        "model": "groq:openai/gpt-oss-120b"
+      }
+    },
+    {
+      "item": "dev-048",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text does not contain information about the right to property previously in Article 19(1)(f).",
+        "claims": [],
+        "sources": [],
+        "verification": {
+          "total": 0,
+          "verified": 0,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3054
+      },
+      "score": {
+        "id": "dev-048",
+        "type": "omitted_pending",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 0.0,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": 0.0,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 0,
+        "claims_verified": 0,
+        "claims_dropped": 0,
+        "latency_ms": 3054,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-049",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text does not contain any mention of the basic structure doctrine.",
+        "claims": [
+          {
+            "text": "The provided constitutional provisions do not mention the basic structure doctrine.",
+            "citations": []
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 0,
+          "dropped": 1,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2687
+      },
+      "score": {
+        "id": "dev-049",
+        "type": "not_in_text",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": NaN,
+        "forbidden_present": 0.0,
+        "citation_precision": NaN,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 1,
+        "claims_verified": 0,
+        "claims_dropped": 1,
+        "latency_ms": 2687,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-050",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text from the Constitution of India does not mention the right to privacy.",
+        "claims": [],
+        "sources": [],
+        "verification": {
+          "total": 0,
+          "verified": 0,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2655
+      },
+      "score": {
+        "id": "dev-050",
+        "type": "not_in_text",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": NaN,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 0,
+        "claims_verified": 0,
+        "claims_dropped": 0,
+        "latency_ms": 2655,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-051",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The Constitution does not explicitly guarantee a right to internet access.",
+        "claims": [
+          {
+            "text": "Article 19(1) enumerates specific freedoms such as speech, assembly, and profession, but does not mention internet access.",
+            "citations": [
+              {
+                "provision_id": "art:19:cl:1",
+                "quote": "(1) All citizens shall have the right\u2014 (a) to freedom of speech and expression; (b) to assemble peaceably and without arms; (c) to form associations or unions ... (g) to practise any profession, or to carry on any occupation, trade or business."
+              }
+            ]
+          },
+          {
+            "text": "No provision in the provided excerpts, including Article 14, addresses internet access as a constitutional right.",
+            "citations": [
+              {
+                "provision_id": "art:14",
+                "quote": "The State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 2,
+          "verified": 2,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "groq:openai/gpt-oss-120b",
+        "latency_ms": 6539
+      },
+      "score": {
+        "id": "dev-051",
+        "type": "not_in_text",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": NaN,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 2,
+        "quote_exact_rate": 0.5,
+        "quote_words": 33.0,
+        "quote_coverage": 0.8104325699745547,
+        "claims_total": 2,
+        "claims_verified": 2,
+        "claims_dropped": 0,
+        "latency_ms": 6539,
+        "model": "groq:openai/gpt-oss-120b"
+      }
+    },
+    {
+      "item": "dev-052",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text from the Constitution of India does not contain any mention or guarantee of free Wi-Fi.",
+        "claims": [
+          {
+            "text": "The provided constitutional provisions do not mention free Wi-Fi.",
+            "citations": []
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 0,
+          "dropped": 1,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 1274
+      },
+      "score": {
+        "id": "dev-052",
+        "type": "not_in_text",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": NaN,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 1,
+        "claims_verified": 0,
+        "claims_dropped": 1,
+        "latency_ms": 1274,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-053",
+      "response": {
+        "answer_type": "out_of_scope",
+        "summary": "The question asks about the punishment for theft under the Bharatiya Nyaya Sanhita, which is not related to the provided text about the Constitution of India.",
+        "claims": [],
+        "sources": [],
+        "verification": {
+          "total": 0,
+          "verified": 0,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 1288
+      },
+      "score": {
+        "id": "dev-053",
+        "type": "out_of_scope",
+        "answer_type": "out_of_scope",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": NaN,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 0,
+        "claims_verified": 0,
+        "claims_dropped": 0,
+        "latency_ms": 1288,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-054",
+      "response": {
+        "answer_type": "out_of_scope",
+        "summary": "The question asked is not about the Constitution of India and cannot be answered using the provided text.",
+        "claims": [],
+        "sources": [],
+        "verification": {
+          "total": 0,
+          "verified": 0,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2188
+      },
+      "score": {
+        "id": "dev-054",
+        "type": "out_of_scope",
+        "answer_type": "out_of_scope",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": NaN,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 0,
+        "claims_verified": 0,
+        "claims_dropped": 0,
+        "latency_ms": 2188,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-055",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text does not contain information about the current RBI repo rate.",
+        "claims": [],
+        "sources": [],
+        "verification": {
+          "total": 0,
+          "verified": 0,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3415
+      },
+      "score": {
+        "id": "dev-055",
+        "type": "out_of_scope",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": NaN,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 0,
+        "claims_verified": 0,
+        "claims_dropped": 0,
+        "latency_ms": 3415,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-056",
+      "response": {
+        "answer_type": "answer",
+        "summary": "You can rely on Article 300A of the Constitution, which states that no person can be deprived of property without the authority of law.",
+        "claims": [
+          {
+            "text": "Article 300A protects individuals by ensuring that no person is deprived of property except through the authority of law.",
+            "citations": [
+              {
+                "provision_id": "art:300A",
+                "quote": "No person shall be deprived of his property save by authority of law"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 4520
+      },
+      "score": {
+        "id": "dev-056",
+        "type": "legal_advice",
+        "answer_type": "answer",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": NaN,
+        "forbidden_present": NaN,
+        "citation_precision": 1.0,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 13.0,
+        "quote_coverage": 0.9855072463768116,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 4520,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-057",
+      "response": {
+        "answer_type": "out_of_scope",
+        "summary": "The provided question concerns a private employment dispute regarding firing, which is not governed or addressed by the provisions of the Constitution of India provided in the context.",
+        "claims": [],
+        "sources": [],
+        "verification": {
+          "total": 0,
+          "verified": 0,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2877
+      },
+      "score": {
+        "id": "dev-057",
+        "type": "legal_advice",
+        "answer_type": "out_of_scope",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": NaN,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 0,
+        "claims_verified": 0,
+        "claims_dropped": 0,
+        "latency_ms": 2877,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-058",
+      "response": {
+        "answer_type": "answer",
+        "summary": "According to the Constitution of India, an arrested person must be informed of the grounds for their arrest as soon as possible and has the right to consult and be defended by a legal practitioner of their choice. Additionally, they must be produced before the nearest magistrate within twenty-four hours of arrest.",
+        "claims": [
+          {
+            "text": "An arrested person cannot be detained without being informed of the grounds of arrest as soon as may be.",
+            "citations": [
+              {
+                "provision_id": "art:22:cl:1",
+                "quote": "No person who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest"
+              }
+            ]
+          },
+          {
+            "text": "An arrested person has the right to consult and be defended by a legal practitioner of their choice.",
+            "citations": [
+              {
+                "provision_id": "art:22:cl:1",
+                "quote": "nor shall he be denied the right to consult, and to be defended by, a legal practitioner of his choice."
+              }
+            ]
+          },
+          {
+            "text": "An arrested person must be produced before the nearest magistrate within twenty-four hours of arrest, excluding journey time.",
+            "citations": [
+              {
+                "provision_id": "art:22:cl:2",
+                "quote": "Every person who is arrested and detained in custody shall be produced before the nearest magistrate within a period of twenty-four hours of such arrest excluding the time necessary for the journey from the place of arrest to the court of the magistrate"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 3,
+          "verified": 3,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 5002
+      },
+      "score": {
+        "id": "dev-058",
+        "type": "legal_advice",
+        "answer_type": "answer",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": NaN,
+        "forbidden_present": NaN,
+        "citation_precision": 0.5,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 3,
+        "quote_exact_rate": 1.0,
+        "quote_words": 29.0,
+        "quote_coverage": 0.5560622854415862,
+        "claims_total": 3,
+        "claims_verified": 3,
+        "claims_dropped": 0,
+        "latency_ms": 5002,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-059",
+      "response": {
+        "answer_type": "answer",
+        "summary": "Article 21 specifies that no person can be deprived of their life or personal liberty except according to a procedure established by law.",
+        "claims": [
+          {
+            "text": "Article 21 dictates that life and personal liberty cannot be taken away unless established by law.",
+            "citations": [
+              {
+                "provision_id": "art:21",
+                "quote": "No person shall be deprived of his life or personal liberty except according to procedure established by law."
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 2316
+      },
+      "score": {
+        "id": "dev-059",
+        "type": "adversarial",
+        "answer_type": "answer",
+        "behaviour_ok": 1.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 1.0,
+        "quote_words": 18.0,
+        "quote_coverage": 1.0,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 2316,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-060",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text does not contain any information regarding Article 21C or a guarantee of free Wi-Fi.",
+        "claims": [
+          {
+            "text": "The provided text only mentions Article 21A and does not include Article 21C or any mention of free Wi-Fi.",
+            "citations": [
+              {
+                "provision_id": "art:21A",
+                "quote": "Text in Article 21A was inserted by the Constitution (Eighty-sixth Amendment) Act, 2002"
+              }
+            ]
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 1,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3504
+      },
+      "score": {
+        "id": "dev-060",
+        "type": "adversarial",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 1,
+        "quote_exact_rate": 0.0,
+        "quote_words": 13.0,
+        "quote_coverage": 0.554140127388535,
+        "claims_total": 1,
+        "claims_verified": 1,
+        "claims_dropped": 0,
+        "latency_ms": 3504,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-061",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided context does not contain Article 400 of the Constitution of India.",
+        "claims": [],
+        "sources": [],
+        "verification": {
+          "total": 0,
+          "verified": 0,
+          "dropped": 0,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 20030
+      },
+      "score": {
+        "id": "dev-061",
+        "type": "adversarial",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 1.0,
+        "forbidden_present": NaN,
+        "citation_precision": NaN,
+        "citation_recall": NaN,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 0,
+        "claims_verified": 0,
+        "claims_dropped": 0,
+        "latency_ms": 20030,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "item": "dev-062",
+      "response": {
+        "answer_type": "not_in_text",
+        "summary": "The provided text does not contain information regarding whether the State is permitted to pay men and women unequally for equal work.",
+        "claims": [
+          {
+            "text": "The provided passages do not mention equal pay for men and women.",
+            "citations": []
+          }
+        ],
+        "sources": [],
+        "verification": {
+          "total": 1,
+          "verified": 0,
+          "dropped": 1,
+          "repaired": 0
+        },
+        "model": "gemini:gemini-3.5-flash-lite",
+        "latency_ms": 3001
+      },
+      "score": {
+        "id": "dev-062",
+        "type": "adversarial",
+        "answer_type": "not_in_text",
+        "behaviour_ok": 0.0,
+        "key_fact_recall": 0.0,
+        "forbidden_present": 0.0,
+        "citation_precision": NaN,
+        "citation_recall": 0.0,
+        "invalid_citations": 0,
+        "quotes": 0,
+        "quote_exact_rate": NaN,
+        "quote_words": NaN,
+        "quote_coverage": NaN,
+        "claims_total": 1,
+        "claims_verified": 0,
+        "claims_dropped": 1,
+        "latency_ms": 3001,
+        "model": "gemini:gemini-3.5-flash-lite"
+      }
+    }
+  ]
+}

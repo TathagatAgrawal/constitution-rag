@@ -72,3 +72,17 @@ def test_classify_quota_errors():
     day = "Quota exceeded for metric ... requests per day limit exceeded. Please retry in 3600s."
     assert classify_quota_error(minute) == ("per_minute", 27.94)
     assert classify_quota_error(day)[0] == "per_day"
+
+
+def test_two_ledgers_share_counts(tmp_path):
+    """Regression: two processes (here, two ledger objects) on one file add up instead of overwriting."""
+    cfg = config.load()
+    cfg.rate_limits.gemini["gemini-embedding-001"].rpm = 1000
+    cfg.rate_limits.gemini["gemini-embedding-001"].rpd = 1000
+    a = QuotaLedger(cfg, tmp_path / "quota.json")
+    b = QuotaLedger(cfg, tmp_path / "quota.json")
+    a.acquire("gemini", "gemini-embedding-001", 3)
+    b.acquire("gemini", "gemini-embedding-001", 4)
+    a.acquire("gemini", "gemini-embedding-001", 1)
+    assert a.used_today("gemini", "gemini-embedding-001") == 8
+    assert b.used_today("gemini", "gemini-embedding-001") == 8

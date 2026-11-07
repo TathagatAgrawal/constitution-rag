@@ -265,6 +265,10 @@ def normalise(text: str) -> str:
     """Normalise text for quote matching: markers, brackets, quotes, dashes, spacing, case."""
     text = re.sub(r"\{\^[^}]+\}", "", text)
     text = text.replace("[", "").replace("]", "")
-    text = text.translate(str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'", "—": "-", "–": "-", "⎯": "-"}))
+    text = text.translate(
+        str.maketrans(
+            {"“": '"', "”": '"', "‘": "'", "’": "'", "—": "-", "–": "-", "⎯": "-", "‑": "-", "‐": "-", "\u00a0": " "}
+        )
+    )
     text = re.sub(r"\*+", " ", text)
     return re.sub(r"\s+", " ", text).strip().lower()
